@@ -1,7 +1,7 @@
 import type { ComponentObject } from '@oakjs/core';
 import { classNames } from '@junipero/react';
 
-import { useCatalogue } from '../useCatalogue';
+import { useCatalogue } from '../hooks';
 import Icon from '../Icon';
 import Text from '../Text';
 import ComponentButton from './ComponentButton';

@@ -20,7 +20,7 @@ import {
 import type { PagePreset } from '../types';
 import { useBuilder, useEditor } from '../hooks';
 import Text from '../Text';
-import { PAGE_COMPONENT } from '../previewSettings';
+import { PAGE_COMPONENT } from '../previews';
 import { getFieldPriority, sortFields, withOverrideFields } from './fields';
 import Setting from './Setting';
 import SettingsGroup from './SettingsGroup';

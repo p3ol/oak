@@ -45,8 +45,11 @@ import {
   BuilderContext,
   EditorContext,
 } from '../contexts';
-import { useRootBuilder } from '../hooks';
-import { useInteractionTracking, useShortcuts } from '../useShortcuts';
+import {
+  useInteractionTracking,
+  useRootBuilder,
+  useShortcuts,
+} from '../hooks';
 import { buildTree } from '../tree';
 import { defaultPreviewModes } from '../Canvas/previewModes';
 import {
@@ -54,7 +57,7 @@ import {
   getPreviewFilters,
   getPreviewSettings,
   isDisplayedWith,
-} from '../previewSettings';
+} from '../previews';
 import Canvas from '../Canvas';
 import Layers from '../Layers';
 import Insert from '../Insert';

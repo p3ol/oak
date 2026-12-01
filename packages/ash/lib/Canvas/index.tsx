@@ -23,7 +23,7 @@ import {
 } from '../dnd';
 import type { DragSource } from '../types';
 import { getSelectedNodes } from '../selection';
-import { isShortcutScoped } from '../useShortcuts';
+import { isShortcutScoped } from '../utils';
 import Text from '../Text';
 import { getMarqueeRect, getMarqueeSelection } from './marquee';
 import Page from './Page';

@@ -14,7 +14,7 @@ import { cloneDeep, get, set } from '@junipero/react';
 
 import { getElementContainers } from '../tree';
 import { useEditor } from '../hooks';
-import { mergeText } from '../textChanges';
+import { mergeText } from '../texts';
 import {
   arePathsRelated,
   getChangedPaths,

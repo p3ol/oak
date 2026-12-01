@@ -23,7 +23,7 @@ import {
   getPreviewFilters,
   getPreviewSettings,
   isDisplayedWith,
-} from '../previewSettings';
+} from '../previews';
 import { PageContent } from '../Canvas/Page';
 
 export declare interface PreviewProps extends Omit<

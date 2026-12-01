@@ -1,7 +1,7 @@
 import * as Y from 'yjs';
 import type { ElementObject } from '@oakjs/core';
 
-import { getTextChange } from '../textChanges';
+import { getTextChange } from '../texts';
 
 /*
  * Content is stored in Yjs as nested shared types: arrays become Y.Array,

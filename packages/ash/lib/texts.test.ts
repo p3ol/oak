@@ -3,7 +3,7 @@ import {
   getTextChange,
   mapTextPosition,
   mergeText,
-} from './textChanges';
+} from './texts';
 
 describe('textChanges', () => {
   it('should find the changed range between two texts', () => {

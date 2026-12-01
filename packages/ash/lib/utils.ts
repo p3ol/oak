@@ -148,3 +148,32 @@ export const isTypingTarget = (target: EventTarget | null) => {
     ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName)
   );
 };
+
+/**
+ * Only handle shortcuts when the builder (or nothing in particular) is
+ * focused and the user is not typing, so that multiple builders or host
+ * inputs are not affected
+ */
+export const isShortcutScoped = (
+  e: Event,
+  root: HTMLElement | null,
+) => !isTypingTarget(e.target) && isBuilderActive(root);
+
+/**
+ * Whether the builder should handle keyboard shortcuts: when the focus is
+ * inside it, or when nothing is focused and the builder was the last thing
+ * the user interacted with (in case there are several builders on the page)
+ */
+export const isBuilderActive = (root: HTMLElement | null) => {
+  const active = document.activeElement;
+
+  if (root?.contains(active)) {
+    return true;
+  }
+
+  return (!active || active === document.body) &&
+    root?.dataset.oakActive !== 'false';
+};
+
+export const hasTextSelection = () =>
+  !!globalThis.getSelection?.()?.toString();

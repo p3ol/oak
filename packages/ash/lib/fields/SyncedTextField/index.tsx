@@ -6,7 +6,7 @@ import {
 } from '@junipero/react';
 
 import type { FieldCollaborator, FieldSelection } from '../../types';
-import { mapTextPosition } from '../../textChanges';
+import { mapTextPosition } from '../../texts';
 import FieldCursors, { type FieldCursorItem } from '../FieldCursors';
 import { measureTextSelection } from './measure';
 
