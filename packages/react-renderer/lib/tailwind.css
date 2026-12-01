@@ -9,6 +9,7 @@
  */
 
 @source "./";
+@source "../dist";
 
 /* Responsive settings use container queries: the content root needs it */
 @source inline("oak:@container");
@@ -21,6 +22,7 @@
  * that 12 columns of 1/12 (with 11 gaps) fit exactly on a single line.
  */
 @utility colsize-* {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -29,6 +31,7 @@
 }
 
 @utility colsize-fluid {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -37,6 +40,7 @@
 }
 
 @utility colsize-auto {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   min-width: 0;

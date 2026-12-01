@@ -14,10 +14,8 @@ const Row = ({ element, attributes, renderContainer }: RendererComponentProps) =
           justifyContent: element.settings?.justifyContent,
           alignItems: element.settings?.alignItems ||
             (/column/.test(direction) ? 'stretch' : 'flex-start'),
-          ...gap && {
-            gap,
-            ['--oak-col-gap' as string]: gap,
-          },
+          ...gap && { gap },
+          ['--oak-col-gap' as string]: gap || '0px',
         },
       }) }
       { ...containerAttributes('cols') }

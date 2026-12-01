@@ -1,6 +1,5 @@
 import {
   type ReactNode,
-  createContext,
   use,
   useCallback,
   useMemo,
@@ -22,23 +21,11 @@ import {
   getElementStatesCSS,
 } from '@oakjs/react-renderer';
 
+import { PageContext } from '../contexts';
 import { useBuilder, useEditor } from '../hooks';
 import { sanitizeHTML } from '../utils';
 import { ROOT_CONTAINER_KEY } from '../tree';
 import EmptyContainer from './EmptyContainer';
-
-declare interface PageContextValue {
-  components: RendererComponentsMap;
-  sanitize: (html: string) => string;
-  dark: boolean;
-  /** Inside the builder (empty containers & editing renderers) */
-  editing: boolean;
-  isElementDisplayed(element: ElementObject): boolean;
-  resolveURL?: ResolveURLCallback;
-  onEvent?: RendererEventCallback;
-}
-
-const PageContext = createContext<PageContextValue>(null);
 
 const UnknownElement = ({ element, attributes }: {
   element: ElementObject;

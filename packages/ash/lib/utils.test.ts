@@ -9,6 +9,23 @@ describe('sanitizeHTML', () => {
       .toBe('<p>Hello <a role="link">x</a></p>');
   });
 
+  it('should remove executable attributes & urls', () => {
+    expect(sanitizeHTML(
+      '<img src="x" onerror="alert(1)">' +
+      '<img src="data:image/png;base64,AAAA">' +
+      '<span onclick="alert(1)" class="a">a</span>' +
+      '<form action=" java\nscript:alert(1)">' +
+      '<button formaction="data:text/html,x">b</button></form>' +
+      '<svg><animate onbegin="alert(1)"></animate></svg>' +
+      '<math><mtext></mtext></math>'
+    )).toBe(
+      '<img src="x">' +
+      '<img src="data:image/png;base64,AAAA">' +
+      '<span class="a">a</span>' +
+      '<form><button>b</button></form>'
+    );
+  });
+
   it('should prefer the native parser over polyfills', () => {
     // Parses as xml: documents without `body`, like @xmldom/xmldom's
     class XmlParser {

@@ -70,7 +70,7 @@ export const getPreviewFilters = (
       (setting.isElementDisplayed || setting.onElementEvent)
     ) {
       const def = typeof setting.default === 'function'
-        ? setting.default(element)
+        ? setting.default(element, { builder })
         : setting.default;
 
       filters.push({

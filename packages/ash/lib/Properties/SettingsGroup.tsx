@@ -1,5 +1,12 @@
 import type { SettingOverride } from '@oakjs/core';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  type KeyboardEvent,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { classNames } from '@junipero/react';
 
 import type { SettingProps } from './Setting';
@@ -57,6 +64,17 @@ const SettingsGroup = ({
 
   const condition = override?.condition || setting.condition;
 
+  const toggle = useCallback(() => {
+    setOpen(o => !o);
+  }, []);
+
+  const onToggleKeyDown = useCallback((e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggle();
+    }
+  }, [toggle]);
+
   if (
     condition &&
     !condition(element, { component, builder })
@@ -68,6 +86,9 @@ const SettingsGroup = ({
     <div className="fields-group oak:flex oak:flex-col oak:gap-4">
       <div
         ref={toggleRef}
+        role="button"
+        tabIndex={0}
+        aria-expanded={open}
         className={classNames(
           'fields-group-toggle oak:flex oak:items-center oak:gap-2',
           'oak:cursor-pointer oak:py-2 oak:px-4 oak:select-none',
@@ -75,7 +96,8 @@ const SettingsGroup = ({
           'oak:font-medium',
           { open, 'oak:border-y oak:border-ash-border': bordered }
         )}
-        onClick={() => setOpen(!open)}
+        onClick={toggle}
+        onKeyDown={onToggleKeyDown}
       >
         <ChevronIcon open={open} className="oak:text-ash-text-muted" />
         <Text>{ setting.label }</Text>

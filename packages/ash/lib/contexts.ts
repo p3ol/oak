@@ -10,7 +10,11 @@ import type {
   ComponentSettingsFieldObject,
   ElementObject,
 } from '@oakjs/core';
-import type { ResolveURLCallback } from '@oakjs/react-renderer';
+import type {
+  RendererComponentsMap,
+  RendererEventCallback,
+  ResolveURLCallback,
+} from '@oakjs/react-renderer';
 
 import type {
   DragSource,
@@ -154,3 +158,16 @@ export declare interface EditorContextValue {
 }
 
 export const EditorContext = createContext<EditorContextValue>(null);
+
+export declare interface PageContextValue {
+  components: RendererComponentsMap;
+  sanitize: (html: string) => string;
+  dark: boolean;
+  /** Inside the builder (empty containers & editing renderers) */
+  editing: boolean;
+  isElementDisplayed(element: ElementObject): boolean;
+  resolveURL?: ResolveURLCallback;
+  onEvent?: RendererEventCallback;
+}
+
+export const PageContext = createContext<PageContextValue>(null);
