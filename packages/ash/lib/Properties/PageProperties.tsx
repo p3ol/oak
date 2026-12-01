@@ -345,7 +345,7 @@ const PageProperties = ({
             <div className="field">
               <FieldControl>
                 <Label className="oak:pt-0!">
-                  <Text name="ash.page.preview">Screen size</Text>
+                  <Text name="ash.page.screenSize">Screen size</Text>
                 </Label>
                 <div className="oak:grid oak:grid-cols-2 oak:gap-2">
                   { presets.map(preset => (
