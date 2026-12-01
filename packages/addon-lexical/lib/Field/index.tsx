@@ -5,18 +5,15 @@ import {
   useRef,
   useState,
 } from 'react';
-import type { InitialConfigType } from '@lexical/react/LexicalComposer';
-import { LexicalComposer } from '@lexical/react/LexicalComposer';
-import { RichTextPlugin } from '@lexical/react/LexicalRichTextPlugin';
+import { defineExtension } from 'lexical';
+import { HorizontalRuleExtension } from '@lexical/extension';
+import { LexicalExtensionComposer } from '@lexical/react/LexicalExtensionComposer';
 import { ContentEditable } from '@lexical/react/LexicalContentEditable';
-import { LexicalErrorBoundary } from '@lexical/react/LexicalErrorBoundary';
 import { HistoryPlugin } from '@lexical/react/LexicalHistoryPlugin';
 import { ListPlugin } from '@lexical/react/LexicalListPlugin';
 import { LinkPlugin } from '@lexical/react/LexicalLinkPlugin';
 import { TablePlugin } from '@lexical/react/LexicalTablePlugin';
-import { HorizontalRulePlugin } from '@lexical/react/LexicalHorizontalRulePlugin';
-import { HorizontalRuleNode } from '@lexical/react/LexicalHorizontalRuleNode';
-import { HeadingNode, QuoteNode } from '@lexical/rich-text';
+import { RichTextExtension } from '@lexical/rich-text';
 import { ListItemNode, ListNode } from '@lexical/list';
 import { AutoLinkNode, LinkNode } from '@lexical/link';
 import { TableCellNode, TableNode, TableRowNode } from '@lexical/table';
@@ -61,8 +58,6 @@ export const DEFAULT_TOOLBAR: LexicalToolbarItem[] = [
 ];
 
 const NODES = [
-  HeadingNode,
-  QuoteNode,
   ListNode,
   ListItemNode,
   LinkNode,
@@ -70,7 +65,6 @@ const NODES = [
   TableNode,
   TableRowNode,
   TableCellNode,
-  HorizontalRuleNode,
 ];
 
 export interface LexicalFieldProps
@@ -108,16 +102,18 @@ const LexicalField = ({
   // The value is only used to create the editor, changes are applied by the
   // sync plugin
   const initialValue = useRef(value);
-  const initialConfig = useMemo<InitialConfigType>(() => ({
+  const extension = useMemo(() => defineExtension({
+    name: '@oakjs/addon-lexical',
     namespace: 'oak-lexical',
     theme,
     nodes: NODES,
     html: htmlConfig,
+    dependencies: [RichTextExtension, HorizontalRuleExtension],
     onError: (error: Error) => {
       // eslint-disable-next-line no-console
       console.error('[oak] Lexical field error:', error);
     },
-    editorState: editor => $importHtml(editor, initialValue.current),
+    $initialEditorState: editor => $importHtml(editor, initialValue.current),
   }), []);
 
   const onChange_ = useCallback((html: string) => {
@@ -135,17 +131,13 @@ const LexicalField = ({
         ref={containerRef}
         className={classNames('oak-lexical-field', className)}
       >
-        <LexicalComposer initialConfig={initialConfig}>
+        <LexicalExtensionComposer extension={extension} contentEditable={null}>
           <Toolbar items={toolbar} fontSizes={fontSizes} />
-          <RichTextPlugin
-            contentEditable={<ContentEditable className="oak-lexical-editor" />}
-            ErrorBoundary={LexicalErrorBoundary}
-          />
+          <ContentEditable className="oak-lexical-editor" />
           <HistoryPlugin />
           <ListPlugin />
           <LinkPlugin />
           <TablePlugin hasCellMerge={false} hasCellBackgroundColor={false} />
-          <HorizontalRulePlugin />
           <SyncPlugin
             value={value}
             onChange={onChange_}
@@ -154,7 +146,7 @@ const LexicalField = ({
             containerRef={containerRef}
             onCursorsChange={onCursorsChange}
           />
-        </LexicalComposer>
+        </LexicalExtensionComposer>
         <Cursors cursors={cursors} />
       </div>
     </LexicalFieldContext>

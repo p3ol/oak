@@ -1,6 +1,6 @@
 import { $getSelection, $isRangeSelection } from 'lexical';
 
-import { createTestEditor } from './testUtils';
+import { createLexicalTestEditor } from '../../../../tests/utils';
 import {
   $getPointOffset,
   $selectOffsets,
@@ -10,7 +10,7 @@ import {
 
 describe('positions', () => {
   it('should convert selections to offsets & back', () => {
-    const editor = createTestEditor(
+    const editor = createLexicalTestEditor(
       '<p>Hello <strong>world</strong></p><ul><li>item</li></ul>'
     );
 

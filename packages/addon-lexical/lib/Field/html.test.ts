@@ -1,8 +1,8 @@
+import { createLexicalTestEditor } from '../../../../tests/utils';
 import { $exportHtml } from './html';
-import { createTestEditor } from './testUtils';
 
 const roundTrip = (html: string) => {
-  const editor = createTestEditor(html);
+  const editor = createLexicalTestEditor(html);
 
   return editor.read(() => $exportHtml(editor));
 };

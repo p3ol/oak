@@ -24,6 +24,7 @@
   },
   "peerDependencies": {
     "@junipero/react": "^3.0.0",
+    "@lexical/extension": "^0.53.0",
     "@lexical/html": "^0.53.0",
     "@lexical/link": "^0.53.0",
     "@lexical/list": "^0.53.0",
@@ -38,6 +39,7 @@
     "react-dom": "^18.0.0 || ^19.0.0"
   },
   "devDependencies": {
+    "@lexical/extension": "0.53.0",
     "@lexical/html": "0.53.0",
     "@lexical/link": "0.53.0",
     "@lexical/list": "0.53.0",
