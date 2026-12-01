@@ -1,4 +1,4 @@
-import { getChangedPaths, getUpdates } from './diff';
+import { getChangedPaths, getUpdates, setIn } from './diff';
 
 describe('diff', () => {
   it('should find changed paths', () => {
@@ -18,5 +18,27 @@ describe('diff', () => {
 
     expect(getUpdates(target, next, [['settings', 'size'], ['content']]))
       .toEqual({ settings: { size: 12, gap: '10px' }, content: 'New' });
+  });
+
+  it('should ignore prototype related keys', () => {
+    const polluted = JSON.parse(
+      '{"__proto__":{"polluted":true},"constructor":{"prototype":{"p":1}}}'
+    );
+    const paths = getChangedPaths({}, polluted);
+
+    expect(paths).toEqual([]);
+
+    getUpdates({}, polluted, [['__proto__', 'polluted']]);
+    setIn({}, ['__proto__', 'polluted'], true);
+    setIn({}, ['constructor', 'prototype', 'polluted'], true);
+
+    expect(({} as any).polluted).toBeUndefined();
+  });
+
+  it('should replace non object values when setting nested values', () => {
+    const target: any = { settings: null };
+    setIn(target, ['settings', 'size'], 6);
+
+    expect(target).toEqual({ settings: { size: 6 } });
   });
 });

@@ -4,6 +4,11 @@ const isPlainObject = (value: unknown): value is Record<string, any> =>
 const isEqual = (a: unknown, b: unknown) =>
   a === b || JSON.stringify(a) === JSON.stringify(b);
 
+const isSafeKey = (key: string) =>
+  !['__proto__', 'constructor', 'prototype'].includes(key);
+
+const isSafePath = (path: string[]) => path.every(isSafeKey);
+
 /**
  * Returns the paths (as arrays of keys) of the values that differ between two
  * objects. Plain objects are compared recursively, other values (including
@@ -18,6 +23,10 @@ export const getChangedPaths = (
   const paths: string[][] = [];
 
   keys.forEach(key => {
+    if (!isSafeKey(key)) {
+      return;
+    }
+
     const a = base?.[key];
     const b = next?.[key];
 
@@ -51,6 +60,10 @@ export const getUpdates = (
   const updates: Record<string, any> = {};
 
   paths.forEach(path => {
+    if (!isSafePath(path)) {
+      return;
+    }
+
     const [top, ...rest] = path;
     let value = next;
     path.forEach(key => { value = value?.[key]; });
@@ -83,6 +96,10 @@ export const getIn = (value: any, path: string[]) =>
   path.reduce((v, key) => v?.[key], value);
 
 export const setIn = (target: any, path: string[], value: unknown) => {
+  if (!isSafePath(path)) {
+    return;
+  }
+
   let node = target;
 
   path.slice(0, -1).forEach(key => {

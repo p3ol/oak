@@ -61,7 +61,7 @@ export const mergeText = (base: string, local: string, remote: string) => {
     return applyTextChange(applyTextChange(base, r), l);
   }
 
-  if (r.end <= l.start) {
+  if (r.end <= l.start && !(r.start === r.end && r.start === l.start)) {
     return applyTextChange(applyTextChange(base, l), r);
   }
 

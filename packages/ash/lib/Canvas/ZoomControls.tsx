@@ -38,6 +38,7 @@ const ZoomControls = ({ onFitWidth }: ZoomControlsProps) => {
     >
       <ToolbarButton
         size="sm"
+        label={builder.getText('ash.zoom.out', 'Zoom out')}
         title={<Text name="ash.zoom.out">Zoom out</Text>}
         shortcut="⌘-"
         onClick={() => zoomOut(150)}
@@ -64,6 +65,7 @@ const ZoomControls = ({ onFitWidth }: ZoomControlsProps) => {
       </InfiniteCanvasZoom>
       <ToolbarButton
         size="sm"
+        label={builder.getText('ash.zoom.in', 'Zoom in')}
         title={<Text name="ash.zoom.in">Zoom in</Text>}
         shortcut="⌘+"
         onClick={() => zoomIn(150)}

@@ -38,6 +38,8 @@ describe('textChanges', () => {
 
   it('should keep the local change when changes overlap', () => {
     expect(mergeText('Click here', 'Tap here', 'Press here')).toBe('Tap here');
+    expect(mergeText('Title', 'Title!', 'Title!')).toBe('Title!');
+    expect(mergeText('Title', 'Title!', 'Title?')).toBe('Title!');
   });
 
   it('should map a position across a change', () => {
