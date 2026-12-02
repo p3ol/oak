@@ -285,7 +285,7 @@ const PageProperties = ({
         ) }
         <div className="oak:flex oak:flex-col oak:gap-4 oak:py-4">
           <SectionTitle>
-            <Text name="ash.page.preview.title">Preview</Text>
+            <Text name="ash.preview.title">Preview</Text>
           </SectionTitle>
           { previewSettingsAbove.length > 0 && (
             <div
@@ -345,7 +345,7 @@ const PageProperties = ({
             <div className="field">
               <FieldControl>
                 <Label className="oak:pt-0!">
-                  <Text name="ash.page.screenSize">Screen size</Text>
+                  <Text name="ash.page.preview">Screen size</Text>
                 </Label>
                 <div className="oak:grid oak:grid-cols-2 oak:gap-2">
                   { presets.map(preset => (
@@ -387,7 +387,7 @@ const PageProperties = ({
               </FieldControl>
             </div>
             <p className="oak:m-0 oak:text-xs oak:text-ash-text-muted">
-              <Text name="ash.page.preview.help">
+              <Text name="ash.preview.help">
                 Responsive settings are applied based on the page width, so you
                 can check how your content behaves on every screen size.
               </Text>
