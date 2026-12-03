@@ -5,6 +5,7 @@ import { buildTree, getAncestors, isSameOrDescendant } from './tree';
 import {
   addStructuralChild,
   canDrop,
+  commitComponentDrop,
   commitDrop,
   getClosestStructuralOwner,
   getDefaultInsertTarget,
@@ -248,6 +249,98 @@ describe('dnd', () => {
     builder.undo();
     expect(builder.getContent().map(e => e.type))
       .toEqual(['row', 'clickable', 'foldable']);
+  });
+
+  it('should insert components once their beforeInsert hook resolves', async () => {
+    const beforeInsert = vi.fn(async () => ({ content: 'Picked' }));
+    const builder = getBuilder(content(), [{
+      components: [{
+        id: 'picked',
+        name: 'Picked',
+        construct: () => ({ type: 'picked', content: 'Default' }),
+        beforeInsert,
+      }],
+    }]);
+    builder.resetHistory();
+    const tree = buildTree(builder, builder.getContent());
+    const col2 = tree.nodes.get('col2');
+
+    const added = await commitComponentDrop(builder, tree, 'picked', {
+      container: col2.element.content as ElementObject[],
+      owner: col2.element,
+      containerKey: 'content',
+      index: 0,
+    });
+
+    expect(beforeInsert).toHaveBeenCalledWith({ builder });
+    expect(added).toMatchObject({ type: 'picked', content: 'Picked' });
+    expect(builder.getElement('col2', { deep: true }).content).toEqual([added]);
+
+    builder.undo();
+    expect(builder.getElement('col2', { deep: true }).content).toEqual([]);
+  });
+
+  it('should not insert components whose beforeInsert hook cancels', async () => {
+    const builder = getBuilder(content(), [{
+      components: [{
+        id: 'picked',
+        name: 'Picked',
+        construct: () => ({ type: 'picked' }),
+        beforeInsert: async () => false,
+      }],
+    }]);
+    const tree = buildTree(builder, builder.getContent());
+
+    expect(await commitComponentDrop(builder, tree, 'picked', {
+      container: builder.getContent(),
+      owner: null,
+      containerKey: 'root',
+      index: 0,
+    })).toBeUndefined();
+    expect(builder.getContent().map(e => e.type))
+      .toEqual(['row', 'clickable', 'foldable']);
+  });
+
+  it('should insert into the current content once beforeInsert resolves', async () => {
+    let resolve: (values: Partial<ElementObject>) => void;
+    const builder = getBuilder(content(), [{
+      components: [{
+        id: 'picked',
+        name: 'Picked',
+        construct: () => ({ type: 'picked' }),
+        beforeInsert: () => new Promise(r => { resolve = r; }),
+      }],
+    }]);
+    const tree = buildTree(builder, builder.getContent());
+    const col2 = tree.nodes.get('col2');
+
+    const promise = commitComponentDrop(builder, tree, 'picked', {
+      container: col2.element.content as ElementObject[],
+      owner: col2.element,
+      containerKey: 'content',
+      index: 3,
+    });
+
+    builder.setContent(content());
+    resolve({ content: 'Picked' });
+
+    const added = await promise;
+
+    expect(builder.getElement('col2', { deep: true }).content).toEqual([added]);
+  });
+
+  it('should insert components without beforeInsert right away', () => {
+    const builder = getBuilder(content());
+    const tree = buildTree(builder, builder.getContent());
+
+    commitComponentDrop(builder, tree, 'button', {
+      container: builder.getContent(),
+      owner: null,
+      containerKey: 'root',
+      index: 0,
+    });
+
+    expect(builder.getContent()[0].type).toBe('button');
   });
 
   it('should find a default insert target', () => {

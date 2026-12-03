@@ -47,6 +47,7 @@ export class Component {
     element: ElementObject, { builder }: { builder: Builder }
   ) => ElementObject;
   construct: (opts?: { builder?: Builder }) => ElementObject;
+  beforeInsert?: ComponentObject['beforeInsert'];
   duplicate: (elmt?: ElementObject) => ElementObject;
   icon: any;
   getContainers: (element: ElementObject) => ElementObject[][];
@@ -83,6 +84,7 @@ export class Component {
     this.render = props.render;
     this.sanitize = props.sanitize;
     this.construct = props.construct;
+    this.beforeInsert = props.beforeInsert;
     this.duplicate = props.duplicate;
     this.icon = props.icon;
     this.getContainers = props.getContainers;
@@ -128,6 +130,7 @@ export class Component {
       render: this.render,
       sanitize: this.sanitize,
       construct: this.construct,
+      beforeInsert: this.beforeInsert,
       duplicate: this.duplicate,
       getContainers: this.getContainers,
     };

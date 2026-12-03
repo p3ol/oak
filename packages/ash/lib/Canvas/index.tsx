@@ -18,6 +18,7 @@ import { useBuilder, useEditor } from '../hooks';
 import {
   type DomDropResult,
   canDrag,
+  commitComponentDrop,
   commitDrop,
   resolveDomDrop,
 } from '../dnd';
@@ -522,21 +523,27 @@ const Canvas = () => {
     }
   };
 
-  const onFrameDrop = (e: DragEvent<HTMLDivElement>) => {
+  const onFrameDrop = async (e: DragEvent<HTMLDivElement>) => {
     const result = resolveNativeDrop(e);
     e.preventDefault();
     e.stopPropagation();
     setDropIndicator(null);
 
-    if (result && dragSource) {
-      const element = commitDrop(builder, tree, dragSource, result.target);
+    setDragSource(null);
 
-      if (element?.id !== undefined) {
-        select(String(element.id));
-      }
+    if (!result || !dragSource) {
+      return;
     }
 
-    setDragSource(null);
+    const element = dragSource.type === 'component'
+      ? await commitComponentDrop(
+        builder, tree, dragSource.componentId, result.target,
+      )
+      : commitDrop(builder, tree, dragSource, result.target);
+
+    if (element?.id !== undefined) {
+      select(String(element.id));
+    }
   };
 
   // Clicking on the empty canvas (outside of the page & controls) clears the

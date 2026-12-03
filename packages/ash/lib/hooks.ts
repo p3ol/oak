@@ -28,7 +28,7 @@ import {
   EditorContext,
 } from './contexts';
 import type { PreviewValue } from './types';
-import { commitDrop, getDefaultInsertTarget } from './dnd';
+import { commitComponentDrop, getDefaultInsertTarget } from './dnd';
 import {
   parseClipboardElements,
   pasteElements,
@@ -263,15 +263,12 @@ export const useCatalogue = () => {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   ), [builder, addons]);
 
-  const insert = useCallback((component: ComponentObject) => {
+  const insert = useCallback(async (component: ComponentObject) => {
     const target = getDefaultInsertTarget(
       builder, tree, component.id, selectedId
     );
-    const element = commitDrop(
-      builder,
-      tree,
-      { type: 'component', componentId: component.id },
-      target,
+    const element = await commitComponentDrop(
+      builder, tree, component.id, target,
     );
 
     if (element?.id !== undefined) {

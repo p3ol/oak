@@ -11,6 +11,7 @@ import {
   type TreeContainer,
   type TreeNode,
   ROOT_CONTAINER_KEY,
+  buildTree,
   findContainer,
   isSameOrDescendant,
 } from './tree';
@@ -179,6 +180,62 @@ export const commitDrop = (
   return builder.moveElement(element, container[Math.max(0, index)], {
     parent: container,
     position: 'before',
+  });
+};
+
+const resolveTarget = (
+  tree: ContentTree,
+  target: DropTarget,
+): DropTarget | undefined => {
+  const container = target.owner
+    ? tree.nodes.get(String(target.owner.id))?.containers
+      .find(c => c.key === target.containerKey)
+    : tree.root;
+
+  return container && {
+    container: container.elements,
+    owner: container.owner,
+    containerKey: container.key,
+    index: Math.min(target.index, container.elements.length),
+  };
+};
+
+export const commitComponentDrop = async (
+  builder: Builder,
+  tree: ContentTree,
+  componentId: string,
+  target: DropTarget,
+): Promise<ElementObject | undefined> => {
+  const source: DragSource = { type: 'component', componentId };
+  const component = builder.getComponent(componentId) as ComponentObject;
+
+  if (!component?.beforeInsert) {
+    return commitDrop(builder, tree, source, target);
+  }
+
+  if (!canDrop(builder, tree, source, target)) {
+    return;
+  }
+
+  const values = await component.beforeInsert({ builder });
+
+  if (!values) {
+    return;
+  }
+
+  const current = buildTree(builder, builder.getContent());
+  const resolved = resolveTarget(current, target);
+
+  if (!resolved || !canDrop(builder, current, source, resolved)) {
+    return;
+  }
+
+  return builder.addElement({
+    ...builder.createElement(component.id, { component }),
+    ...values,
+  }, {
+    parent: resolved.container,
+    index: resolved.index,
   });
 };
 

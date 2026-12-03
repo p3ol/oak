@@ -24,6 +24,7 @@ import {
   DRAG_DATA_KEY,
   canDrag,
   canDrop,
+  commitComponentDrop,
   commitDrop,
   parseDragData,
 } from '../dnd';
@@ -72,27 +73,34 @@ const useLayerDrop = (getTarget: (after: boolean) => DropTarget | null) => {
 
   const onDragLeave = () => setPosition(null);
 
-  const onDrop = (data: any, direction: 'before' | 'after', e: DragEvent) => {
+  const onDrop = async (
+    data: any,
+    direction: 'before' | 'after',
+    e: DragEvent,
+  ) => {
     e.stopPropagation();
     setPosition(null);
+    setDragSource(null);
 
     const source: DragSource | null = parseDragData(data) || dragSource;
     const target = getTarget(direction === 'after');
 
-    if (source && target) {
-      const element = commitDrop(builder, tree, source, target);
-
-      // Moved elements stay selected
-      if (source.type === 'element' && (source.ids?.length || 0) > 1) {
-        if (element) {
-          selectMany(source.ids);
-        }
-      } else if (element?.id !== undefined) {
-        select(String(element.id));
-      }
+    if (!source || !target) {
+      return;
     }
 
-    setDragSource(null);
+    const element = source.type === 'component'
+      ? await commitComponentDrop(builder, tree, source.componentId, target)
+      : commitDrop(builder, tree, source, target);
+
+    // Moved elements stay selected
+    if (source.type === 'element' && (source.ids?.length || 0) > 1) {
+      if (element) {
+        selectMany(source.ids);
+      }
+    } else if (element?.id !== undefined) {
+      select(String(element.id));
+    }
   };
 
   return { position, onDragOver, onDragLeave, onDrop };

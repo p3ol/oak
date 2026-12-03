@@ -241,9 +241,14 @@ export declare interface ComponentObject {
     element: ElementObject, { builder }: { builder: Builder }
   ): ElementObject
   construct?(opts?: { builder?: Builder }): ElementObject;
+  beforeInsert?(opts: { builder: Builder }): ComponentBeforeInsertResult |
+    Promise<ComponentBeforeInsertResult>;
   duplicate?(elmt?: ElementObject): ElementObject;
   getContainers?(element: ElementObject): ElementObject[][];
 }
+
+export declare type ComponentBeforeInsertResult =
+  Partial<ElementObject> | false | null | undefined;
 
 export declare interface ComponentsGroupObject {
   type: string;
