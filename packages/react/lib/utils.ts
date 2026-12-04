@@ -13,11 +13,35 @@ export const sanitizeHTML = (content: string, opts?: {
     const parsed = new (opts?.parser || DOMParser)()
       .parseFromString(`<body>${content}</body>`, 'text/html');
 
-    // Remove script & style tags
-    ['script', 'style', 'iframe', 'object', 'video', 'audio'].forEach(t => {
+    [
+      'script', 'style', 'iframe', 'frame', 'frameset', 'object', 'embed',
+      'video', 'audio', 'svg', 'math', 'template', 'noscript', 'base', 'link',
+      'meta',
+    ].forEach(t => {
       getElements(parsed, t).forEach(item => {
         if (item.parentNode) {
           item.parentNode.removeChild(item);
+        }
+      });
+    });
+
+    getElements(parsed, '*').forEach(item => {
+      const tag = (item.localName || item.nodeName).toLowerCase();
+
+      Array.from(item.attributes || []).forEach(({ name, value }) => {
+        const attr = name.toLowerCase();
+        const url = Array.from(value || '')
+          .filter(c => c.charCodeAt(0) > 32)
+          .join('')
+          .toLowerCase();
+
+        if (
+          attr.startsWith('on') ||
+          attr === 'srcdoc' ||
+          /^(javascript|vbscript):/.test(url) ||
+          (url.startsWith('data:') && !(tag === 'img' && attr === 'src'))
+        ) {
+          item.removeAttribute(name);
         }
       });
     });
