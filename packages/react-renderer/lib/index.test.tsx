@@ -1,8 +1,11 @@
 import type { ReactNode } from 'react';
 import { act, fireEvent, render } from '@testing-library/react';
 
-import type { ElementObject, RendererComponentProps } from './types';
+import type { ElementObject } from './types';
 import {
+  type ButtonProps,
+  type FoldableProps,
+  type ImageProps,
   REVEAL_EVENT,
   baseComponents,
   getColClasses,
@@ -21,7 +24,7 @@ const components = baseComponents();
  */
 const renderElement = (
   element: ElementObject,
-  props: Partial<RendererComponentProps> = {},
+  props: Partial<ButtonProps & FoldableProps & ImageProps> = {},
 ): ReactNode => {
   const Component = components[element.type];
 
@@ -261,6 +264,64 @@ describe('components', () => {
     expect(onEvent).toHaveBeenCalledWith('subscribe', element);
   });
 
+  it('should wrap buttons & customize them', () => {
+    const element = {
+      id: 'b',
+      type: 'button',
+      url: '/go',
+      content: 'Go',
+      styles: { backgroundColor: '#ff0000', marginTop: '10px' },
+    };
+    const { container, rerender } = render(renderElement(element, {
+      wrapped: true,
+      unstyled: true,
+      asLink: false,
+      buttonStyleProperties: ['backgroundColor'],
+      buttonAttributes: { className: 'my-button', role: 'link' },
+    }));
+    const root = container.querySelector<HTMLElement>('[data-oak-id="b"]');
+    const button = root.querySelector('button');
+
+    expect(root.tagName).toBe('DIV');
+    expect(root.style.marginTop).toBe('10px');
+    expect(root.style.backgroundColor).toBe('');
+    expect(button.className).toBe('my-button');
+    expect(button.getAttribute('role')).toBe('link');
+    expect(button.getAttribute('type')).toBe('button');
+    expect(button.style.backgroundColor).toBe('rgb(255, 0, 0)');
+
+    rerender(renderElement(element, {
+      buttonAttributes: { className: 'my-button' },
+    }));
+
+    const link = container.querySelector<HTMLElement>('[data-oak-id="b"]');
+
+    expect(link.tagName).toBe('A');
+    expect(link.className).toContain('oak:inline-flex');
+    expect(link.className).toContain('my-button');
+    expect(link.style.backgroundColor).toBe('rgb(255, 0, 0)');
+  });
+
+  it('should customize images', () => {
+    const { container } = render(renderElement({
+      id: 'i',
+      type: 'image',
+      url: 'https://example.com/a.png',
+    }, {
+      tag: 'figure',
+      unstyled: true,
+      imageAttributes: { className: 'my-image', style: { width: '10px' } },
+    }));
+    const root = container.querySelector<HTMLElement>('[data-oak-id="i"]');
+    const img = root.querySelector('img');
+
+    expect(root.tagName).toBe('FIGURE');
+    expect(root.style.textAlign).toBe('');
+    expect(img.className).toBe('my-image');
+    expect(img.style.width).toBe('10px');
+    expect(img.style.maxWidth).toBe('');
+  });
+
   it('should toggle foldable content', () => {
     const element = {
       id: 'f',
@@ -284,6 +345,50 @@ describe('components', () => {
 
     fireEvent.click(getByText('Less'));
     expect(isHidden('Content')).toBe(true);
+  });
+
+  it('should leave hidden foldable sections out of the DOM when asked to', () => {
+    const element = {
+      id: 'f',
+      type: 'foldable',
+      seeMore: [{ id: 'm', type: 'text', content: 'More' }],
+      seeLess: [{ id: 'l', type: 'text', content: 'Less' }],
+      content: [{ id: 'c', type: 'text', content: 'Content' }],
+    };
+    const props = {
+      unmountHidden: true,
+      nativeToggle: true,
+      toggleHeadingLevel: 2,
+      toggleAttributes: { className: 'toggle' },
+      contentAttributes: { className: 'content' },
+    };
+    const { container, getByText, queryByText, rerender } = render(
+      renderElement(element, props)
+    );
+
+    expect(queryByText('Content')).toBeNull();
+    expect(queryByText('Less')).toBeNull();
+
+    const toggle = getByText('More').closest('button');
+
+    expect(toggle.className).toContain('toggle');
+    expect(toggle.parentElement.getAttribute('role')).toBe('heading');
+    expect(toggle.parentElement.getAttribute('aria-level')).toBe('2');
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(container.querySelectorAll('button')).toHaveLength(1);
+
+    fireEvent.click(toggle);
+
+    const content = getByText('Content').closest('.content');
+
+    expect(content.id).toBe(toggle.getAttribute('aria-controls'));
+    expect(content.getAttribute('aria-labelledby')).toBe(toggle.id);
+    expect(getByText('Less').closest('button')).toBe(toggle);
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+
+    rerender(renderElement(element, { ...props, editing: true }));
+    expect(getByText('More').closest('[hidden]')).not.toBeNull();
+    expect(getByText('Content').closest('[hidden]')).toBeNull();
   });
 
   it('should reveal hidden foldable sections on demand', () => {

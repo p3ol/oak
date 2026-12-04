@@ -94,8 +94,10 @@ exports[`components > should toggle foldable content 1`] = `
     data-oak-type="foldable"
   >
     <div
+      aria-labelledby="_r_0_-seeMore"
       data-oak-container="content"
       hidden=""
+      id="_r_0_-content"
     >
       <div
         data-oak-id="c"
@@ -105,9 +107,11 @@ exports[`components > should toggle foldable content 1`] = `
       </div>
     </div>
     <div
+      aria-controls="_r_0_-content"
       aria-expanded="false"
       class="oak:cursor-pointer"
       data-oak-container="seeMore"
+      id="_r_0_-seeMore"
       role="button"
       tabindex="0"
     >
@@ -119,10 +123,12 @@ exports[`components > should toggle foldable content 1`] = `
       </div>
     </div>
     <div
+      aria-controls="_r_0_-content"
       aria-expanded="false"
       class="oak:cursor-pointer"
       data-oak-container="seeLess"
       hidden=""
+      id="_r_0_-seeLess"
       role="button"
       tabindex="0"
     >

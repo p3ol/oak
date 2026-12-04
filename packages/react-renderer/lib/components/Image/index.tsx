@@ -1,7 +1,30 @@
-import type { CSSProperties } from 'react';
+import type {
+  CSSProperties,
+  ElementType,
+  ImgHTMLAttributes,
+} from 'react';
+import { classNames } from '@junipero/core';
 
 import type { RendererComponentProps } from '../../types';
 import { isCSSVariable, mergeAttributes, toCSSUnit } from '../../utils';
+
+export declare interface ImageProps extends RendererComponentProps {
+  /**
+   * Tag of the root node (`div` by default)
+   */
+  tag?: ElementType;
+  /**
+   * Additional attributes of the `<img>` (e.g. class names, sizes)
+   */
+  imageAttributes?: ImgHTMLAttributes<HTMLImageElement> &
+    Record<`data-${string}`, string | undefined>;
+  /**
+   * Leaves out the default classes & styles (alignment, sizing) of the root
+   * node & of the `<img>`, the ones coming from the element's settings
+   * excepted
+   */
+  unstyled?: boolean;
+}
 
 const Image = ({
   element,
@@ -9,7 +32,10 @@ const Image = ({
   editing,
   dark,
   resolveURL,
-}: RendererComponentProps) => {
+  tag: Tag = 'div',
+  imageAttributes,
+  unstyled,
+}: ImageProps) => {
   const url = element.url && resolveURL
     ? resolveURL(element.url, element)
     : element.url;
@@ -17,30 +43,37 @@ const Image = ({
   const src = isCSSVariable(url) ? '' : url;
 
   const size = element.settings?.size || 'auto';
-  const imageStyle: CSSProperties = size === 'custom'
-    ? {
-      width: toCSSUnit(element.settings?.width),
-      height: toCSSUnit(element.settings?.height),
-      maxWidth: '100%',
-    }
-    : size === 'full'
-      ? { maxWidth: 'none' }
-      : { maxWidth: '100%', height: 'auto' };
+  const imageStyle: CSSProperties = unstyled
+    ? {}
+    : size === 'custom'
+      ? {
+        width: toCSSUnit(element.settings?.width),
+        height: toCSSUnit(element.settings?.height),
+        maxWidth: '100%',
+      }
+      : size === 'full'
+        ? { maxWidth: 'none' }
+        : { maxWidth: '100%', height: 'auto' };
+  const textAlign = element.settings?.textAlign || (!unstyled && 'left');
 
   return (
-    <div
+    <Tag
       { ...mergeAttributes(attributes, {
-        style: { textAlign: element.settings?.textAlign || 'left' },
+        style: textAlign ? { textAlign } : undefined,
       }) }
     >
       { src ? (
         <img
-          className="oak:inline-block oak:align-middle"
           src={src}
           alt={element.settings?.alt || ''}
           title={element.settings?.description || undefined}
-          style={imageStyle}
           draggable={editing ? false : undefined}
+          { ...imageAttributes }
+          className={classNames(
+            !unstyled && 'oak:inline-block oak:align-middle',
+            imageAttributes?.className,
+          ) || undefined}
+          style={{ ...imageStyle, ...imageAttributes?.style }}
         />
       ) : editing ? (
         <div
@@ -55,7 +88,7 @@ const Image = ({
           No image
         </div>
       ) : null }
-    </div>
+    </Tag>
   );
 };
 

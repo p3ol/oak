@@ -1,10 +1,10 @@
 import type { RendererComponentsMap } from '../types';
-import Button from './Button';
+import Button, { type ButtonProps } from './Button';
 import Clickable from './Clickable';
 import Col from './Col';
 import EmptySpace from './EmptySpace';
-import Foldable from './Foldable';
-import Image from './Image';
+import Foldable, { type FoldableProps } from './Foldable';
+import Image, { type ImageProps } from './Image';
 import Row from './Row';
 import Text from './Text';
 import Title from './Title';
@@ -19,6 +19,12 @@ export {
   Row,
   Text,
   Title,
+};
+
+export type {
+  ButtonProps,
+  FoldableProps,
+  ImageProps,
 };
 
 export { default as HTMLContent, type HTMLContentProps } from './HTMLContent';

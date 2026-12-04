@@ -14,7 +14,7 @@
 import type { RendererComponentsMap } from './types';
 import Col from './components/Col';
 import EmptySpace from './components/EmptySpace';
-import Image from './components/Image';
+import Image, { type ImageProps } from './components/Image';
 import Row from './components/Row';
 import Text from './components/Text';
 import Title from './components/Title';
@@ -26,6 +26,10 @@ export {
   Row,
   Text,
   Title,
+};
+
+export type {
+  ImageProps,
 };
 
 export {
