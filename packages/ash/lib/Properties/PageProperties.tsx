@@ -58,6 +58,7 @@ const PageProperties = ({
   const { builder, addons, pageTitle, pageDescription } = useBuilder();
   const {
     pageWidth,
+    pageWidthFixed,
     setPageWidth,
     previewModes,
     previewMode,
@@ -342,56 +343,60 @@ const PageProperties = ({
                 </FieldControl>
               </div>
             ) }
-            <div className="field">
-              <FieldControl>
-                <Label className="oak:pt-0!">
-                  <Text name="ash.page.preview">Screen size</Text>
-                </Label>
-                <div className="oak:grid oak:grid-cols-2 oak:gap-2">
-                  { presets.map(preset => (
-                    <button
-                      key={preset.id}
-                      type="button"
-                      onClick={() => setPageWidth(preset.width)}
-                      className={classNames(
-                        'oak:flex oak:flex-col oak:items-start oak:gap-0.5',
-                        'oak:px-3 oak:py-2 oak:rounded oak:border oak:cursor-pointer',
-                        'oak:text-left oak:bg-ash-surface',
-                        pageWidth === preset.width
-                          ? 'oak:border-velvet oak:bg-ash-accent-soft'
-                          : 'oak:border-ash-border oak:hover:border-ash-text-muted',
-                      )}
-                    >
-                      <span className="oak:text-sm oak:text-ash-text">
-                        <Text>{ preset.name }</Text>
-                      </span>
-                      <span className="oak:text-xs oak:text-ash-text-muted">
-                        { preset.width }px
-                      </span>
-                    </button>
-                  )) }
+            { !pageWidthFixed && (
+              <>
+                <div className="field">
+                  <FieldControl>
+                    <Label className="oak:pt-0!">
+                      <Text name="ash.page.preview">Screen size</Text>
+                    </Label>
+                    <div className="oak:grid oak:grid-cols-2 oak:gap-2">
+                      { presets.map(preset => (
+                        <button
+                          key={preset.id}
+                          type="button"
+                          onClick={() => setPageWidth(preset.width)}
+                          className={classNames(
+                            'oak:flex oak:flex-col oak:items-start oak:gap-0.5',
+                            'oak:px-3 oak:py-2 oak:rounded oak:border oak:cursor-pointer',
+                            'oak:text-left oak:bg-ash-surface',
+                            pageWidth === preset.width
+                              ? 'oak:border-velvet oak:bg-ash-accent-soft'
+                              : 'oak:border-ash-border oak:hover:border-ash-text-muted',
+                          )}
+                        >
+                          <span className="oak:text-sm oak:text-ash-text">
+                            <Text>{ preset.name }</Text>
+                          </span>
+                          <span className="oak:text-xs oak:text-ash-text-muted">
+                            { preset.width }px
+                          </span>
+                        </button>
+                      )) }
+                    </div>
+                  </FieldControl>
                 </div>
-              </FieldControl>
-            </div>
-            <div className="field">
-              <FieldControl>
-                <Label className="oak:pt-0!">
-                  <Text name="ash.page.width">Width (px)</Text>
-                </Label>
-                <TextField
-                  key={pageWidth}
-                  type="number"
-                  value={String(pageWidth)}
-                  onChange={onWidthChange}
-                />
-              </FieldControl>
-            </div>
-            <p className="oak:m-0 oak:text-xs oak:text-ash-text-muted">
-              <Text name="ash.preview.help">
-                Responsive settings are applied based on the page width, so you
-                can check how your content behaves on every screen size.
-              </Text>
-            </p>
+                <div className="field">
+                  <FieldControl>
+                    <Label className="oak:pt-0!">
+                      <Text name="ash.page.width">Width (px)</Text>
+                    </Label>
+                    <TextField
+                      key={pageWidth}
+                      type="number"
+                      value={String(pageWidth)}
+                      onChange={onWidthChange}
+                    />
+                  </FieldControl>
+                </div>
+                <p className="oak:m-0 oak:text-xs oak:text-ash-text-muted">
+                  <Text name="ash.preview.help">
+                    Responsive settings are applied based on the page width, so
+                    you can check how your content behaves on every screen size.
+                  </Text>
+                </p>
+              </>
+            ) }
           </div>
           { previewSettingsBelow.length > 0 && (
             <div

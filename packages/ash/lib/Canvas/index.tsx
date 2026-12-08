@@ -81,6 +81,7 @@ const Canvas = () => {
     builder,
     rootRef,
     renderPageHead,
+    canvasOverlay,
     shortcutsEnabled = true,
   } = useBuilder();
   const editor = useEditor();
@@ -101,6 +102,7 @@ const Canvas = () => {
     setDragSource,
     setDropIndicator,
     registerCanvas,
+    canvasPanelOpened,
   } = editor;
 
   // Keep the latest values available to window event listeners
@@ -218,9 +220,9 @@ const Canvas = () => {
   useLayoutEffect(() => {
     fitWidth(mounted.current ? 200 : 0);
     mounted.current = true;
-  // Only refit when the page width changes
+  // Only refit when the page width or the canvas width change
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pageWidth]);
+  }, [pageWidth, canvasPanelOpened]);
 
   const onWindowMouseMove = useCallback((e: MouseEvent) => {
     const drag = pointerDrag.current;
@@ -555,7 +557,7 @@ const Canvas = () => {
       activeTool === 'move' &&
       e.button === 0 &&
       !frameRef.current?.contains(target) &&
-      !target.closest?.('.oak-ash-toolbar, .oak-ash-zoom')
+      !target.closest?.('.oak-ash-toolbar, .oak-ash-zoom, .oak-ash-canvas-overlay')
     ) {
       startMarquee(e);
     }
@@ -610,6 +612,14 @@ const Canvas = () => {
         <>
           <Toolbar />
           <ZoomControls onFitWidth={() => fitWidth(200)} />
+          { canvasOverlay && (
+            <div
+              className="oak-ash-canvas-overlay oak:contents"
+              onMouseDown={e => e.stopPropagation()}
+            >
+              { canvasOverlay }
+            </div>
+          ) }
           { marquee && (
             <div
               className={classNames(

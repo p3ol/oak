@@ -17,6 +17,7 @@ import type {
 } from '@oakjs/react-renderer';
 
 import type {
+  CanvasPanel,
   DragSource,
   DropIndicator,
   Collaborator,
@@ -61,6 +62,10 @@ export declare interface BuilderContextValue {
   pageClassName?: string;
   /** Displayed in the canvas when the page is empty, below the hint */
   emptyPageContent?: ReactNode;
+  /** Panel displayed next to the canvas */
+  canvasPanel?: CanvasPanel;
+  /** Displayed above the canvas */
+  canvasOverlay?: ReactNode;
   floatingsRef?: RefObject<HTMLDivElement>;
   polyfills?: {
     DOMParser: typeof DOMParser;
@@ -97,6 +102,8 @@ export declare interface EditorContextValue {
   /** Tool currently in use (e.g. `pan` while holding space) */
   activeTool: Tool;
   pageWidth: number;
+  /** The page width is set by the builder and can't be changed */
+  pageWidthFixed: boolean;
   previewModes: PreviewMode[];
   previewMode: PreviewMode;
   /** Other users editing the content */
@@ -124,6 +131,9 @@ export declare interface EditorContextValue {
   setPageValue(value: PageValue): void;
   /** Theme used to display the content inside the canvas */
   canvasTheme: Theme;
+  /** Whether the canvas panel is opened (see `CanvasPanel`) */
+  canvasPanelOpened: boolean;
+  setCanvasPanelOpened(opened: boolean): void;
   dragSource: DragSource | null;
   dropIndicator: DropIndicator | null;
   frameRef: RefObject<HTMLDivElement>;

@@ -87,6 +87,92 @@ describe('<Builder />', () => {
     expect(articleButton.getAttribute('aria-pressed')).toBe('true');
   });
 
+  it('should not render a canvas panel by default', () => {
+    const { container } = render(
+      <Builder addons={[baseAddon()]} defaultValue={content} />
+    );
+
+    expect(container.querySelector('.oak-ash-canvas-panel')).toBeNull();
+    expect(container.querySelector('.oak-ash-canvas-panel-toggle')).toBeNull();
+    expect(container.querySelector('.oak-ash-canvas-overlay')).toBeNull();
+  });
+
+  it('should render a canvas panel that can be closed & opened again', () => {
+    const PanelContent = () => {
+      const { content: value } = useBuilder();
+      const { previewMode } = useEditor();
+
+      return (
+        <div data-testid="panel">
+          { previewMode.id }:{ String(value[0]?.content) }
+        </div>
+      );
+    };
+
+    const OpenButton = () => {
+      const { canvasPanelOpened, setCanvasPanelOpened } = useEditor();
+
+      return !canvasPanelOpened && (
+        <button type="button" onClick={() => setCanvasPanelOpened(true)}>
+          Open panel
+        </button>
+      );
+    };
+
+    const { getByTestId, getByRole, queryByRole, queryByTestId } = render(
+      <Builder
+        addons={[baseAddon()]}
+        defaultValue={[{ id: 'title', type: 'title', content: 'Hello' }]}
+        canvasPanel={{ render: () => <PanelContent /> }}
+        canvasOverlay={<OpenButton />}
+      />
+    );
+
+    expect(getByTestId('panel').textContent).toBe('page:Hello');
+    expect(queryByRole('button', { name: 'Open panel' })).toBeNull();
+
+    fireEvent.click(getByRole('button', { name: 'Hide panel' }));
+    expect(queryByTestId('panel')).toBeNull();
+
+    fireEvent.click(getByRole('button', { name: 'Show panel' }));
+    expect(getByTestId('panel').textContent).toBe('page:Hello');
+
+    fireEvent.click(getByRole('button', { name: 'Hide panel' }));
+    fireEvent.click(getByRole('button', { name: 'Open panel' }));
+    expect(getByTestId('panel').textContent).toBe('page:Hello');
+  });
+
+  it('should render a canvas panel on the left of the canvas', () => {
+    const { container, getByRole } = render(
+      <Builder
+        addons={[baseAddon()]}
+        defaultValue={content}
+        canvasPanel={{ side: 'left', render: () => null }}
+      />
+    );
+
+    expect(container.querySelector('.oak-ash-canvas-panel').className)
+      .toContain('oak:order-first');
+
+    fireEvent.click(getByRole('button', { name: 'Hide panel' }));
+    expect(container.querySelector('.oak-ash-canvas-panel-toggle').className)
+      .toContain('oak:left-0');
+  });
+
+  it('should hide the screen size settings when the page width is fixed', () => {
+    const { container, queryByText } = render(
+      <Builder
+        addons={[baseAddon()]}
+        defaultValue={content}
+        pageWidth={375}
+      />
+    );
+
+    expect(queryByText('Screen size')).toBeNull();
+    expect((container.querySelector('.oak-ash-frame-wrapper') as HTMLElement)
+      .style.width).toBe('375px');
+  });
+
   it('should handle interface & canvas themes separately', () => {
     const { container, getByRole } = render(
       <Builder

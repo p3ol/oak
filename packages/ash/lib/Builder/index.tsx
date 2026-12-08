@@ -22,6 +22,7 @@ import type { ResolveURLCallback } from '@oakjs/react-renderer';
 
 import type {
   AshAddonObject,
+  CanvasPanel,
   Collaborator,
   FieldCursor,
   DragSource,
@@ -59,6 +60,7 @@ import {
   isDisplayedWith,
 } from '../previews';
 import Canvas from '../Canvas';
+import Panel from '../Canvas/Panel';
 import Layers from '../Layers';
 import Insert from '../Insert';
 import Properties from '../Properties';
@@ -86,6 +88,11 @@ export declare interface BuilderProps
   options?: Partial<BuilderOptions>;
   /** Initial width of the page preview, in px */
   defaultPageWidth?: number;
+  /**
+   * Width of the page preview, in px, which can't be changed then (the
+   * screen size settings are hidden)
+   */
+  pageWidth?: number;
   pagePresets?: PagePreset[];
   /**
    * Title of the page properties (displayed when nothing is selected),
@@ -123,6 +130,16 @@ export declare interface BuilderProps
    */
   previewModes?: PreviewMode[];
   defaultPreviewMode?: string;
+  /**
+   * Panel displayed next to the canvas, which can be hidden & shown again
+   */
+  canvasPanel?: CanvasPanel;
+  /**
+   * Displayed above the canvas & positioned by its own styles (e.g. custom
+   * actions). It is rendered inside the builder: it can use the `useBuilder`
+   * & `useEditor` hooks (e.g. `setCanvasPanelOpened`).
+   */
+  canvasOverlay?: ReactNode;
   /**
    * Settings displayed in the page properties' preview section, previewing
    * states of the content in the canvas (e.g. a submitted form), merged with
@@ -221,6 +238,7 @@ const Builder = ({
   activeTextSheet,
   options,
   defaultPageWidth = 1024,
+  pageWidth: pageWidthProp,
   pagePresets,
   pageTitle,
   pageDescription,
@@ -232,6 +250,8 @@ const Builder = ({
   emptyPageContent,
   previewModes: previewModesProp,
   defaultPreviewMode,
+  canvasPanel,
+  canvasOverlay,
   previewSettings: previewSettingsProp,
   theme = 'auto',
   defaultCanvasTheme,
@@ -301,7 +321,12 @@ const Builder = ({
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [tool, setTool] = useState<Tool>('move');
   const [temporaryPan, setTemporaryPan] = useState(false);
-  const [pageWidth, setPageWidth] = useState(defaultPageWidth);
+  const [pageWidthState, setPageWidth] = useState(defaultPageWidth);
+  const pageWidth = pageWidthProp ?? pageWidthState;
+  const pageWidthFixed = pageWidthProp !== undefined;
+  const [canvasPanelOpened, setCanvasPanelOpened] = useState(
+    canvasPanel?.defaultOpened ?? true
+  );
   const previewModes = useMemo(() => (
     previewModesProp?.length ? previewModesProp : defaultPreviewModes()
   ), [previewModesProp]);
@@ -492,6 +517,8 @@ const Builder = ({
     shortcutsEnabled,
     renderPageHead,
     emptyPageContent,
+    canvasPanel,
+    canvasOverlay,
     onImageUpload,
     resolveURL,
     ...hasOnSave && { save },
@@ -501,7 +528,8 @@ const Builder = ({
     builder, content, version, addons, canUndo, canRedo, polyfills,
     history?.canUndo, history?.canRedo, undo, redo,
     pageClassName, pageTitle, pageDescription, shortcutsEnabled,
-    renderPageHead, emptyPageContent, onImageUpload, resolveURL,
+    renderPageHead, emptyPageContent, canvasPanel, canvasOverlay,
+    onImageUpload, resolveURL,
   ]);
 
   const select = useCallback((
@@ -540,6 +568,7 @@ const Builder = ({
     tool,
     activeTool,
     pageWidth,
+    pageWidthFixed,
     previewModes,
     previewMode,
     collaborators: collaboratorsList,
@@ -553,6 +582,8 @@ const Builder = ({
     pageValue,
     setPageValue,
     canvasTheme,
+    canvasPanelOpened,
+    setCanvasPanelOpened,
     dragSource,
     dropIndicator,
     frameRef,
@@ -570,7 +601,7 @@ const Builder = ({
     setDropIndicator,
   }), [
     tree, selectedId, selectedIds, hoveredId, tool, activeTool, pageWidth,
-    previewModes, selectMany,
+    pageWidthFixed, canvasPanelOpened, previewModes, selectMany,
     previewMode, collaboratorsList, setCursor, pageSettings, pageValue,
     previewSettings, previewValue, isElementDisplayed, onPreviewEvent,
     setPageValue,
@@ -655,8 +686,16 @@ const Builder = ({
             </div>
           </Sidebar>
 
-          <main className="oak:relative oak:flex-auto oak:min-w-0 oak:h-full">
-            <Canvas />
+          <main className="oak:relative oak:flex oak:flex-auto oak:min-w-0 oak:h-full">
+            <div
+              className={classNames(
+                'oak:relative oak:isolate oak:flex-auto oak:min-w-0',
+                'oak:h-full',
+              )}
+            >
+              <Canvas />
+            </div>
+            <Panel />
           </main>
 
           <Sidebar side="right" defaultWidth={rightSidebarWidth}>

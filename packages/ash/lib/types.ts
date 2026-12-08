@@ -166,6 +166,22 @@ export declare interface PreviewMode {
   render?(props: PreviewModeRenderProps): ReactNode;
 }
 
+export declare interface CanvasPanel {
+  /** Side of the canvas the panel is displayed on (default: right) */
+  side?: 'left' | 'right';
+  /** Whether the panel is opened when the builder is displayed (default: true) */
+  defaultOpened?: boolean;
+  /** Initial width of the panel, in px (default: 420) */
+  defaultWidth?: number;
+  minWidth?: number;
+  maxWidth?: number;
+  /**
+   * Content of the panel. It is rendered inside the builder: it can use the
+   * builder hooks.
+   */
+  render(): ReactNode;
+}
+
 /**
  * Where something dragged can be dropped: at `index` of the `container`
  * array, which belongs to `owner` (null for the root container).
