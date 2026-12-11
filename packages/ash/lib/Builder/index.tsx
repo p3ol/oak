@@ -503,6 +503,7 @@ const Builder = ({
   const builderContext = useMemo<BuilderContextValue>(() => ({
     builder,
     content,
+    version,
     addons,
     canUndo: history ? history.canUndo : canUndo,
     canRedo: history ? history.canRedo : canRedo,

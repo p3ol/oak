@@ -159,6 +159,37 @@ describe('<Builder />', () => {
       .toContain('oak:left-0');
   });
 
+  it('should increment the content version on every update', () => {
+    const versions: number[] = [];
+    const Version = () => {
+      const { builder, version } = useBuilder();
+
+      versions.push(version);
+
+      return (
+        <button
+          type="button"
+          onClick={() => builder.setElement('title', { content: 'World' })}
+        >
+          Update
+        </button>
+      );
+    };
+
+    const { getByRole } = render(
+      <Builder
+        addons={[baseAddon()]}
+        defaultValue={[{ id: 'title', type: 'title', content: 'Hello' }]}
+        header={<Version />}
+      />
+    );
+
+    const before = versions.at(-1);
+
+    fireEvent.click(getByRole('button', { name: 'Update' }));
+    expect(versions.at(-1)).toBeGreaterThan(before);
+  });
+
   it('should hide the screen size settings when the page width is fixed', () => {
     const { container, queryByText } = render(
       <Builder

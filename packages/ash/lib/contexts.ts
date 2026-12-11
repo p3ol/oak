@@ -36,6 +36,7 @@ import type { Theme } from './types';
 export declare interface BuilderContextValue {
   builder?: Builder;
   content?: ElementObject[];
+  version?: number;
   addons?: AddonObject[];
   canUndo?: boolean;
   canRedo?: boolean;
