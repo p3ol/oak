@@ -2896,6 +2896,21 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@junipero/react@npm:3.17.0":
+  version: 3.17.0
+  resolution: "@junipero/react@npm:3.17.0"
+  dependencies:
+    "@floating-ui/react": "npm:0.27.20"
+    "@junipero/core": "npm:^3.14.1"
+    "@junipero/hooks": "npm:^3.15.2"
+    "@radix-ui/react-slot": "npm:1.5.0"
+  peerDependencies:
+    react: ^18.0.0 || ^19.0.0
+    react-dom: ^18.0.0 || ^19.0.0
+  checksum: 10/dd88ff5795ed7992c999af9712297f3b2d469442f84402baecc78cb03555382ce93d27a55eb8ee17746bde190c407103e98b53fcaf3c9ee19ef1c2d9e64d3fbb
+  languageName: node
+  linkType: hard
+
 "@junipero/tailwind-plugin@npm:3.15.2":
   version: 3.15.2
   resolution: "@junipero/tailwind-plugin@npm:3.15.2"
@@ -2913,6 +2928,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@junipero/theme@npm:3.17.0":
+  version: 3.17.0
+  resolution: "@junipero/theme@npm:3.17.0"
+  checksum: 10/dfcd70a91eceea9b79fc3b1be82b8647c6c6bcfbbf8f21e9e9441f480792f33da90705e798ccbe4c10fd70eaf9ad3532e3fd69a388a05b294ed9532d8d7b8a23
+  languageName: node
+  linkType: hard
+
 "@junipero/transitions@npm:3.15.2":
   version: 3.15.2
   resolution: "@junipero/transitions@npm:3.15.2"
@@ -2921,6 +2943,17 @@ __metadata:
     react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
     react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
   checksum: 10/bce57996e115f88596d5f45b1e731fe634a7ada3244d2923c1ccd86b23494fa15930bab37eef06f8a05c72389995bed954579d36fdd43d83639b89615281b57c
+  languageName: node
+  linkType: hard
+
+"@junipero/transitions@npm:3.17.0":
+  version: 3.17.0
+  resolution: "@junipero/transitions@npm:3.17.0"
+  peerDependencies:
+    "@junipero/react": ^3.0.0
+    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+    react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+  checksum: 10/b3dec4a03de86d03c6238a8fdac974994d9e20c8fb7ae9410c1a92626f4fd3f0cfec3b2325dea346edcbe8849b87896c9d41a3956782e4270530f5e5e9691941
   languageName: node
   linkType: hard
 
@@ -3838,8 +3871,8 @@ __metadata:
     "@ckeditor/ckeditor5-react": ">=6.0.0 <=11.0.0"
     "@oakjs/react": ^3.0.0
     ckeditor5: ^46.0.0
-    react: ^18.0.0 || ^19.0.0
-    react-dom: ^18.0.0 || ^19.0.0
+    react: ^19.0.0
+    react-dom: ^19.0.0
   languageName: unknown
   linkType: soft
 
@@ -3871,8 +3904,8 @@ __metadata:
     "@lexical/utils": ^0.53.0
     "@oakjs/core": ^3.0.0
     lexical: ^0.53.0
-    react: ^18.0.0 || ^19.0.0
-    react-dom: ^18.0.0 || ^19.0.0
+    react: ^19.0.0
+    react-dom: ^19.0.0
   languageName: unknown
   linkType: soft
 
@@ -3886,8 +3919,8 @@ __metadata:
     "@oakjs/core": ^3.0.0
     "@remirror/pm": ^2.0.0 || ^3.0.0
     "@remirror/react": ^2.0.0 || ^3.0.0
-    react: ^18.0.0 || ^19.0.0
-    react-dom: ^18.0.0 || ^19.0.0
+    react: ^19.0.0
+    react-dom: ^19.0.0
     remirror: ^2.0.0 || ^3.0.0
   languageName: unknown
   linkType: soft
@@ -3898,18 +3931,18 @@ __metadata:
   dependencies:
     "@junipero/core": "npm:3.14.1"
     "@junipero/hooks": "npm:3.15.2"
-    "@junipero/react": "npm:3.15.2"
-    "@junipero/theme": "npm:3.13.1"
-    "@junipero/transitions": "npm:3.15.2"
-    "@oakjs/core": "npm:^3.16.2"
-    "@oakjs/react-renderer": "npm:^3.16.3"
+    "@junipero/react": "npm:3.17.0"
+    "@junipero/theme": "npm:3.17.0"
+    "@junipero/transitions": "npm:3.17.0"
+    "@oakjs/core": "npm:^3.0.0"
+    "@oakjs/react-renderer": "npm:^3.0.0"
     re-resizable: "npm:6.11.2"
     uuid: "npm:14.0.3"
     y-protocols: "npm:1.0.7"
     yjs: "npm:13.6.33"
   peerDependencies:
-    react: ^18.0.0 || ^19.0.0
-    react-dom: ^18.0.0 || ^19.0.0
+    react: ^19.0.0
+    react-dom: ^19.0.0
     y-protocols: ^1.0.6
     yjs: ^13.6.0
   peerDependenciesMeta:
@@ -3920,7 +3953,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@oakjs/core@npm:^3.16.2, @oakjs/core@workspace:*, @oakjs/core@workspace:packages/core":
+"@oakjs/core@npm:^3.0.0, @oakjs/core@npm:^3.16.2, @oakjs/core@workspace:*, @oakjs/core@workspace:packages/core":
   version: 0.0.0-use.local
   resolution: "@oakjs/core@workspace:packages/core"
   dependencies:
@@ -3930,13 +3963,13 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@oakjs/react-renderer@npm:^3.16.3, @oakjs/react-renderer@workspace:packages/react-renderer":
+"@oakjs/react-renderer@npm:^3.0.0, @oakjs/react-renderer@workspace:packages/react-renderer":
   version: 0.0.0-use.local
   resolution: "@oakjs/react-renderer@workspace:packages/react-renderer"
   dependencies:
     "@junipero/core": "npm:3.14.1"
   peerDependencies:
-    react: ^18.0.0 || ^19.0.0
+    react: ^19.0.0
   languageName: unknown
   linkType: soft
 
@@ -3951,8 +3984,8 @@ __metadata:
     "@oakjs/core": "npm:^3.16.2"
     uuid: "npm:14.0.3"
   peerDependencies:
-    react: ^18.0.0 || ^19.0.0
-    react-dom: ^18.0.0 || ^19.0.0
+    react: ^19.0.0
+    react-dom: ^19.0.0
   languageName: unknown
   linkType: soft
 
