@@ -112,7 +112,7 @@ const FieldCursors = ({ cursors, labelDuration = 2000 }: FieldCursorsProps) => {
                     padding: '0 4px',
                     borderRadius: '3px 3px 3px 0',
                     background: c.color,
-                    color: 'var(--junipero-onyx)',
+                    color: 'var(--ash-collaborator-foreground)',
                     fontSize: 10,
                     fontWeight: 600,
                     lineHeight: '14px',

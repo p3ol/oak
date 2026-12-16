@@ -3,17 +3,13 @@ import {
   type RefObject,
   type ReactNode,
   useImperativeHandle,
-  useMemo,
   useRef,
+  useState,
 } from 'react';
-import { type Boundary } from '@floating-ui/react';
 import {
-  type TooltipRef,
-  type TooltipProps,
+  type TooltipSimpleProps,
   Tooltip,
   classNames,
-  JuniperoInnerRef,
-  JuniperoRef,
 } from '@junipero/react';
 
 import type { OakRef, SpecialComponentPropsWithRef } from '../types';
@@ -30,12 +26,12 @@ export interface OptionProps
   draggable?: boolean;
   name?: ReactNode;
   onClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
-  tooltipProps?: Partial<TooltipProps>;
+  tooltipProps?: Partial<TooltipSimpleProps>;
 }
 
 export interface OptionRef extends OakRef {
-  innerRef: RefObject<JuniperoRef | JuniperoInnerRef>;
-  tooltipRef: RefObject<TooltipRef>;
+  innerRef: RefObject<HTMLAnchorElement>;
+  closeTooltip(): void;
 }
 
 const Option = ({
@@ -50,40 +46,36 @@ const Option = ({
   tooltipProps,
   ...rest
 }: OptionProps) => {
-  const { rootRef, rootBoundary, floatingsRef } = useBuilder();
-  const innerRef = useRef<JuniperoRef | JuniperoInnerRef>(null);
-  const tooltipRef = useRef<TooltipRef>(null);
+  const { floatingsRef } = useBuilder();
+  const innerRef = useRef<HTMLAnchorElement>(null);
+  const [tooltipOpened, setTooltipOpened] = useState(false);
 
   useImperativeHandle(ref, () => ({
     isOak: true,
     innerRef,
-    tooltipRef,
+    closeTooltip: () => setTooltipOpened(false),
   }));
 
-  const floatingOptions = useMemo<{ boundary: Boundary }>(() => ({
-    boundary: (rootBoundary as RefObject<any>)?.current ||
-      rootRef?.current,
-  }), [rootBoundary, rootRef]);
-
   const onClick_ = (e: MouseEvent<HTMLAnchorElement>) => {
-    tooltipRef?.current?.close();
+    setTooltipOpened(false);
     onClick?.(e);
   };
 
   const inner = (
     <a
       { ...rest }
+      ref={innerRef}
       onClick={onClick_}
       href="#"
       draggable={draggable ?? false}
       className={classNames(
-        'option oak:flex oak:items-center oak:justify-center',
+        'option flex items-center justify-center',
         className
       )}
     >
       { renderIcon ? renderIcon() : (
         <Icon
-          className={classNames('oak:text-lg!', iconClassName)}
+          className={classNames('size-4', iconClassName)}
         >
           { typeof option?.icon === 'function'
             ? option?.icon?.() : option?.icon }
@@ -93,18 +85,15 @@ const Option = ({
   );
 
   return name ? (
-    <Tooltip
+    <Tooltip.Simple
       container={floatingsRef.current || '.oak'}
-      ref={(r: TooltipRef) => {
-        tooltipRef.current = r;
-        innerRef.current = r?.handleRef?.current;
-      }}
-      floatingOptions={floatingOptions}
       text={name}
+      open={tooltipOpened}
+      onOpenChange={setTooltipOpened}
       { ...tooltipProps }
     >
       { inner }
-    </Tooltip>
+    </Tooltip.Simple>
   ) : inner;
 };
 

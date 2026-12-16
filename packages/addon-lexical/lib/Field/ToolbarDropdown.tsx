@@ -2,15 +2,9 @@ import {
   type ReactNode,
   type RefObject,
   useImperativeHandle,
-  useRef,
+  useState,
 } from 'react';
-import {
-  type DropdownRef,
-  Dropdown,
-  DropdownMenu,
-  DropdownToggle,
-  classNames,
-} from '@junipero/react';
+import { Popover, classNames } from '@junipero/react';
 
 import { useLexicalField } from './context';
 import ToolbarButton from './ToolbarButton';
@@ -44,38 +38,46 @@ const ToolbarDropdown = ({
   onToggle,
 }: ToolbarDropdownProps) => {
   const { container } = useLexicalField();
-  const dropdownRef = useRef<DropdownRef>(null);
+  const [opened, setOpened] = useState(false);
+
+  const onOpenChange = (next: boolean) => {
+    setOpened(next);
+    onToggle?.(next);
+  };
 
   useImperativeHandle(ref, () => ({
-    close: () => dropdownRef.current?.close(),
+    close: () => onOpenChange(false),
   }));
 
   return (
-    <Dropdown
-      ref={dropdownRef}
-      container={container}
-      disabled={disabled}
-      placement="bottom-start"
-      className={classNames('oak-lexical-dropdown', className)}
-      onToggle={({ opened }) => onToggle?.(opened)}
-    >
-      <DropdownToggle>
+    <Popover.Root open={opened} onOpenChange={onOpenChange}>
+      <Popover.Trigger asChild disabled={disabled}>
         <ToolbarButton
           label={label}
           active={active}
           disabled={disabled}
-          className="oak-lexical-dropdown-toggle"
+          className={classNames(
+            'oak-lexical-dropdown-toggle pr-1',
+            className,
+          )}
         >
           { icon }
-          <Icon name="chevron" size={12} />
+          <Icon name="chevron" className="size-3!" />
         </ToolbarButton>
-      </DropdownToggle>
-      <DropdownMenu
-        className={classNames('oak-lexical-menu', menuClassName)}
+      </Popover.Trigger>
+      <Popover.Content
+        container={container}
+        align="start"
+        className={classNames(
+          'oak-lexical-menu text-foreground',
+          menuClassName || 'flex min-w-40 flex-col gap-0.5 p-1!',
+        )}
+        onOpenAutoFocus={e => e.preventDefault()}
+        onCloseAutoFocus={e => e.preventDefault()}
       >
         { children }
-      </DropdownMenu>
-    </Dropdown>
+      </Popover.Content>
+    </Popover.Root>
   );
 };
 

@@ -37,21 +37,37 @@ exports[`<Container /> > should render 1`] = `
 <div>
   <div>
     <div
-      class="container oak:flex-auto oak:flex oak:flex-col oak:gap-2 oak:p-4 even"
+      class="j-droppable oak-container flex-auto flex flex-col gap-2 p-4 rounded-[10px] data-over:bg-input even bg-muted"
       data-depth="0"
+      data-slot="droppable"
     >
       <div
-        class="catalogue oak:inline-flex oak:self-center"
+        class="catalogue inline-flex self-center"
       >
         <a
-          class="handle oak:inline-flex oak:items-center oak:justify-center"
+          class="handle inline-flex items-center justify-center size-10 rounded-full cursor-pointer no-underline transition-transform duration-100 ease-in-out hover:bg-primary-hover hover:text-primary-foreground [.small>&]:size-5 bg-muted text-muted-foreground"
           draggable="false"
         >
-          <i
-            class="icon junipero-icons"
+          <svg
+            aria-hidden="true"
+            class="lucide lucide-plus size-7 [.small_&]:size-4"
+            fill="none"
+            height="24"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
           >
-            add
-          </i>
+            <path
+              d="M5 12h14"
+            />
+            <path
+              d="M12 5v14"
+            />
+          </svg>
         </a>
       </div>
     </div>

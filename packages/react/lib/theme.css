@@ -1,0 +1,277 @@
+/*
+ * Tailwind source for @oakjs/react. Import it after tailwind & junipero:
+ *
+ *   @import "tailwindcss";
+ *   @import "@junipero/react/theme.css";
+ *   @import "@oakjs/react/theme.css";
+ *
+ * Apps without tailwind can use @oakjs/theme's precompiled stylesheets
+ */
+
+@source "./";
+
+/* Dynamic classes used by Row & Col components */
+@source inline("{flex-row,flex-row-reverse,flex-column,flex-column-reverse}");
+@source inline("{items-start,items-center,items-end,items-stretch,items-flex-start,items-flex-end}");
+@source inline("{justify-start,justify-center,justify-end,justify-between,justify-around,justify-space-between,justify-space-around}");
+@source inline("col-basis-{1,2,3,4,5,6,7,8,9,10,11}/12");
+
+/* Handle old flexbox utilities */
+@utility justify-space-around {
+  justify-content: space-around;
+}
+
+@utility justify-space-between {
+  justify-content: space-between;
+}
+
+@utility items-flex-start {
+  align-items: flex-start;
+}
+
+@utility items-flex-end {
+  align-items: flex-end;
+}
+
+@utility flex-column {
+  flex-direction: column;
+}
+
+@utility flex-column-reverse {
+  flex-direction: column-reverse;
+}
+
+/* Flex basis of a column, minus its share of the row's gap (`--col-gap`) */
+@utility col-basis-* {
+  flex-basis: calc(--value(ratio) * 100% - (var(--col-gap, 0px) - var(--col-gap, 0px) * --value(ratio)));
+}
+
+@utility col-basis-full {
+  flex-basis: calc(100% - var(--col-gap, 0px) / 2);
+}
+
+@layer base {
+  .oak {
+    --color-primary: #3d63dd;
+    --color-primary-hover: color-mix(in oklab, var(--color-primary), #000 12%);
+    --color-primary-foreground: #fff;
+  }
+
+  .oak,
+  .oak * {
+    box-sizing: border-box;
+  }
+}
+
+@layer components {
+  .oak .element {
+    &.type-row,
+    &.type-foldable,
+    &.type-clickable {
+      margin-top: 24px;
+    }
+
+    & > .options {
+      visibility: hidden;
+    }
+
+    &:hover > .options,
+    & > .options:is(.opened, .oak-has-inner-content) {
+      visibility: visible;
+    }
+
+    &[draggable=true] {
+      cursor: grab;
+
+      &:active {
+        cursor: grabbing;
+      }
+
+      &::before,
+      &::after {
+        content: "";
+        display: none;
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        border-radius: 2px;
+        background: var(--color-input);
+      }
+
+      &::before {
+        top: -10px;
+      }
+
+      &::after {
+        bottom: -10px;
+      }
+
+      &[data-position=before]::before,
+      &[data-position=after]::after {
+        display: block;
+      }
+
+      &[data-dragging] {
+        background: transparent;
+
+        .options {
+          display: none;
+        }
+      }
+
+      &[data-dragged] {
+        background: var(--color-input);
+        border-radius: 5px;
+
+        .inner {
+          opacity: 0;
+        }
+
+        .options {
+          display: none;
+        }
+      }
+    }
+
+    .options .option {
+      min-width: 25px;
+      height: 25px;
+      background: var(--color-primary);
+      color: var(--color-primary-foreground);
+      text-decoration: none;
+
+      &:first-child {
+        border-radius: 5px 0 0 5px;
+      }
+
+      &:last-child {
+        border-radius: 0 5px 5px 0;
+      }
+
+      &:first-child:last-child {
+        border-radius: 5px;
+      }
+
+      &.opened,
+      &:hover {
+        background: var(--color-primary-hover);
+      }
+
+      &.oak-drag-handle {
+        cursor: grab;
+      }
+    }
+
+    .options.oak-has-inner-content .option {
+      &:first-child {
+        border-radius: 5px 0 0 0;
+      }
+
+      &:last-child {
+        border-radius: 0 5px 0 0;
+      }
+
+      &:first-child:last-child {
+        border-radius: 5px;
+      }
+    }
+
+    .column > .options .option {
+      background: none;
+      border-radius: 5px;
+      color: var(--color-foreground);
+
+      &:hover,
+      &.opened {
+        background: var(--color-primary-hover);
+        color: var(--color-primary-foreground);
+      }
+    }
+  }
+
+  .oak .drop-zone {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    z-index: 1;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      border-radius: 2px;
+      background: var(--color-input);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    &.before {
+      bottom: 100%;
+      height: 24px;
+
+      &::after {
+        top: -12px;
+      }
+    }
+
+    &.after {
+      top: 100%;
+      height: 16px;
+
+      &::after {
+        top: 6px;
+      }
+    }
+
+    &[data-over]::after {
+      opacity: 1;
+    }
+  }
+
+  .oak :is(.oak-container, .col-inner)[data-over] .catalogue {
+    background: var(--color-input);
+    border-radius: 5px;
+
+    .handle {
+      visibility: hidden;
+    }
+  }
+
+  .oak .sanitize-html {
+    a {
+      color: blue;
+      text-decoration: underline;
+    }
+
+    p {
+      &:first-child {
+        margin-top: 0;
+      }
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+.oak .sanitize-html {
+  .text-tiny {
+    font-size: 0.7em;
+  }
+
+  .text-small {
+    font-size: 0.85em;
+  }
+
+  .text-big {
+    font-size: 1.4em;
+  }
+
+  .text-huge {
+    font-size: 1.8em;
+  }
+}

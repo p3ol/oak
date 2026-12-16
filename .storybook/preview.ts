@@ -1,7 +1,7 @@
 import type { Preview } from '@storybook/react-vite';
 import { withThemeByClassName } from '@storybook/addon-themes';
 
-import './index.sass';
+import './index.css';
 
 const preview: Preview = {
   decorators: [

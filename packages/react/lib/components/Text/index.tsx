@@ -21,7 +21,7 @@ const Text = ({
 
   return (
     <div
-      className={classNames('junipero sanitize-html', className)}
+      className={classNames('sanitize-html text-sm', className)}
       dangerouslySetInnerHTML={
         { __html: sanitizeHTML(element.content as string, {
           parser: polyfills?.DOMParser,

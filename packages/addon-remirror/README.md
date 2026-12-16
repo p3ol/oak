@@ -24,6 +24,22 @@ An addon to use [Remirror](https://remirror.io/) as an oak field
 yarn add @oakjs/addon-remirror remirror @remirror/react @remirror/pm
 ```
 
+## Styles
+
+The precompiled stylesheets of `@oakjs/theme` (`dist/ash.min.css` for
+`@oakjs/ash`, `dist/oak.min.css` for `@oakjs/react`) include the field's styles.
+
+Apps using tailwind (v4) can instead add the field's source to their own
+stylesheet, after junipero's theme & the builder's:
+
+```css
+@import "tailwindcss";
+@import "@junipero/react/theme.css";
+@import "@oakjs/react-renderer/theme.css";
+@import "@oakjs/ash/theme.css";
+@import "@oakjs/addon-remirror/theme.css";
+```
+
 # Usage
 
 ```jsx
@@ -31,7 +47,6 @@ import { Builder, baseAddon } from '@oakjs/react';
 import { remirrorFieldAddon } from '@oakjs/addon-remirror';
 
 import '@oakjs/theme/dist/oak.min.css';
-import '@oakjs/addon-remirror/dist/oak-addon-remirror.min.css';
 
 const myAddon = () => ({
   overrides: [{
@@ -68,8 +83,7 @@ ash, it follows the builder's colors (light & dark).
 import { Builder, baseAddon } from '@oakjs/ash';
 import { remirrorFieldAddon } from '@oakjs/addon-remirror';
 
-import '@oakjs/ash/styles.css';
-import '@oakjs/addon-remirror/dist/oak-addon-remirror.min.css';
+import '@oakjs/theme/dist/ash.min.css';
 
 // Addons must be stable: define them once
 const addons = [baseAddon(), remirrorFieldAddon(), myAddon()];

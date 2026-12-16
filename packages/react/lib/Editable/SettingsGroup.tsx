@@ -1,6 +1,7 @@
 import type { SettingOverride } from '@oakjs/core';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDown, ArrowRight, classNames } from '@junipero/react';
+import { ChevronDown, ChevronRight } from 'lucide-react';
+import { classNames } from '@junipero/react';
 
 import type { SettingProps } from './Setting';
 import { useBuilder } from '../hooks';
@@ -40,26 +41,28 @@ const SettingsGroup = ({
   }
 
   return (
-    <div className="fields-group oak:flex oak:flex-col oak:gap-4">
+    <div className="fields-group flex flex-col gap-4">
       <div
         ref={toggleRef}
         className={classNames(
-          'fields-group-toggle oak:flex oak:items-center oak:gap-2',
-          'oak:justify-between oak:cursor-pointer oak:py-2 oak:px-[20px]',
-          'oak:sticky oak:z-10',
-          editableType === 'modal' ? 'oak:top-0' : 'oak:-top-2',
-          {
-            open,
-          }
+          'fields-group-toggle flex items-center gap-2',
+          'justify-between cursor-pointer py-2 px-[20px]',
+          'sticky z-10',
+          editableType === 'modal' ? 'top-0' : '-top-2',
+          open
+            ? 'open bg-primary text-primary-foreground'
+            : 'bg-accent text-foreground',
         )}
         onClick={() => setOpen(!open)}
       >
         <Text>{ setting.label }</Text>
-        { open ? <ArrowDown /> : <ArrowRight /> }
+        { open
+          ? <ChevronDown className="size-4" />
+          : <ChevronRight className="size-4" /> }
       </div>
       { open && (
         <Tab
-          className="oak:max-h-none!"
+          className="max-h-none!"
           tab={setting}
           component={component}
           element={element}

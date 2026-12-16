@@ -152,8 +152,8 @@ const Preview = ({
       { ...rest }
       ref={rootRef}
       className={classNames(
-        'oak-ash oak-ash-canvas oak-ash-preview oak:relative',
-        'oak:overflow-hidden oak:w-full',
+        'oak-ash oak-ash-canvas oak-ash-preview relative',
+        'overflow-hidden w-full',
         { 'oak-ash-canvas-dark': theme === 'dark' },
         className,
       )}
@@ -164,8 +164,8 @@ const Preview = ({
         // Only previewed: links, buttons & fields can't be used
         inert
         className={classNames(
-          'oak-ash-frame oak:flex oak:flex-col oak:bg-cv-page',
-          'oak:origin-top-left',
+          'oak-ash-frame flex flex-col bg-cv-page',
+          'origin-top-left',
         )}
         style={{ width, transform: `scale(${scale})` }}
       >

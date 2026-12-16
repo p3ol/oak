@@ -1,5 +1,5 @@
-import type { FieldContent } from '@oakjs/core';
-import { ColorField } from '@oakjs/react';
+import { useState } from 'react';
+import { ColorField, classNames } from '@oakjs/react';
 
 import type { Editor } from '../Editor';
 
@@ -8,22 +8,33 @@ export interface FieldProps {
 }
 
 const Field = ({ editor }: FieldProps) => {
+  const [container, setContainer] = useState<HTMLDivElement | null>(null);
   const value = editor.model.document.selection
     .getAttribute('fontColor') as string;
 
-  const onChange = (field: FieldContent<string>) => {
-    editor.execute('fontColor', { value: field.value });
+  const onValueChange = (color: string, { valid }: { valid: boolean }) => {
+    if (valid) {
+      editor.execute('fontColor', { value: color });
+    }
   };
 
   return (
-    <div className="ck-reset_all-excluded ck-oak-color-field">
-      <ColorField
-        autoFocus
-        value={value}
-        onChange={onChange}
-        opened={true}
-        trigger="manual"
-      />
+    <div
+      ref={setContainer}
+      className={classNames(
+        'ck-reset_all-excluded ck-oak-color-field',
+        '[&_[data-slot=color-field]]:w-50',
+      )}
+    >
+      { container && (
+        <ColorField
+          autoFocus
+          defaultValue={value}
+          defaultOpen={true}
+          container={container}
+          onValueChange={onValueChange}
+        />
+      ) }
     </div>
   );
 };

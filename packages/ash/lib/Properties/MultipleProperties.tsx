@@ -1,5 +1,6 @@
 import type { ComponentObject } from '@oakjs/core';
 import { classNames } from '@junipero/react';
+import { ClipboardCopy, Copy, X } from 'lucide-react';
 
 import { useBuilder, useEditor } from '../hooks';
 import { serializeElements } from '../clipboard';
@@ -56,18 +57,18 @@ const MultipleProperties = () => {
 
   return (
     <div
-      className="oak-ash-multiple-properties oak:flex oak:flex-col oak:min-h-0 oak:flex-auto"
+      className="oak-ash-multiple-properties flex flex-col min-h-0 flex-auto"
     >
       <div
         className={classNames(
-          'oak:flex oak:items-center oak:gap-2 oak:px-4 oak:py-3',
-          'oak:border-b oak:border-ash-border',
+          'flex items-center gap-2 px-4 py-3',
+          'border-b border-border',
         )}
       >
         <h3
           className={classNames(
-            'oak:m-0 oak:flex-auto oak:text-sm oak:font-semibold',
-            'oak:truncate oak:text-ash-text',
+            'm-0 flex-auto text-sm font-semibold',
+            'truncate text-foreground',
           )}
           data-testid="SelectionCount"
         >
@@ -76,17 +77,17 @@ const MultipleProperties = () => {
             elements selected
           </Text>
         </h3>
-        <div className="oak:flex oak:items-center">
+        <div className="flex items-center">
           { copyable.length > 0 && (
             <ActionButton
-              icon="copy_file"
+              icon={<ClipboardCopy />}
               onClick={onCopy}
               title={<Text name="core.tooltips.copy">Copy</Text>}
             />
           ) }
           { duplicable && (
             <ActionButton
-              icon="copy"
+              icon={<Copy />}
               onClick={onDuplicate}
               title={<Text name="core.tooltips.duplicate">Duplicate</Text>}
             />
@@ -94,7 +95,7 @@ const MultipleProperties = () => {
           { removable && (
             <ActionButton
               danger
-              icon="close"
+              icon={<X />}
               onClick={onRemove}
               title={<Text name="core.tooltips.remove">Remove</Text>}
             />
@@ -102,7 +103,7 @@ const MultipleProperties = () => {
         </div>
       </div>
 
-      <div className="oak:flex-auto oak:overflow-y-auto oak:min-h-0 oak:py-2">
+      <div className="flex-auto overflow-y-auto min-h-0 py-2">
         { selectedNodes.map(node => {
           const component = builder
             .getComponent(node.element.type) as ComponentObject;
@@ -113,18 +114,18 @@ const MultipleProperties = () => {
               type="button"
               onClick={() => select(node.id)}
               className={classNames(
-                'oak:flex oak:items-center oak:gap-2 oak:w-full oak:px-4',
-                'oak:py-1.5 oak:border-0 oak:bg-transparent oak:text-left',
-                'oak:text-[13px] oak:text-ash-text oak:cursor-pointer',
-                'oak:hover:bg-ash-muted',
+                'flex items-center gap-2 w-full px-4',
+                'py-1.5 border-0 bg-transparent text-left',
+                'text-[13px] text-foreground cursor-pointer',
+                'hover:bg-muted',
               )}
             >
-              <Icon className="oak:text-base! oak:text-ash-text-muted">
+              <Icon className="size-4 text-muted-foreground">
                 { typeof component?.icon === 'function'
                   ? (component.icon as any).bind(null, component)
                   : component?.icon || 'help_circle' }
               </Icon>
-              <span className="oak:truncate">
+              <span className="truncate">
                 { component
                   ? <Text>{ component.name || component.id }</Text>
                   : node.element.type }
@@ -134,13 +135,13 @@ const MultipleProperties = () => {
         }) }
       </div>
 
-      <div className="oak:flex-none oak:px-4 oak:py-3 oak:border-t oak:border-ash-border">
+      <div className="flex-none px-4 py-3 border-t border-border">
         <button
           type="button"
           onClick={() => select(null)}
           className={classNames(
-            'oak:border-0 oak:bg-transparent oak:p-0 oak:text-xs',
-            'oak:text-ash-text-muted oak:cursor-pointer oak:hover:text-velvet',
+            'border-0 bg-transparent p-0 text-xs',
+            'text-muted-foreground cursor-pointer hover:text-foreground',
           )}
         >
           <Text name="ash.properties.clearSelection">Clear selection</Text>

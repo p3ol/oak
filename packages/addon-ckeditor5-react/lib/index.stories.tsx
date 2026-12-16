@@ -10,7 +10,7 @@ import type { SettingOverrideObject } from '@oakjs/core';
 import { ckeditorFieldAddon } from './addons';
 
 export default { title: 'React/With addon: CKEditor' };
-import './index.stories.sass';
+import './index.stories.css';
 
 const baseContent: ElementObject[] = [
   { type: 'text', content: 'This is a title' },

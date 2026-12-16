@@ -10,21 +10,21 @@ import type {
   ComponentSettingsField,
   ComponentSettingsFieldObject,
   ElementObject,
+  FieldContent,
 } from '@oakjs/core';
 import {
-  type FieldContent,
+  type TextFieldValue,
   classNames,
   mockState,
+  InputGroup,
   TextField,
   Tooltip,
-  FieldGroup,
-  FieldAddon,
   set,
   Spinner,
 } from '@junipero/react';
+import { Upload } from 'lucide-react';
 
 import { useBuilder } from '../../hooks';
-import Icon from '../../Icon';
 import Text from '../../Text';
 
 export declare interface ImageFieldValue {
@@ -75,7 +75,7 @@ const ImageField = ({
     }
   }, [value]);
 
-  const onOpenFileDialog = (e: MouseEvent<HTMLAnchorElement>) => {
+  const onOpenFileDialog = (e: MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
 
     if (state.loading) {
@@ -136,29 +136,29 @@ const ImageField = ({
     dispatch({ loading: false });
   };
 
-  const onManualChange = useCallback((e: FieldContent) => {
-    set(state.value, 'url', e.value);
+  const onManualChange = useCallback((url: TextFieldValue) => {
+    set(state.value, 'url', url);
     onChange?.({ value: state.value });
   }, [onChange, state.value]);
 
   return (
     <div
       className={classNames(
-        'image-field oak:flex oak:flex-none oak:items-center oak:gap-4',
+        'image-field flex flex-none items-center gap-4',
         {
           'loading': state.loading,
         },
         className
       )}
     >
-      <FieldGroup className="oak:w-full!">
-        <TextField
+      <InputGroup.Root>
+        <TextField.Root
           value={state.value?.url?.toString() || ''}
           placeholder="https://example.com/image.png"
-          onChange={onManualChange}
+          onValueChange={onManualChange}
           disabled={disabled || state.loading}
         />
-        <Tooltip
+        <Tooltip.Simple
           text={(
             <Text name="core.tooltips.uploadImage">
               Upload image
@@ -167,24 +167,25 @@ const ImageField = ({
           container={floatingsRef.current}
           disabled={disabled || state.loading}
         >
-          <FieldAddon
-            onClick={onOpenFileDialog}
-            className={classNames(
-              'oak:cursor-pointer',
-              {
-                'oak:pointer-events-none oak:opacity-50':
-                  disabled || state.loading,
-              }
-            )}
-          >
-            { state.loading ? (
-              <Spinner />
-            ) : (
-              <Icon>file</Icon>
-            ) }
-          </FieldAddon>
-        </Tooltip>
-      </FieldGroup>
+          <InputGroup.Addon asChild>
+            <button
+              type="button"
+              disabled={disabled || state.loading}
+              onClick={onOpenFileDialog}
+              className={classNames(
+                'flex-none! cursor-pointer hover:text-foreground',
+                'disabled:cursor-not-allowed disabled:opacity-50',
+              )}
+            >
+              { state.loading ? (
+                <Spinner className="text-primary" />
+              ) : (
+                <Upload className="size-4" />
+              ) }
+            </button>
+          </InputGroup.Addon>
+        </Tooltip.Simple>
+      </InputGroup.Root>
     </div>
   );
 };

@@ -1,7 +1,7 @@
 import { classNames } from '@junipero/react';
+import { ChevronRight } from 'lucide-react';
 
 import { useBuilder, useEditor } from '../hooks';
-import ChevronIcon from '../Icon/ChevronIcon';
 import Sidebar from '../Sidebar';
 
 const Panel = () => {
@@ -17,22 +17,22 @@ const Panel = () => {
   const toggle = (
     <div
       className={classNames(
-        'oak-ash-canvas-panel-toggle oak:group oak:absolute oak:top-0',
-        'oak:bottom-0 oak:w-2 oak:flex oak:items-center',
+        'oak-ash-canvas-panel-toggle group absolute top-0',
+        'bottom-0 w-2 flex items-center',
         canvasPanelOpened
-          ? left ? 'oak:left-full' : 'oak:right-full'
-          : left ? 'oak:left-0' : 'oak:right-0',
+          ? left ? 'left-full' : 'right-full'
+          : left ? 'left-0' : 'right-0',
       )}
     >
       <button
         type="button"
         className={classNames(
-          'oak:absolute oak:z-40 oak:flex oak:items-center',
-          'oak:justify-center oak:w-4 oak:h-12',
-          left ? 'oak:left-0 oak:rounded-r-md' : 'oak:right-0 oak:rounded-l-md',
-          'oak:bg-velvet oak:text-seashell oak:cursor-pointer',
-          'oak:opacity-0 oak:group-hover:opacity-100',
-          'oak:focus-visible:opacity-100 oak:transition-opacity',
+          'absolute z-40 flex items-center',
+          'justify-center w-4 h-12',
+          left ? 'left-0 rounded-r-md' : 'right-0 rounded-l-md',
+          'bg-primary text-primary-foreground cursor-pointer',
+          'opacity-0 group-hover:opacity-100',
+          'focus-visible:opacity-100 transition-opacity',
         )}
         aria-label={canvasPanelOpened
           ? builder.getText('ash.canvasPanel.hide', 'Hide panel')
@@ -40,8 +40,11 @@ const Panel = () => {
         aria-expanded={canvasPanelOpened}
         onClick={() => setCanvasPanelOpened(!canvasPanelOpened)}
       >
-        <ChevronIcon
-          className={canvasPanelOpened === left ? 'oak:rotate-180' : undefined}
+        <ChevronRight
+          className={classNames(
+            'size-3',
+            { 'rotate-180': canvasPanelOpened === left },
+          )}
         />
       </button>
     </div>
@@ -55,14 +58,14 @@ const Panel = () => {
     <Sidebar
       side={left ? 'left' : 'right'}
       className={classNames('oak-ash-canvas-panel', {
-        'oak:order-first': left,
+        'order-first': left,
       })}
       defaultWidth={canvasPanel.defaultWidth ?? 420}
       minWidth={canvasPanel.minWidth ?? 280}
       maxWidth={canvasPanel.maxWidth ?? 800}
     >
       { toggle }
-      <div className="oak:flex-auto oak:min-h-0 oak:overflow-auto">
+      <div className="flex-auto min-h-0 overflow-auto">
         { canvasPanel.render() }
       </div>
     </Sidebar>

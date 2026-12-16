@@ -81,7 +81,7 @@ describe('<Builder />', () => {
     const catalogue = container.querySelector<HTMLElement>('.catalogue');
 
     // Open catalogue
-    fireEvent.click(within(catalogue).getByText('add'));
+    fireEvent.click(catalogue.querySelector('.handle'));
     expect(floatings).toMatchSnapshot('Catalogue opened');
 
     // Add a row
@@ -93,7 +93,7 @@ describe('<Builder />', () => {
     // Open row's first col catalogue
     const row = container.querySelector<HTMLElement>('.element.type-row');
     const col = row.querySelector<HTMLElement>('.column .col-inner');
-    fireEvent.click(within(col).getByText('add'));
+    fireEvent.click(col.querySelector('.handle'));
 
     // Add a title
     fireEvent.click(within(floatings).getByText('Title'));
@@ -104,7 +104,7 @@ describe('<Builder />', () => {
     // Open main prepend catalogue
     const prependCatalogue = container
       .querySelectorAll<HTMLElement>('.catalogue')[0];
-    fireEvent.click(within(prependCatalogue).getByText('add'));
+    fireEvent.click(prependCatalogue.querySelector('.handle'));
 
     // Add a text
     fireEvent.click(within(floatings).getByText('Text'));
@@ -126,14 +126,14 @@ describe('<Builder />', () => {
     const catalogue = container.querySelector<HTMLElement>('.catalogue');
 
     // Open catalogue
-    fireEvent.click(within(catalogue).getByText('add'));
+    fireEvent.click(catalogue.querySelector('.handle'));
     expect(floatings).toMatchSnapshot('Catalogue opened');
 
     // Add a title
     fireEvent.click(within(floatings).getByText('Title'));
 
     // Edit title
-    fireEvent.click(within(container).getByText('pen'));
+    fireEvent.click(container.querySelector('.option.edit'));
 
     expect(container).toMatchSnapshot('Title editable');
 

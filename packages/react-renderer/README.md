@@ -17,7 +17,7 @@ import {
   baseComponents,
   getElementAttributes,
 } from '@oakjs/react-renderer';
-import '@oakjs/react-renderer/styles.css';
+import '@oakjs/theme/dist/renderer.min.css';
 
 const components = baseComponents();
 
@@ -41,7 +41,7 @@ const Element = ({ element }) => {
 
 export const Page = ({ content }) => (
   // Responsive settings use container queries
-  <div className="oak:@container">
+  <div className="@container">
     { content.map(e => <Element key={e.id} element={e} />) }
   </div>
 );
@@ -133,6 +133,13 @@ rules, including dark ones.
 
 ## Styles
 
-Renderers use tailwind classes prefixed with `oak:`. Either import the
-precompiled `@oakjs/react-renderer/styles.css`, or add
-`@oakjs/react-renderer/tailwind.css` to your own tailwind (v4) build.
+Renderers use tailwind classes. In an app using tailwind (v4), add the
+renderer's source to your build:
+
+```css
+@import "tailwindcss";
+@import "@oakjs/react-renderer/theme.css";
+```
+
+Apps without tailwind can import the precompiled
+`@oakjs/theme/dist/renderer.min.css`.

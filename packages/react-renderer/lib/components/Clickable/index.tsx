@@ -18,7 +18,7 @@ const Clickable = ({
   const children = renderContainer('content');
   const attrs = useMemo(() => ({
     ...mergeAttributes(attributes, {
-      className: 'oak:block oak:cursor-pointer oak:no-underline',
+      className: 'block cursor-pointer no-underline',
       style: { color: 'inherit' },
     }),
     ...containerAttributes('content'),

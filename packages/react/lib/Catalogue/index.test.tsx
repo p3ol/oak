@@ -30,7 +30,7 @@ describe('<Catalogue />', () => {
 
     expect(container).toMatchSnapshot('Closed');
 
-    fireEvent.click(screen.getAllByText('add')[0]);
+    fireEvent.click(document.querySelector('.catalogue .handle'));
 
     expect(container).toMatchSnapshot('Opened');
 
@@ -76,7 +76,7 @@ describe('<Catalogue />', () => {
       );
 
       await act(async () => {
-        fireEvent.click(screen.getAllByText('add')[0]);
+        fireEvent.click(document.querySelector('.catalogue .handle'));
       });
 
       return result;

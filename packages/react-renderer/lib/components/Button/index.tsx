@@ -75,16 +75,16 @@ const Button = ({
       : { ...rootAttributes, style: rootStyle as CSSProperties },
     {
       className: classNames(
-        !unstyled && 'oak:inline-flex oak:items-center oak:justify-center',
-        !unstyled && 'oak:cursor-pointer oak:no-underline',
+        !unstyled && 'inline-flex items-center justify-center',
+        !unstyled && 'cursor-pointer no-underline',
         !unstyled && ((element.settings?.buttonType || 'button') === 'button'
           ? classNames(
-            'oak:px-5 oak:py-2 oak:rounded oak:border-0',
+            'px-5 py-2 rounded border-0',
             dark
-              ? 'oak:bg-white oak:text-[#1A1A1A]'
-              : 'oak:bg-[#1A1A1A] oak:text-white',
+              ? 'bg-white text-[#1A1A1A]'
+              : 'bg-[#1A1A1A] text-white',
           )
-          : 'oak:underline oak:bg-transparent oak:border-0 oak:p-0'),
+          : 'underline bg-transparent border-0 p-0'),
         hovered && settings?.hoverClassName,
         active && settings?.activeClassName,
       ),

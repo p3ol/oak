@@ -24,9 +24,8 @@ import type { FieldCursorItem } from './Cursors';
 import { $exportHtml, $importHtml } from './html';
 import {
   $getPointOffset,
-  $selectOffsets,
-  $serialize,
-  mapPosition,
+  $restoreSelection,
+  $saveSelection,
 } from './positions';
 import { measureSelection } from './measure';
 
@@ -158,31 +157,13 @@ const SyncPlugin = ({
     const focused = isFocused(editor);
 
     editor.update(() => {
-      const selection = $getSelection();
-      const saved = focused && $isRangeSelection(selection)
-        ? {
-          text: $serialize(),
-          anchor: $getPointOffset(selection.anchor),
-          focus: $getPointOffset(selection.focus),
-        }
-        : null;
+      const saved = focused ? $saveSelection() : null;
 
       $importHtml(editor, value);
 
-      if (!saved) {
-        $setSelection(null);
-
-        return;
-      }
-
-      const text = $serialize();
-
-      try {
-        $selectOffsets(
-          mapPosition(saved.anchor, saved.text, text),
-          mapPosition(saved.focus, saved.text, text),
-        );
-      } catch {
+      if (saved) {
+        $restoreSelection(saved);
+      } else {
         $setSelection(null);
       }
     }, { tag: [EXTERNAL_TAG, HISTORIC_TAG], discrete: true });

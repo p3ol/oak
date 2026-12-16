@@ -76,13 +76,13 @@ describe('<Builder />', () => {
 
     // The page is still rendered (once), inside the modal
     expect(container.querySelectorAll('.oak-ash-page').length).toBe(1);
-    expect(container.querySelector('.oak-ash-frame').closest('.oak\\:rounded-xl'))
+    expect(container.querySelector('.oak-ash-frame').closest('.rounded-xl'))
       .not.toBeNull();
 
     const articleButton = getByRole('button', { name: /Inside an article/ });
     fireEvent.click(articleButton);
     expect(container.querySelectorAll('.oak-ash-page').length).toBe(1);
-    expect(container.querySelector('.oak-ash-frame').closest('.oak\\:rounded-xl'))
+    expect(container.querySelector('.oak-ash-frame').closest('.rounded-xl'))
       .toBeNull();
     expect(articleButton.getAttribute('aria-pressed')).toBe('true');
   });
@@ -152,11 +152,11 @@ describe('<Builder />', () => {
     );
 
     expect(container.querySelector('.oak-ash-canvas-panel').className)
-      .toContain('oak:order-first');
+      .toContain('order-first');
 
     fireEvent.click(getByRole('button', { name: 'Hide panel' }));
     expect(container.querySelector('.oak-ash-canvas-panel-toggle').className)
-      .toContain('oak:left-0');
+      .toContain('left-0');
   });
 
   it('should increment the content version on every update', () => {
@@ -387,7 +387,7 @@ describe('<Builder />', () => {
       />
     );
     const labels = () => Array.from(
-      container.querySelectorAll('.oak-ash-page-settings .junipero.label')
+      container.querySelectorAll('.oak-ash-page-settings [data-slot=label]')
     ).map(l => l.textContent);
 
     // Sorted by priority (including overrides), with overridden labels,
@@ -418,14 +418,14 @@ describe('<Builder />', () => {
     const toggle = container
       .querySelector('.oak-ash-page-settings .fields-group-toggle');
     expect(toggle.textContent).toBe('SEO');
-    expect(toggle.className).not.toContain('oak:border-y');
+    expect(toggle.className).not.toContain('border-y');
 
     // Open content has its own background (jsdom can't scroll)
     Element.prototype.scrollIntoView ??= () => {};
 
     fireEvent.click(toggle);
     expect(container.querySelector('.oak-ash-page-settings .fields-group .fields')
-      .className).toContain('oak:bg-seashell');
+      .className).toContain('bg-background');
   });
 
   it('should scroll opened groups below the sticky tabs titles', () => {
@@ -436,7 +436,7 @@ describe('<Builder />', () => {
     const offsetHeight = vi
       .spyOn(HTMLElement.prototype, 'offsetHeight', 'get')
       .mockImplementation(function (this: HTMLElement) {
-        return this.classList.contains('titles') ? 42 : 0;
+        return this.dataset.slot === 'tabs-list' ? 42 : 0;
       });
 
     try {
@@ -494,7 +494,7 @@ describe('<Builder />', () => {
     );
 
     const titles = () => Array.from(
-      container.querySelectorAll('.oak-ash-page-settings .titles li')
+      container.querySelectorAll('.oak-ash-page-settings [data-slot=tabs-trigger]')
     ).map(l => l.textContent);
 
     // Other settings are in a "Settings" tab, hidden tabs are not displayed
@@ -502,7 +502,7 @@ describe('<Builder />', () => {
     expect(getByText('Slug')).toBeTruthy();
     expect(queryByText('Custom CSS')).toBeNull();
 
-    fireEvent.click(getByText('CSS'));
+    fireEvent.mouseDown(getByText('CSS'));
     expect(getByText('Custom CSS')).toBeTruthy();
     expect(queryByText('Slug')).toBeNull();
 
@@ -909,7 +909,7 @@ describe('<Builder />', () => {
     };
 
     const toggle = (container: HTMLElement) => fireEvent.click(
-      container.querySelector('.oak-ash-preview-settings input')
+      container.querySelector('.oak-ash-preview-settings [data-slot=switch]')
     );
 
     it('should preview the content in another state', () => {
@@ -1243,16 +1243,16 @@ describe('<Builder />', () => {
       expect(avatars[0].closest('[role=treeitem]').textContent)
         .toContain('Hello');
       expect((avatars[0] as HTMLElement).style.background).toBe('red');
-      expect((avatars[1] as HTMLElement).style.background).toMatch(/var\(--junipero-/);
+      expect((avatars[1] as HTMLElement).style.background).toMatch(/var\(--color-prism-/);
     });
     it('should move the canvas to an element with centerOn', () => {
       const rects: Record<string, Partial<DOMRect>> = {
         content: { left: 0, top: 0, width: 0, height: 0 },
         button: { left: 0, top: 900, width: 300, height: 40 },
       };
-      const getKey = (el: Element) => el.classList.contains('infinite-canvas')
+      const getKey = (el: Element) => el.getAttribute('data-slot') === 'infinite-canvas'
         ? 'canvas'
-        : el.classList.contains('infinite-canvas-content')
+        : el.getAttribute('data-slot') === 'infinite-canvas-content'
           ? 'content'
           : el.getAttribute('data-oak-id');
       const rect = vi.spyOn(Element.prototype, 'getBoundingClientRect')
@@ -1285,7 +1285,7 @@ describe('<Builder />', () => {
         />
       );
       const transform = () => (container.querySelector(
-        '.infinite-canvas-content'
+        '[data-slot=infinite-canvas-content]'
       ) as HTMLElement).style.transform;
 
       // Sized after the first render: the page isn't fitted (zoom stays 1)

@@ -1,8 +1,11 @@
 import { $getSelection, $isRangeSelection } from 'lexical';
 
 import { createLexicalTestEditor } from '../../../../tests/utils';
+import { $importHtml } from './html';
 import {
   $getPointOffset,
+  $restoreSelection,
+  $saveSelection,
   $selectOffsets,
   $serialize,
   mapPosition,
@@ -41,6 +44,20 @@ describe('positions', () => {
       expect($getPointOffset(selection.anchor)).toBe(3);
       expect($getPointOffset(selection.focus)).toBe(10);
       expect(selection.getTextContent()).toBe('llo wor');
+    }, { discrete: true });
+  });
+
+  it('should restore a selection after the content is replaced', () => {
+    const editor = createLexicalTestEditor('<p>Hello <strong>world</strong></p>');
+
+    editor.update(() => {
+      $selectOffsets(3, 10);
+      const saved = $saveSelection();
+
+      $importHtml(editor, '<p>Hello <strong>world</strong> again</p>');
+      $restoreSelection(saved);
+
+      expect($getSelection().getTextContent()).toBe('llo wor');
     }, { discrete: true });
   });
 

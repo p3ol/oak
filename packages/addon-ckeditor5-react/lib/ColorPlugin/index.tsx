@@ -87,12 +87,9 @@ export default class ColorPlugin extends Plugin {
         root = await this.createReactRoot(dropdown.panelView.element);
       });
 
-      dropdown.buttonView.on('open', () => {
-        dropdown.buttonView.label = undefined;
-      });
-
       dropdown.on('change:isOpen', () => {
         const key = Math.random().toString(36).substring(7);
+        dropdown.buttonView.tooltip = !dropdown.isOpen;
 
         if (dropdown.isOpen) {
           root.render(<Field key={key} editor={this.editor as Editor} />);

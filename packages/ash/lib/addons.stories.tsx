@@ -17,7 +17,6 @@ import {
 } from './index';
 import Builder from './Builder';
 import { baseAddon } from './addons';
-import './index.css';
 
 export default {
   title: 'Ash/Addons',

@@ -1,9 +1,8 @@
-import type { RefObject } from 'react';
-import { Tooltip, Button } from '@junipero/react';
+import { Redo2, Undo2 } from 'lucide-react';
+import { Tooltip, IconButton } from '@junipero/react';
 
 import { useBuilder } from '../hooks';
 import Text from '../Text';
-import Icon from '../Icon';
 
 export declare interface HistoryButtonsProps {
   canUndo: boolean;
@@ -14,44 +13,38 @@ const HistoryButtons = ({
   canUndo,
   canRedo,
 }: HistoryButtonsProps) => {
-  const { builder, rootRef, floatingsRef, rootBoundary } = useBuilder();
+  const { builder, floatingsRef } = useBuilder();
 
   return (
-    <div className="oak:flex oak:gap-2">
-      <Tooltip
+    <div className="flex gap-2">
+      <Tooltip.Simple
         disabled={!canUndo}
         container={floatingsRef.current}
-        floatingOptions={{
-          boundary: (rootBoundary as RefObject<any>)?.current ||
-            rootRef?.current,
-        }}
         text={<Text name="core.tooltips.undo">Undo</Text>}
       >
-        <Button
-          type="button"
+        <IconButton
+          variant="secondary"
+          aria-label={builder.getText('core.tooltips.undo', 'Undo')}
           onClick={builder.undo.bind(builder)}
           disabled={!canUndo}
         >
-          <Icon>undo</Icon>
-        </Button>
-      </Tooltip>
-      <Tooltip
+          <Undo2 />
+        </IconButton>
+      </Tooltip.Simple>
+      <Tooltip.Simple
         disabled={!canRedo}
         container={floatingsRef.current}
-        floatingOptions={{
-          boundary: (rootBoundary as RefObject<any>)?.current ||
-            rootRef?.current,
-        }}
         text={<Text name="core.tooltips.redo">Redo</Text>}
       >
-        <Button
-          type="button"
+        <IconButton
+          variant="secondary"
+          aria-label={builder.getText('core.tooltips.redo', 'Redo')}
           onClick={builder.redo.bind(builder)}
           disabled={!canRedo}
         >
-          <Icon>redo</Icon>
-        </Button>
-      </Tooltip>
+          <Redo2 />
+        </IconButton>
+      </Tooltip.Simple>
     </div>
   );
 };

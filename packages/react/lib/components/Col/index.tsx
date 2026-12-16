@@ -12,13 +12,19 @@ import {
   useMemo,
   useRef,
 } from 'react';
-import { type ModalRef, Droppable, Tooltip, classNames } from '@junipero/react';
+import {
+  FoldHorizontal,
+  Pencil,
+  Plus,
+  UnfoldHorizontal,
+  X,
+} from 'lucide-react';
+import { Droppable, Tooltip, classNames } from '@junipero/react';
 
 import { useBuilder } from '../../hooks';
 import Catalogue, { type CatalogueRef } from '../../Catalogue';
 import Editable, { type EditableRef } from '../../Editable';
 import Element from '../../Element';
-import Icon from '../../Icon';
 import Option from '../../Option';
 import Text from '../../Text';
 
@@ -43,7 +49,6 @@ const Col = ({
   onRemove,
 }: ColProps) => {
   const editableRef = useRef<EditableRef>(null);
-  const modalRef = useRef<ModalRef>(null);
   const prependCatalogueRef = useRef<CatalogueRef>(null);
   const appendCatalogueRef = useRef<CatalogueRef>(null);
   const {
@@ -135,14 +140,16 @@ const Col = ({
     <div
       className={classNames(
         'column',
-        'oak:flex oak:max-w-full oak:items-center oak:gap-2',
+        'relative z-2 flex max-w-full min-h-[120px] items-center gap-2',
+        'rounded-[10px] first:rounded-tl-none',
+        depth % 2 === 0 ? 'bg-muted' : 'bg-background',
         {
-          'oak:flex-none': element.size === 'auto',
-          'oak:flex-1': !element.size || element.size === 'fluid',
-          'oak:basis-full': element.size === 12,
-          'oak:py-8 oak:px-4': !canEditContainers,
-          'oak:py-2': canEditContainers,
-          [`oak:basis-${element.size}/12`]: Number.isInteger(element.size) &&
+          'flex-none': element.size === 'auto',
+          'flex-1': !element.size || element.size === 'fluid',
+          'col-basis-full': element.size === 12,
+          'py-8 px-4': !canEditContainers,
+          'py-2': canEditContainers,
+          [`col-basis-${element.size}/12`]: Number.isInteger(element.size) &&
             element.size > 0 &&
             element.size < 12,
         },
@@ -150,24 +157,29 @@ const Col = ({
       )}
     >
       { canEditContainers && (
-        <Tooltip
-          placement="right"
+        <Tooltip.Simple
+          side="right"
           container={floatingsRef?.current || '.oak'}
-          className="secondary"
           text={<Text name="core.tooltips.addColumn">Add column</Text>}
         >
           <a
-            className="divider prepend oak:flex oak:items-center"
+            className={classNames(
+              'divider prepend flex items-center h-[50px] no-underline',
+              'rounded-r-[5px] bg-input text-muted-foreground',
+              'dark:text-foreground hover:bg-primary',
+              'hover:text-primary-foreground',
+            )}
             href="#"
             draggable={false}
             onClick={onPrependCol_}
           >
-            <Icon className="oak:text-lg!">add</Icon>
+            <Plus className="size-[18px]" />
           </a>
-        </Tooltip>
+        </Tooltip.Simple>
       )}
 
       <Droppable
+        asChild
         disabled={
           element.content.length > 0 ||
           (
@@ -179,7 +191,10 @@ const Col = ({
         onDrop={onDrop_}
       >
         <div
-          className="col-inner oak:flex-auto oak:flex oak:flex-col oak:gap-2"
+          className={classNames(
+            'col-inner flex-auto flex flex-col gap-2',
+            'data-over:bg-input data-over:rounded-[5px]',
+          )}
         >
           { element.content.length > 0 && catalogueEnabled && (
             <Catalogue
@@ -188,12 +203,12 @@ const Col = ({
               ref={prependCatalogueRef}
               onAppend={onPrepend_}
               onPaste={onPasteBefore_}
-              className="oak:inline-flex oak:self-center small"
+              className="relative z-2 inline-flex self-center small"
             />
           ) }
 
           { element.content?.length > 0 && (
-            <div className="col-content oak:flex oak:flex-col oak:gap-4">
+            <div className="col-content flex flex-col gap-4">
               { (element.content as ElementObject[])?.map(
                 (item: ElementObject, i: Key) => (
                   <Element
@@ -217,7 +232,7 @@ const Col = ({
               onAppend={onAppend_}
               onPaste={onPasteAfter_}
               className={classNames(
-                'oak:inline-flex oak:self-center',
+                'relative z-2 inline-flex self-center',
                 { small: element.content?.length > 0 }
               )}
             />
@@ -226,87 +241,84 @@ const Col = ({
       </Droppable>
 
       { canEditContainers && (
-        <Tooltip
-          placement="left"
+        <Tooltip.Simple
+          side="left"
           container={floatingsRef?.current || '.oak'}
-          className="secondary"
           text={<Text name="core.tooltips.addColumn">Add column</Text>}
         >
           <a
-            className="divider append oak:flex oak:items-center"
+            className={classNames(
+              'divider append flex items-center h-[50px] no-underline',
+              'rounded-l-[5px] bg-input text-muted-foreground',
+              'dark:text-foreground hover:bg-primary',
+              'hover:text-primary-foreground',
+            )}
             href="#"
             draggable={false}
             onClick={onAppendCol_}
           >
-            <Icon className="oak:text-lg!">add</Icon>
+            <Plus className="size-[18px]" />
           </a>
-        </Tooltip>
+        </Tooltip.Simple>
       )}
 
-      <div className="size-info oak:absolute oak:bottom-1 oak:left-1">
+      <div className="size-info absolute bottom-1 left-1">
         { element.size === 'auto' ? (
-          <Tooltip
-            className="secondary"
+          <Tooltip.Simple
             text={(
               <Text name="core.tooltips.columnSize.auto">Fits content</Text>
             )}
-            placement="right"
+            side="right"
           >
             <span>
-              <Icon
-                className={classNames(
-                  'oak:text-alternate-text-color! oak:block oak:rotate-90',
-                  'oak:cursor-help'
-                )}
-              >
-                unfold
-              </Icon>
+              <FoldHorizontal
+                className="block size-5 text-muted-foreground cursor-help"
+              />
             </span>
-          </Tooltip>
+          </Tooltip.Simple>
         ) : Number.isInteger(element.size) ? (
           <span
             className={classNames(
-              'junipero extra oak:block oak:text-alternate-text-color!',
-              'oak:pointer-events-none oak-user-select-none',
-              'oak:pb-1 oak:pl-2'
+              'block text-xs text-muted-foreground',
+              'pointer-events-none select-none',
+              'pb-1 pl-2'
             )}
           >
             { element.size }/12
           </span>
         ) : (
-          <Tooltip
-            className="secondary"
+          <Tooltip.Simple
             text={(
               <Text name="core.tooltips.columnSize.fluid">
                 Fills available space
               </Text>
             )}
-            placement="right"
+            side="right"
           >
             <span>
-              <Icon
-                className={classNames(
-                  'oak:text-alternate-text-color! oak:rotate-90 oak:block',
-                  'oak:cursor-help'
-                )}
-              >
-                foldable
-              </Icon>
+              <UnfoldHorizontal
+                className="block size-5 text-muted-foreground cursor-help"
+              />
             </span>
-          </Tooltip>
+          </Tooltip.Simple>
         ) }
       </div>
 
       { component && (
-        <div className="options oak:flex oak:items-center oak:gap-0.5">
+        <div
+          className={classNames(
+            'options absolute top-[5px] right-[5px] flex items-center',
+            'gap-0.5',
+          )}
+        >
           { (
             element.styles?.backgroundColor ||
             element.styles?.backgroundImage
           ) && parent.length <= 6 && (
             <div
               className={classNames(
-                'oak:mr-2 oak:rounded-full oak:w-[15px]',
-                'oak:h-[15px] oak:bg-no-repeat oak:bg-center oak:bg-cover',
+                'mr-2 rounded-full w-[15px]',
+                'h-[15px] bg-no-repeat bg-center bg-cover',
               )}
               style={{
                 backgroundColor: element.styles?.backgroundColor,
@@ -322,11 +334,10 @@ const Col = ({
               ref={editableRef}
               element={element}
               component={component}
-              modalRef={modalRef}
             >
               <Option
                 className="edit"
-                option={{ icon: 'pen' }}
+                option={{ icon: <Pencil /> }}
                 name={<Text name="core.tooltips.edit">Edit</Text>}
               />
             </Editable>
@@ -335,7 +346,7 @@ const Col = ({
           { (override?.removable ?? component.removable ?? true) && (
             <Option
               className="remove"
-              option={{ icon: 'close' }}
+              option={{ icon: <X /> }}
               onClick={onRemove_}
               name={<Text name="core.tooltips.remove">Remove</Text>}
             />

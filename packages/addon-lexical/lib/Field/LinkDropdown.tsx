@@ -1,18 +1,21 @@
 import { type FormEvent, useRef, useState } from 'react';
 import {
-  type BaseSelection,
   $createTextNode,
   $getSelection,
   $insertNodes,
   $isRangeSelection,
-  $setSelection,
 } from 'lexical';
 import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext';
 import { $createLinkNode, $toggleLink } from '@lexical/link';
-import { Button, TextField, Toggle } from '@junipero/react';
+import { Button, Switch, TextField } from '@junipero/react';
 
 import type { ToolbarState } from './useToolbarState';
 import { useLexicalField } from './context';
+import {
+  type SavedSelection,
+  $restoreSelection,
+  $saveSelection,
+} from './positions';
 import ToolbarDropdown, { type ToolbarDropdownRef } from './ToolbarDropdown';
 import Icon from './Icon';
 
@@ -21,7 +24,7 @@ const LinkDropdown = ({ state }: { state: ToolbarState }) => {
   const { t } = useLexicalField();
   const dropdownRef = useRef<ToolbarDropdownRef>(null);
   // The form takes the focus: the selection is restored to apply the link
-  const selection = useRef<BaseSelection | null>(null);
+  const selection = useRef<SavedSelection | null>(null);
   const [url, setUrl] = useState('');
   const [blank, setBlank] = useState(false);
 
@@ -30,7 +33,7 @@ const LinkDropdown = ({ state }: { state: ToolbarState }) => {
       return;
     }
 
-    selection.current = editor.read(() => $getSelection()?.clone() ?? null);
+    selection.current = editor.read($saveSelection);
     setUrl(state.link?.url || '');
     setBlank(state.link?.target === '_blank');
   };
@@ -38,7 +41,7 @@ const LinkDropdown = ({ state }: { state: ToolbarState }) => {
   const apply = (href: string | null) => {
     editor.update(() => {
       if (selection.current) {
-        $setSelection(selection.current.clone());
+        $restoreSelection(selection.current);
       }
 
       const current = $getSelection();
@@ -76,32 +79,35 @@ const LinkDropdown = ({ state }: { state: ToolbarState }) => {
       label={t('addons.lexical.fields.editor.link', 'Link')}
       icon={<Icon name="link" />}
       active={!!state.link}
-      menuClassName="oak-lexical-link-menu"
+      menuClassName="oak-lexical-link-menu w-70 p-3"
       onToggle={onToggle}
     >
-      <form className="oak-lexical-link-form" onSubmit={onSubmit}>
-        <TextField
+      <form
+        className="oak-lexical-link-form flex flex-col gap-3"
+        onSubmit={onSubmit}
+      >
+        <TextField.Root
           autoFocus
           value={url}
           placeholder={t(
             'addons.lexical.fields.editor.linkPlaceholder', 'https://'
           )}
-          onChange={({ value }) => setUrl(String(value ?? ''))}
+          onValueChange={value => setUrl(String(value ?? ''))}
         />
-        <Toggle checked={blank} onChange={({ checked }) => setBlank(checked)}>
+        <Switch checked={blank} onCheckedChange={checked => setBlank(checked)}>
           { t('addons.lexical.fields.editor.blank', 'Open in a new tab') }
-        </Toggle>
-        <div className="oak-lexical-link-actions">
+        </Switch>
+        <div className="oak-lexical-link-actions flex justify-end gap-2">
           { state.link && (
             <Button
               type="button"
-              className="subtle"
+              variant="ghost"
               onClick={() => apply(null)}
             >
               { t('addons.lexical.fields.editor.unlink', 'Remove link') }
             </Button>
           ) }
-          <Button type="submit" className="primary" disabled={!url.trim()}>
+          <Button type="submit" disabled={!url.trim()}>
             { t('addons.lexical.fields.editor.save', 'Save') }
           </Button>
         </div>

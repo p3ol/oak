@@ -70,7 +70,7 @@ const Image = ({
           draggable={editing ? false : undefined}
           { ...imageAttributes }
           className={classNames(
-            !unstyled && 'oak:inline-block oak:align-middle',
+            !unstyled && 'inline-block align-middle',
             imageAttributes?.className,
           ) || undefined}
           style={{ ...imageStyle, ...imageAttributes?.style }}
@@ -78,11 +78,11 @@ const Image = ({
       ) : editing ? (
         <div
           className={
-            'oak:inline-flex oak:items-center oak:justify-center ' +
-            'oak:w-full oak:h-32 oak:text-sm ' +
+            'inline-flex items-center justify-center ' +
+            'w-full h-32 text-sm ' +
             (dark
-              ? 'oak:bg-[#262626] oak:text-[#9097A3]'
-              : 'oak:bg-[#F3F3F3] oak:text-[#6B778C]')
+              ? 'bg-[#262626] text-[#9097A3]'
+              : 'bg-[#F3F3F3] text-[#6B778C]')
           }
         >
           No image

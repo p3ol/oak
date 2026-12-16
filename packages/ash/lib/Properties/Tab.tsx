@@ -1,5 +1,6 @@
 import { type Key, type ComponentPropsWithoutRef } from 'react';
 import type {
+  FieldContent,
   ComponentObject,
   ComponentSettingsTabObject,
   ComponentSettingsFieldObject,
@@ -10,17 +11,12 @@ import type {
   FieldObject,
   FieldOverrideObject,
 } from '@oakjs/core';
-import {
-  type FieldContent,
-  Tabs,
-  classNames,
-  cloneDeep,
-  exists,
-} from '@junipero/react';
+import { classNames, cloneDeep, exists } from '@junipero/react';
 
 import { sortFields, withOverrideFields } from './fields';
 import Setting from './Setting';
 import SettingsGroup from './SettingsGroup';
+import PropertiesTabs from './PropertiesTabs';
 import { useBuilder } from '../hooks';
 import Text from '../Text';
 
@@ -57,11 +53,11 @@ const Tab = ({
     <div
       { ...rest }
       className={classNames(
-        'fields oak:py-4 oak:flex oak:flex-col oak:gap-4',
+        'fields py-4 flex flex-col gap-4',
         // Subtabs stick to the tabs titles, unless settings are displayed
         // above them (settings hidden by a condition render nothing)
         {
-          'oak:pt-0 oak:has-[>:not(.oak-ash-tabs)]:pt-4': subtabs?.length > 0,
+          'pt-0 has-[>:not(.oak-ash-tabs)]:pt-4': subtabs?.length > 0,
         },
         className,
       )}
@@ -102,8 +98,8 @@ const Tab = ({
           )
         ) }
       { subtabs && (
-        <Tabs
-          className="oak-ash-tabs oak-ash-subtabs"
+        <PropertiesTabs
+          subtabs
           tabs={subtabs.map(subtab => ({
             title: <Text>{subtab.title}</Text>,
             content: (

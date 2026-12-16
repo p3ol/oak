@@ -1,60 +1,31 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import {
-  type BaseSelection,
   $getSelection,
-  $setSelection,
   HISTORY_MERGE_TAG,
+  SKIP_DOM_SELECTION_TAG,
 } from 'lexical';
 import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext';
 import { $patchStyleText } from '@lexical/selection';
-import { type ColorFieldRef, ColorField } from '@junipero/react';
+import { ColorField, classNames } from '@junipero/react';
 
 import type { ToolbarState } from './useToolbarState';
 import { useLexicalField } from './context';
+import {
+  type SavedSelection,
+  $restoreSelection,
+  $saveSelection,
+} from './positions';
 import ToolbarDropdown, { type ToolbarDropdownRef } from './ToolbarDropdown';
 import MenuItem from './MenuItem';
 import Icon from './Icon';
 
-/**
- * Junipero's color field, displayed inside the menu (its picker is rendered
- * inline, so that using it doesn't close the menu)
- */
-const ColorPicker = ({
-  value,
-  onChange,
-}: {
-  value: string;
-  onChange(color: string): void;
-}) => {
-  const fieldRef = useRef<ColorFieldRef>(null);
-
-  useEffect(() => {
-    fieldRef.current?.open();
-  }, []);
-
-  return (
-    <li className="oak-lexical-color-picker">
-      <ColorField
-        ref={fieldRef}
-        trigger="manual"
-        value={value}
-        onChange={({ value: color, valid }) => {
-          if (valid !== false && color) {
-            onChange(color);
-          }
-        }}
-      />
-    </li>
-  );
-};
-
 const ColorDropdown = ({ state }: { state: ToolbarState }) => {
   const [editor] = useLexicalComposerContext();
-  const { t } = useLexicalField();
+  const { t, container } = useLexicalField();
   const dropdownRef = useRef<ToolbarDropdownRef>(null);
   // The color field takes the focus: the selection is restored to apply the
   // color
-  const selection = useRef<BaseSelection | null>(null);
+  const selection = useRef<SavedSelection | null>(null);
   // Changes made while picking a color are undone at once
   const changed = useRef(false);
   const [color, setColor] = useState('');
@@ -62,7 +33,7 @@ const ColorDropdown = ({ state }: { state: ToolbarState }) => {
   const apply = (value: string | null) => {
     editor.update(() => {
       if (selection.current) {
-        $setSelection(selection.current.clone());
+        $restoreSelection(selection.current);
       }
 
       const current = $getSelection();
@@ -70,14 +41,18 @@ const ColorDropdown = ({ state }: { state: ToolbarState }) => {
       if (current) {
         $patchStyleText(current, { color: value });
       }
-    }, changed.current ? { tag: HISTORY_MERGE_TAG } : undefined);
+    }, {
+      tag: changed.current
+        ? [HISTORY_MERGE_TAG, SKIP_DOM_SELECTION_TAG]
+        : SKIP_DOM_SELECTION_TAG,
+    });
 
     changed.current = true;
   };
 
   const onToggle = (opened: boolean) => {
     if (opened) {
-      selection.current = editor.read(() => $getSelection()?.clone() ?? null);
+      selection.current = editor.read($saveSelection);
       changed.current = false;
       setColor(state.color || '#000000');
     }
@@ -89,7 +64,10 @@ const ColorDropdown = ({ state }: { state: ToolbarState }) => {
       label={t('addons.lexical.fields.editor.fontColor', 'Font color')}
       icon={<Icon name="fontColor" color={state.color || undefined} />}
       active={!!state.color}
-      menuClassName="oak-lexical-color-menu"
+      menuClassName={classNames(
+        'oak-lexical-color-menu flex w-64 flex-col gap-2 p-1!',
+        'data-[state=open]:animate-none!',
+      )}
       onToggle={onToggle}
     >
       <MenuItem
@@ -102,7 +80,19 @@ const ColorDropdown = ({ state }: { state: ToolbarState }) => {
       >
         { t('addons.lexical.fields.editor.removeColor', 'Remove color') }
       </MenuItem>
-      <ColorPicker value={color} onChange={apply} />
+      <ColorField
+        className="oak-lexical-color-field"
+        defaultOpen={true}
+        container={container}
+        value={color}
+        onValueChange={(value, { valid }) => {
+          setColor(value);
+
+          if (valid && value) {
+            apply(value);
+          }
+        }}
+      />
     </ToolbarDropdown>
   );
 };

@@ -1,0 +1,46 @@
+/*
+ * Tailwind source for @oakjs/addon-remirror. Import it after tailwind & junipero:
+ *
+ *   @import "tailwindcss";
+ *   @import "@junipero/react/theme.css";
+ *   @import "@oakjs/addon-remirror/theme.css";
+ *
+ * Apps without tailwind can use @oakjs/theme's precompiled stylesheets
+ */
+
+@source "./";
+
+@layer components {
+  .remirror-field .remirror-editor.ProseMirror {
+    appearance: none;
+    display: block;
+    flex: 1;
+    min-height: 150px;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 0 0 5px 5px;
+    outline: none;
+    background: transparent;
+    color: var(--color-foreground);
+    font-size: 16px;
+    line-height: 1.5;
+
+    p {
+      margin: 1em 0;
+
+      &:first-child {
+        margin-top: 0;
+      }
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    a {
+      color: var(--color-foreground);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+}

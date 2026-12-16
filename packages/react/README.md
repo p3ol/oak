@@ -30,8 +30,6 @@ yarn add @oakjs/react @oakjs/theme
 import { useState } from 'react';
 import { Builder, baseAddon } from '@oakjs/react';
 
-import '@oakjs/theme/dist/oak.min.css';
-
 export default () => {
   const [content, setContent] = useState([]);
 
@@ -44,6 +42,28 @@ export default () => {
   );
 };
 ```
+
+## Styles
+
+Oak is styled with [Tailwind CSS v4](https://tailwindcss.com) and
+[junipero](https://junipero.design)'s design system. In an app using
+tailwind, import the sources of junipero & oak in your main stylesheet:
+
+```css
+@import "tailwindcss";
+@import "@junipero/react/theme.css";
+@import "@oakjs/react/theme.css";
+```
+
+Apps without tailwind can import `@oakjs/theme`'s precompiled stylesheet
+instead:
+
+```js
+import '@oakjs/theme/dist/oak.min.css';
+```
+
+The builder uses junipero's fonts (Geist, Geist Mono & Space Grotesk): load
+them in your app, e.g. from Google Fonts.
 
 # Addons
 

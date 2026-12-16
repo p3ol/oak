@@ -1,16 +1,13 @@
 import type { MouseEvent } from 'react';
 import {
-  DropdownItem,
-  InfiniteCanvasZoom,
+  DropdownMenu,
+  InfiniteCanvas,
   classNames,
   useInfiniteCanvas,
 } from '@junipero/react';
+import { Minus, Moon, Plus, Sun } from 'lucide-react';
 
 import { useBuilder, useEditor } from '../hooks';
-import MinusIcon from '../Icon/MinusIcon';
-import MoonIcon from '../Icon/MoonIcon';
-import PlusIcon from '../Icon/PlusIcon';
-import SunIcon from '../Icon/SunIcon';
 import Text from '../Text';
 import { ToolbarButton } from './Toolbar';
 
@@ -21,60 +18,55 @@ export declare interface ZoomControlsProps {
 }
 
 const ZoomControls = ({ onFitWidth }: ZoomControlsProps) => {
-  const { builder } = useBuilder();
+  const { builder, floatingsRef } = useBuilder();
   const { zoomIn, zoomOut } = useInfiniteCanvas();
   const { canvasTheme, setCanvasTheme } = useEditor();
   const dark = canvasTheme === 'dark';
 
   return (
-    <div
+    <InfiniteCanvas.Controls
       className={classNames(
-        'oak-ash-zoom oak:absolute oak:bottom-4 oak:left-4 oak:z-20',
-        'oak:flex oak:items-center oak:gap-0.5 oak:p-0.5 oak:bg-ash-surface',
-        'oak:rounded-md oak:shadow-sm oak:border oak:border-ash-border',
+        'oak-ash-zoom absolute bottom-4 left-4 z-20',
       )}
-      onMouseDown={stop}
       onClick={stop}
     >
       <ToolbarButton
-        size="sm"
         label={builder.getText('ash.zoom.out', 'Zoom out')}
         title={<Text name="ash.zoom.out">Zoom out</Text>}
         shortcut="⌘-"
         onClick={() => zoomOut(150)}
       >
-        <MinusIcon size={14} />
+        <Minus />
       </ToolbarButton>
-      <InfiniteCanvasZoom
-        className="oak-ash-zoom-dropdown"
-        placement="top-start"
-        fitIntoViewText={builder.getText('ash.zoom.fit', 'Fit into view')}
-        zoomInText={builder.getText('ash.zoom.in', 'Zoom in')}
-        zoomOutText={builder.getText('ash.zoom.out', 'Zoom out')}
-      >
-        <DropdownItem>
-          <a
-            onClick={(e: MouseEvent<HTMLAnchorElement>) => {
-              e.preventDefault();
-              onFitWidth();
-            }}
-          >
-            <Text name="ash.zoom.fitWidth">Fit page width</Text>
-          </a>
-        </DropdownItem>
-      </InfiniteCanvasZoom>
+      <InfiniteCanvas.ZoomMenu container={floatingsRef?.current}>
+        <InfiniteCanvas.ZoomMenuFitIntoView>
+          <Text name="ash.zoom.fit">Fit into view</Text>
+        </InfiniteCanvas.ZoomMenuFitIntoView>
+        <DropdownMenu.Item onSelect={onFitWidth}>
+          <Text name="ash.zoom.fitWidth">Fit page width</Text>
+        </DropdownMenu.Item>
+        <DropdownMenu.Separator />
+        { [2, 1, 0.5].map(zoom => (
+          <InfiniteCanvas.ZoomMenuSetZoom key={zoom} zoom={zoom} />
+        )) }
+        <DropdownMenu.Separator />
+        <InfiniteCanvas.ZoomMenuZoomIn>
+          <Text name="ash.zoom.in">Zoom in</Text>
+        </InfiniteCanvas.ZoomMenuZoomIn>
+        <InfiniteCanvas.ZoomMenuZoomOut>
+          <Text name="ash.zoom.out">Zoom out</Text>
+        </InfiniteCanvas.ZoomMenuZoomOut>
+      </InfiniteCanvas.ZoomMenu>
       <ToolbarButton
-        size="sm"
         label={builder.getText('ash.zoom.in', 'Zoom in')}
         title={<Text name="ash.zoom.in">Zoom in</Text>}
         shortcut="⌘+"
         onClick={() => zoomIn(150)}
       >
-        <PlusIcon size={14} />
+        <Plus />
       </ToolbarButton>
-      <div className="oak:w-px oak:h-4 oak:bg-ash-border oak:mx-0.5" />
+      <InfiniteCanvas.ControlsSeparator />
       <ToolbarButton
-        size="sm"
         label={dark
           ? builder.getText('ash.canvas.lightMode', 'Preview in light mode')
           : builder.getText('ash.canvas.darkMode', 'Preview in dark mode')}
@@ -84,9 +76,9 @@ const ZoomControls = ({ onFitWidth }: ZoomControlsProps) => {
         onClick={() => setCanvasTheme(dark ? 'light' : 'dark')}
       >
         { /* Displays the current theme */ }
-        { dark ? <MoonIcon size={14} /> : <SunIcon size={14} /> }
+        { dark ? <Moon /> : <Sun /> }
       </ToolbarButton>
-    </div>
+    </InfiniteCanvas.Controls>
   );
 };
 

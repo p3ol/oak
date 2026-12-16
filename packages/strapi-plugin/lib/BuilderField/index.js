@@ -6,8 +6,6 @@ import { remirrorFieldAddon } from '@oakjs/addon-remirror';
 import { ckeditorFieldAddon } from '@oakjs/addon-ckeditor5-react';
 import styled from 'styled-components';
 import styles from '@oakjs/theme/dist/oak.min.css';
-import remirrorStyles from '@oakjs/addon-remirror/dist/oak-addon-remirror.min.css';
-import ckeditorStyles from '@oakjs/addon-ckeditor5-react/dist/oak-addon-ckeditor.min.css';
 
 import { addStyles } from '../utils';
 import ImageField from '../ImageField';
@@ -37,16 +35,7 @@ const BuilderField = ({ attribute, name, value, onChange }) => {
 
   useLayoutEffect(() => {
     addStyles(styles, { id: 'oak-theme' });
-
-    switch (options.editor) {
-      case 'remirror':
-        addStyles(remirrorStyles, { id: 'oak-remirror' });
-        break;
-      case 'ckeditor':
-        addStyles(ckeditorStyles, { id: 'oak-ckeditor' });
-        break;
-    }
-  }, [options.editor]);
+  }, []);
 
   if (loading) {
     return <LoaderContainer><Loader /></LoaderContainer>;

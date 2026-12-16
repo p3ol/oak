@@ -1,0 +1,180 @@
+/*
+ * Tailwind source for @oakjs/addon-ckeditor5-react. Import it after tailwind &
+ * junipero:
+ *
+ *   @import "tailwindcss";
+ *   @import "@junipero/react/theme.css";
+ *   @import "@oakjs/addon-ckeditor5-react/theme.css";
+ *
+ * Apps without tailwind can use @oakjs/theme's precompiled stylesheets
+ */
+@import "ckeditor5/ckeditor5-editor.css";
+
+@source "./";
+
+.ckeditor-field .ck.ck-editor {
+  --border-color: var(--color-input);
+  --background-color: var(--color-background);
+  --text-color: var(--color-foreground);
+
+  --ck-border-radius: 6px;
+  --ck-color-base-border: var(--color-input);
+  --ck-color-base-background: var(--color-background);
+  --ck-color-base-foreground: var(--color-background);
+  --ck-color-focus-border: var(--color-ring);
+  --ck-color-button-on-color: var(--color-ring);
+  --ck-color-button-default-hover-background: var(--color-accent);
+  --ck-color-button-default-active-background: var(--color-accent);
+  --ck-color-button-on-background: var(--color-accent);
+  --ck-color-button-on-active-background: var(--color-secondary-hover);
+  --ck-color-button-on-hover-background: var(--color-secondary-hover);
+  --ck-color-list-button-hover-background: var(--color-accent);
+  --ck-color-focus-outer-shadow: var(--color-accent);
+  --ck-color-toolbar-background: var(--color-background);
+  --ck-color-toolbar-border: var(--color-input);
+  --ck-color-dropdown-panel-background: var(--color-popover);
+  --ck-color-dropdown-panel-border: var(--color-input);
+  --ck-color-panel-background: var(--color-popover);
+  --ck-color-panel-border: var(--color-input);
+  --ck-color-list-background: var(--color-popover);
+  --ck-color-input-background: var(--color-background);
+  --ck-color-input-border: var(--color-input);
+  --ck-color-input-text: var(--color-foreground);
+  --ck-color-table-focused-cell-background: var(--color-accent);
+  --ck-color-text: var(--text-color);
+
+  /* Main editor */
+  .ck-editor__main {
+    margin-top: 2px;
+
+    & > .ck-editor__editable {
+      border: none;
+      box-shadow: 0 0 0 1px var(--border-color);
+      transition: box-shadow 0.15s ease-in-out;
+      background: var(--background-color);
+      color: var(--text-color);
+
+      &.ck-focused {
+        --border-color: var(--color-ring);
+        box-shadow: 0 0 0 2px var(--border-color);
+      }
+    }
+  }
+
+  /* Toolbar */
+  .ck-editor__top > .ck-sticky-panel > .ck-sticky-panel__content {
+    border: none;
+  }
+
+  /*
+   * The editor's toolbar is highlighted with the editable when focused, so
+   * that the whole field looks focused
+   */
+  &:has(.ck-editor__editable.ck-focused) > .ck-editor__top .ck-sticky-panel__content > .ck-toolbar {
+    --border-color: var(--color-ring);
+    box-shadow: 0 0 0 2px var(--border-color);
+  }
+
+  .ck-toolbar {
+    border: none;
+    box-shadow: 0 0 0 1px var(--border-color);
+    transition: box-shadow 0.15s ease-in-out;
+    padding-bottom: 0;
+    background: var(--background-color);
+    border-radius: var(--ck-border-radius) var(--ck-border-radius) 0 0;
+
+    .ck-button.ck-insert-table-dropdown-grid-box {
+      --ck-border-radius: 2px;
+    }
+
+    .ck-button:not(.ck-insert-table-dropdown-grid-box) {
+      box-shadow: none;
+      border: none;
+      color: var(--text-color);
+
+      &:active,
+      &:active:focus,
+      &.ck-dropdown__button:active,
+      &.ck-dropdown__button:active:focus {
+        box-shadow: none;
+      }
+    }
+
+    .ck-dropdown {
+      .ck-button {
+        border-radius: var(--ck-border-radius);
+      }
+
+      .ck-dropdown__panel {
+        /*
+         * Panels (and their toolbars) keep the default border, even when the
+         * editor's toolbar is highlighted because the editor is focused
+         */
+        --border-color: var(--color-input);
+
+        border: none;
+        box-shadow: 0 0 0 1px var(--color-border), 0 8px 24px -4px var(--color-shadow);
+        border-radius: 8px;
+
+        .ck-toolbar {
+          padding-bottom: 0;
+          border-radius: 8px;
+        }
+
+        .ck-list {
+          padding: 4px;
+          border-radius: 8px;
+
+          .ck-list__item .ck-button {
+            padding: 6px 8px;
+            border: none;
+            border-radius: 6px;
+
+            &.ck-on,
+            &:active {
+              box-shadow: none;
+              background: var(--color-accent);
+              color: var(--color-foreground);
+            }
+
+            .ck-button__label {
+              padding: 0;
+            }
+          }
+        }
+      }
+
+      &.ck-font-color-dropdown .ck-dropdown__panel {
+        background: transparent;
+        border: none;
+        outline: none;
+        box-shadow: none;
+      }
+    }
+  }
+}
+
+/*
+ * Toolbar dropdowns are displayed below their button, outside of the editor
+ * (see Field/panels.ts): the field can be displayed in a narrow & scrollable
+ * container (e.g. a builder sidebar), which would clip panels overflowing
+ * the editor.
+ */
+.ckeditor-field .ck.ck-editor {
+  .ck.ck-toolbar .ck.ck-dropdown__panel {
+    position: fixed;
+    inset: auto;
+    width: max-content;
+    min-width: 0;
+    max-width: calc(100vw - 12px);
+    transform: none;
+  }
+
+  /*
+   * Items that don't fit in the toolbar ("show more items") wrap on several
+   * lines instead of overflowing
+   */
+  .ck.ck-toolbar__grouped-dropdown > .ck-dropdown__panel .ck.ck-toolbar > .ck-toolbar__items {
+    flex-wrap: wrap;
+  }
+}

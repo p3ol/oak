@@ -35,8 +35,8 @@ const UnknownElement = ({ element, attributes }: {
     { ...attributes }
     className={classNames(
       attributes.className,
-      'oak:p-3 oak:border oak:border-dashed oak:border-grapefruit',
-      'oak:text-xs oak:text-grapefruit oak:font-mono',
+      'p-3 border border-dashed border-danger',
+      'text-xs text-danger font-mono',
     )}
   >
     Unknown component: { element.type }
@@ -204,7 +204,7 @@ export const PageContent = ({
     <PageContext value={context}>
       <div
         className={classNames(
-          'oak-ash-page oak:@container oak:flex-auto',
+          'oak-ash-page @container flex-auto',
           pageClassName,
         )}
         { ...containerAttributes(ROOT_CONTAINER_KEY) }

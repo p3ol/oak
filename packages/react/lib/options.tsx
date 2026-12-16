@@ -5,10 +5,10 @@ import {
   type RefObject,
   useCallback,
   useMemo,
-  useRef,
   useState,
 } from 'react';
-import { type DraggableRef, Draggable, classNames } from '@junipero/react';
+import { ChevronDown, ChevronUp, GripVertical } from 'lucide-react';
+import { Draggable, classNames } from '@junipero/react';
 import type {
   ComponentOptionObject,
   ComponentOverride,
@@ -33,7 +33,6 @@ export const DragOption = ({
   editableRef,
   className,
 }: DragOptionProps) => {
-  const optionRef = useRef<DraggableRef>(null);
   const [hasTooltip, setHasTooltip] = useState(true);
   const { builder } = useBuilder();
 
@@ -43,22 +42,17 @@ export const DragOption = ({
 
   const onBeforeDragStart = (e: DragEvent) => {
     setHasTooltip(false);
-    // optionRef.current?.tooltipRef?.current?.close();
 
     // Elements with the DRAG_OPTION (like row) are not directly draggable,
-    // so they don't benefit from junipero's Draggable classes
-    // We have to manually add the `dragging` class to the element before
-    // generating the drag image
+    // so they don't benefit from junipero's Draggable attributes
+    // We have to manually add the `data-dragging` attribute to the element
+    // before generating the drag image
     // We can't use the `dragImage` prop of the Draggable component either
     // because it would rely on useEffect and would rerender the Draggable
     // before being able to set the drag image
-    const beforeClassName = elementInnerRef.current.className;
-    elementInnerRef.current.className = classNames(
-      elementInnerRef.current?.className,
-      'dragging',
-    );
+    elementInnerRef.current.setAttribute('data-dragging', '');
     e.dataTransfer.setDragImage(elementInnerRef.current, 0, 0);
-    elementInnerRef.current.className = beforeClassName;
+    elementInnerRef.current.removeAttribute('data-dragging');
   };
 
   const onDragEnd = () => {
@@ -78,7 +72,7 @@ export const DragOption = ({
 
   return canDrag ? (
     <Draggable
-      ref={optionRef}
+      asChild
       onBeforeDragStart={onBeforeDragStart}
       onDragEnd={onDragEnd}
       data={element}
@@ -86,7 +80,7 @@ export const DragOption = ({
       <Option
         onMouseDown={onMouseDown}
         onClick={onClick}
-        option={{ icon: 'pause' }}
+        option={{ icon: <GripVertical /> }}
         className={classNames(className, 'oak-drag-handle')}
         name={<Text name="core.tooltips.move" default="Move" />}
         tooltipProps={{ disabled: !hasTooltip }}
@@ -111,7 +105,7 @@ export const collapseOption = (): ReactComponentOptionObject => ({
     return (
       <Option
         onClick={onClick}
-        option={{ icon: collapsed ? 'expand_more' : 'expand_less' }}
+        option={{ icon: collapsed ? <ChevronDown /> : <ChevronUp /> }}
         className={classNames(className)}
         name={(
           <Text
@@ -129,8 +123,8 @@ export const backgroundColorOption = (): ReactComponentOptionObject => ({
     (element.styles?.backgroundColor || element.styles?.backgroundImage) && (
       <div
         className={classNames(
-          'oak:order-last oak:ml-2 oak:rounded-full oak:w-[15px]',
-          'oak:h-[15px] oak:bg-no-repeat oak:bg-center oak:bg-cover',
+          'order-last ml-2 rounded-full w-[15px]',
+          'h-[15px] bg-no-repeat bg-center bg-cover',
         )}
         style={{
           backgroundColor: element.styles?.backgroundColor,

@@ -178,7 +178,11 @@ const FloatingEditable = ({
       }) }
       { state.visible && createPortal((
         <div
-          className="floating editable"
+          className={classNames(
+            'floating editable relative z-20 w-[600px] min-w-[600px]',
+            'max-w-[800px] overflow-hidden rounded-xl border border-border',
+            'bg-popover shadow-popover',
+          )}
           style={{
             position: strategy,
             top: y ?? 0,

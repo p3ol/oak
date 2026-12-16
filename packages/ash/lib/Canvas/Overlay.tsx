@@ -7,6 +7,7 @@ import {
   useState,
 } from 'react';
 import { Tooltip, classNames, useInfiniteCanvas } from '@junipero/react';
+import { Plus } from 'lucide-react';
 
 import { useBuilder, useEditor } from '../hooks';
 import {
@@ -16,7 +17,6 @@ import {
 } from '../dnd';
 import type { TreeContainer } from '../tree';
 import { getCollaboratorColor } from '../collaborators';
-import PlusIcon from '../Icon/PlusIcon';
 import Text from '../Text';
 
 declare interface Rect {
@@ -70,9 +70,9 @@ const AddColumnButton = ({ rect, side, zoom, container }: AddColumnButtonProps) 
   };
 
   return (
-    <Tooltip
+    <Tooltip.Simple
       container={floatingsRef?.current}
-      placement={side === 'before' ? 'left' : 'right'}
+      side={side === 'before' ? 'left' : 'right'}
       text={<Text name="core.tooltips.addColumn">Add column</Text>}
     >
       <button
@@ -80,10 +80,10 @@ const AddColumnButton = ({ rect, side, zoom, container }: AddColumnButtonProps) 
         data-oak-overlay-control="true"
         aria-label="Add column"
         className={classNames(
-          'oak:absolute oak:flex oak:items-center oak:justify-center',
-          'oak:rounded-full oak:border-0 oak:p-0 oak:cursor-pointer',
-          'oak:bg-velvet oak:text-seashell oak:shadow-sm oak:pointer-events-auto',
-          'oak:hover:bg-velvet-hover',
+          'absolute flex items-center justify-center',
+          'rounded-full border-0 p-0 cursor-pointer',
+          'bg-ash-accent text-ash-accent-foreground shadow-sm',
+          'pointer-events-auto hover:bg-ash-accent/90',
         )}
         style={{
           width: ADD_BUTTON_SIZE,
@@ -98,9 +98,9 @@ const AddColumnButton = ({ rect, side, zoom, container }: AddColumnButtonProps) 
         onMouseDown={stop}
         onClick={onClick}
       >
-        <PlusIcon size={14} />
+        <Plus className="size-3.5" />
       </button>
-    </Tooltip>
+    </Tooltip.Simple>
   );
 };
 
@@ -231,13 +231,13 @@ const Overlay = () => {
   return (
     <div
       className={classNames(
-        'oak-ash-overlay oak:absolute oak:inset-0 oak:pointer-events-none',
-        'oak:z-10',
+        'oak-ash-overlay absolute inset-0 pointer-events-none',
+        'z-10',
       )}
     >
       { rects.hovered && !dragSource && (
         <div
-          className="oak:absolute oak:border-velvet oak:border-solid"
+          className="absolute border-ash-accent border-solid"
           style={{
             left: rects.hovered.x,
             top: rects.hovered.y,
@@ -252,7 +252,7 @@ const Overlay = () => {
       { rects.collaborators.map(c => (
         <div
           key={c.key}
-          className="oak-ash-collaborator oak:absolute oak:border-solid"
+          className="oak-ash-collaborator absolute border-solid"
           style={{
             left: c.rect.x,
             top: c.rect.y,
@@ -266,14 +266,14 @@ const Overlay = () => {
           { c.name && (
             <div
               className={classNames(
-                'oak:absolute oak:right-0 oak:bottom-full oak:origin-bottom-right',
-                'oak:text-onyx oak:whitespace-nowrap oak:px-1.5 oak:py-0.5',
-                'oak:rounded-t oak:text-[11px] oak:leading-4',
+                'absolute right-0 bottom-full origin-bottom-right',
+                'text-ash-collaborator-foreground whitespace-nowrap',
+                'px-1.5 py-0.5 rounded-t text-[11px] leading-4',
+                'font-sans',
               )}
               style={{
                 background: c.color,
                 transform: `scale(${1 / (zoom || 1)})`,
-                fontFamily: 'var(--junipero-font-family)',
                 marginRight: -stroke * 2,
               }}
             >
@@ -286,7 +286,7 @@ const Overlay = () => {
       { rects.others.map(o => (
         <div
           key={o.id}
-          className="oak:absolute oak:border-velvet oak:border-solid"
+          className="absolute border-ash-accent border-solid"
           data-oak-selected-outline
           style={{
             left: o.rect.x,
@@ -302,7 +302,7 @@ const Overlay = () => {
 
       { rects.selected && (
         <div
-          className="oak:absolute oak:border-velvet oak:border-solid"
+          className="absolute border-ash-accent border-solid"
           data-oak-selected-outline
           style={{
             left: rects.selected.x,
@@ -316,14 +316,13 @@ const Overlay = () => {
         >
           <div
             className={classNames(
-              'oak:absolute oak:left-0 oak:bottom-full oak:origin-bottom-left',
-              'oak:bg-velvet oak:text-seashell oak:whitespace-nowrap',
-              'oak:px-1.5 oak:py-0.5 oak:rounded-t oak:text-[11px]',
-              'oak:leading-4',
+              'absolute left-0 bottom-full origin-bottom-left',
+              'bg-ash-accent text-ash-accent-foreground',
+              'whitespace-nowrap px-1.5 py-0.5 rounded-t',
+              'text-[11px] leading-4 font-sans',
             )}
             style={{
               transform: `scale(${1 / (zoom || 1)})`,
-              fontFamily: 'var(--junipero-font-family)',
               marginLeft: -stroke * 2,
             }}
           >
@@ -356,10 +355,10 @@ const Overlay = () => {
       { dropIndicator && (
         <div
           className={classNames(
-            'oak:absolute',
+            'absolute',
             dropIndicator.kind === 'line'
-              ? 'oak:bg-velvet'
-              : 'oak:bg-velvet/10 oak:border-velvet oak:border-dashed',
+              ? 'bg-ash-accent'
+              : 'bg-ash-accent/10 border-ash-accent border-dashed',
           )}
           style={{
             left: dropIndicator.x,

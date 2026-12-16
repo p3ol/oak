@@ -9,7 +9,8 @@ import type {
   FieldObject,
   SettingOverrideObject,
 } from '@oakjs/core';
-import { Tabs, Tooltip, classNames, exists } from '@junipero/react';
+import { IconButton, Tooltip, classNames, exists } from '@junipero/react';
+import { ClipboardCopy, Copy, X } from 'lucide-react';
 
 import { useBuilder, useEditor } from '../hooks';
 import { copyToClipboard } from '../utils';
@@ -18,6 +19,7 @@ import { useElementDraft } from './useElementDraft';
 import Icon from '../Icon';
 import Text from '../Text';
 import Tab from './Tab';
+import PropertiesTabs from './PropertiesTabs';
 
 export declare interface ElementPropertiesProps {
   element: ElementObject;
@@ -29,7 +31,7 @@ export const ActionButton = ({
   onClick,
   danger,
 }: {
-  icon: string;
+  icon: React.ReactNode;
   title: React.ReactNode;
   onClick: () => void;
   danger?: boolean;
@@ -37,20 +39,22 @@ export const ActionButton = ({
   const { floatingsRef } = useBuilder();
 
   return (
-    <Tooltip text={title} container={floatingsRef?.current} placement="bottom">
-      <button
-        type="button"
+    <Tooltip.Simple
+      text={title}
+      container={floatingsRef?.current}
+      side="bottom"
+    >
+      <IconButton
+        variant="ghost"
         onClick={onClick}
         className={classNames(
-          'oak:flex oak:items-center oak:justify-center oak:w-7 oak:h-7',
-          'oak:rounded oak:border-0 oak:bg-transparent oak:cursor-pointer',
-          'oak:text-ash-text-muted oak:hover:bg-ash-muted',
-          danger ? 'oak:hover:text-grapefruit' : 'oak:hover:text-ash-text',
+          'text-muted-foreground!',
+          danger ? 'hover:text-danger!' : 'hover:text-foreground!',
         )}
       >
-        <Icon className="oak:text-lg!">{ icon }</Icon>
-      </button>
-    </Tooltip>
+        { icon }
+      </IconButton>
+    </Tooltip.Simple>
   );
 };
 
@@ -158,28 +162,28 @@ const ElementProperties = ({ element }: ElementPropertiesProps) => {
   ), [tree, element.id]);
 
   return (
-    <div className="oak:flex oak:flex-col oak:min-h-0 oak:flex-auto">
+    <div className="flex flex-col min-h-0 flex-auto">
       <div
         className={classNames(
-          'oak:flex oak:flex-col oak:gap-1 oak:px-4 oak:py-3',
-          'oak:border-b oak:border-ash-border',
+          'flex flex-col gap-1 px-4 py-3',
+          'border-b border-border',
         )}
       >
         { ancestors.length > 0 && (
           <div
             className={classNames(
-              'oak:flex oak:items-center oak:flex-wrap oak:gap-1',
-              'oak:text-xs oak:text-ash-text-muted',
+              'flex items-center flex-wrap gap-1',
+              'text-xs text-muted-foreground',
             )}
           >
             { ancestors.map(a => (
-              <span key={a.id} className="oak:flex oak:items-center oak:gap-1">
+              <span key={a.id} className="flex items-center gap-1">
                 <button
                   type="button"
                   onClick={() => select(a.id)}
                   className={classNames(
-                    'oak:border-0 oak:bg-transparent oak:p-0 oak:text-xs',
-                    'oak:text-ash-text-muted oak:cursor-pointer oak:hover:text-velvet',
+                    'border-0 bg-transparent p-0 text-xs',
+                    'text-muted-foreground cursor-pointer hover:text-foreground',
                   )}
                 >
                   <Text>
@@ -191,16 +195,16 @@ const ElementProperties = ({ element }: ElementPropertiesProps) => {
             )) }
           </div>
         ) }
-        <div className="oak:flex oak:items-center oak:gap-2">
-          <Icon className="oak:text-xl! oak:text-velvet">
+        <div className="flex items-center gap-2">
+          <Icon className="size-5 text-foreground">
             { typeof component?.icon === 'function'
               ? (component.icon as any).bind(null, component)
               : component?.icon || 'help_circle' }
           </Icon>
           <h3
             className={classNames(
-              'oak:m-0 oak:flex-auto oak:text-sm oak:font-semibold',
-              'oak:truncate oak:text-ash-text',
+              'm-0 flex-auto text-sm font-semibold',
+              'truncate text-foreground',
             )}
           >
             { component?.settings?.title ? (
@@ -211,17 +215,17 @@ const ElementProperties = ({ element }: ElementPropertiesProps) => {
               <Text name="core.components.unknown">Unknown</Text>
             ) }
           </h3>
-          <div className="oak:flex oak:items-center">
+          <div className="flex items-center">
             { copyable && (
               <ActionButton
-                icon="copy_file"
+                icon={<ClipboardCopy />}
                 onClick={onCopy}
                 title={<Text name="core.tooltips.copy">Copy</Text>}
               />
             ) }
             { duplicable && (
               <ActionButton
-                icon="copy"
+                icon={<Copy />}
                 onClick={onDuplicate}
                 title={<Text name="core.tooltips.duplicate">Duplicate</Text>}
               />
@@ -229,7 +233,7 @@ const ElementProperties = ({ element }: ElementPropertiesProps) => {
             { removable && (
               <ActionButton
                 danger
-                icon="close"
+                icon={<X />}
                 onClick={onRemove}
                 title={<Text name="core.tooltips.remove">Remove</Text>}
               />
@@ -238,15 +242,14 @@ const ElementProperties = ({ element }: ElementPropertiesProps) => {
         </div>
       </div>
 
-      <div className="oak:flex-auto oak:overflow-y-auto oak:min-h-0">
+      <div className="flex-auto overflow-y-auto min-h-0">
         { editable && tabs.length > 0 ? (
-          <Tabs
+          <PropertiesTabs
             key={String(element.id)}
-            className="oak-ash-tabs"
             tabs={tabs}
           />
         ) : (
-          <p className="oak:px-4 oak:py-6 oak:m-0 oak:text-sm oak:text-ash-text-muted">
+          <p className="px-4 py-6 m-0 text-sm text-muted-foreground">
             <Text name="ash.properties.notEditable">
               This element has no editable properties.
             </Text>

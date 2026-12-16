@@ -1,7 +1,7 @@
 {
   "name": "@oakjs/theme",
   "version": "3.16.2",
-  "description": "🌳 Modern, lightweight & modulable page builder",
+  "description": "🌳 Precompiled oak stylesheets, for apps without tailwind",
   "main": "dist/oak.min.css",
   "cdn": "dist/oak.min.css",
   "repository": {
@@ -14,22 +14,31 @@
     "Maxime Da Silva <maximed@poool.fr>"
   ],
   "license": "MIT",
-  "sideEffects": false,
+  "sideEffects": [
+    "*.css"
+  ],
   "engines": {
     "node": ">= 20"
   },
-  "dependencies": {
-    "@junipero/theme": "3.17.0"
-  },
   "scripts": {
     "clean": "rm -rf ./dist || true",
-    "build": "yarn clean && yarn build:code",
-    "build:code": "yarn build:components && yarn build:index",
-    "build:components": "node --import=tsx ../../scripts/build-css.ts --sass --load-path ./lib/utils ./lib ./dist/css",
-    "build:index": "node --import=tsx ../../scripts/build-css.ts --sass --load-path ./lib/utils ./lib/index.sass ./dist/oak.min.css"
+    "build": "yarn clean && yarn build:oak && yarn build:ash && yarn build:renderer",
+    "build:oak": "node --import=tsx ../../scripts/build-css.ts ./lib/oak.css ./dist/oak.min.css",
+    "build:ash": "node --import=tsx ../../scripts/build-css.ts ./lib/ash.css ./dist/ash.min.css",
+    "build:renderer": "node --import=tsx ../../scripts/build-css.ts ./lib/renderer.css ./dist/renderer.min.css"
   },
   "publishConfig": {
     "access": "public"
   },
-  "gitHead": "d75c061fe25d641c27268b3995ede1b047369787"
+  "gitHead": "d75c061fe25d641c27268b3995ede1b047369787",
+  "devDependencies": {
+    "@junipero/react": "4.0.0-alpha.1",
+    "@junipero/theme": "4.0.0-alpha.1",
+    "@oakjs/addon-ckeditor5-react": "workspace:^",
+    "@oakjs/addon-lexical": "workspace:^",
+    "@oakjs/addon-remirror": "workspace:^",
+    "@oakjs/ash": "workspace:^",
+    "@oakjs/react": "workspace:^",
+    "@oakjs/react-renderer": "workspace:^"
+  }
 }

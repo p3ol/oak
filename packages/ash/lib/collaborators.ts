@@ -1,13 +1,11 @@
 import type { Collaborator } from './types';
 
-// Velvet is left out: it's the color of the local selection
+// Blues are left out: they're the color of the local selection
 const PALETTE = [
-  'var(--junipero-grapefruit)',
-  'var(--junipero-lime)',
-  'var(--junipero-sunglow)',
-  'var(--junipero-grapefruit-active)',
-  'var(--junipero-lime-active)',
-  'var(--junipero-sunglow-active)',
+  'var(--color-prism-pink)',
+  'var(--color-prism-green)',
+  'var(--color-prism-orange)',
+  'var(--color-prism-cyan)',
 ];
 
 const hash = (value: string) =>

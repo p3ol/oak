@@ -3,14 +3,14 @@
 exports[`components > should render base components like a final page 1`] = `
 <div>
   <div
-    class="oak:flex oak:flex-wrap oak:w-full"
+    class="flex flex-wrap w-full"
     data-oak-container="cols"
     data-oak-id="row"
     data-oak-type="row"
     style="flex-direction: row; justify-content: center; align-items: flex-start; gap: 10px; --oak-col-gap: 10px;"
   >
     <div
-      class="oak:colsize-6"
+      class="colsize-6"
       data-oak-container="content"
       data-oak-id="col1"
       data-oak-type="col"
@@ -38,7 +38,7 @@ exports[`components > should render base components like a final page 1`] = `
         style="height: 20px;"
       />
       <a
-        class="oak:inline-flex oak:items-center oak:justify-center oak:cursor-pointer oak:no-underline oak:px-5 oak:py-2 oak:rounded oak:border-0 oak:bg-[#1A1A1A] oak:text-white"
+        class="inline-flex items-center justify-center cursor-pointer no-underline px-5 py-2 rounded border-0 bg-[#1A1A1A] text-white"
         data-oak-id="b"
         data-oak-type="button"
         href="https://example.com"
@@ -49,7 +49,7 @@ exports[`components > should render base components like a final page 1`] = `
       </a>
     </div>
     <div
-      class="oak:colsize-fluid"
+      class="colsize-fluid"
       data-oak-container="content"
       data-oak-id="col2"
       data-oak-type="col"
@@ -61,13 +61,13 @@ exports[`components > should render base components like a final page 1`] = `
       >
         <img
           alt=""
-          class="oak:inline-block oak:align-middle"
+          class="inline-block align-middle"
           src="https://example.com/a.png"
           style="max-width: 100%; height: auto;"
         />
       </div>
       <div
-        class="oak:block oak:cursor-pointer oak:no-underline"
+        class="block cursor-pointer no-underline"
         data-oak-container="content"
         data-oak-id="c"
         data-oak-type="clickable"
@@ -109,7 +109,7 @@ exports[`components > should toggle foldable content 1`] = `
     <div
       aria-controls="_r_0_-content"
       aria-expanded="false"
-      class="oak:cursor-pointer"
+      class="cursor-pointer"
       data-oak-container="seeMore"
       id="_r_0_-seeMore"
       role="button"
@@ -125,7 +125,7 @@ exports[`components > should toggle foldable content 1`] = `
     <div
       aria-controls="_r_0_-content"
       aria-expanded="false"
-      class="oak:cursor-pointer"
+      class="cursor-pointer"
       data-oak-container="seeLess"
       hidden=""
       id="_r_0_-seeLess"

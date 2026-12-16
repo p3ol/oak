@@ -11,22 +11,22 @@ import type {
   ComponentSettingsField,
   ComponentSettingsFieldObject,
   ElementObject,
+  FieldContent,
 } from '@oakjs/core';
 import {
-  type FieldContent,
+  type TextFieldValue,
   classNames,
   mockState,
+  InputGroup,
   TextField,
   Tooltip,
-  FieldGroup,
-  FieldAddon,
   set,
   Spinner,
 } from '@junipero/react';
+import { Upload } from 'lucide-react';
 import { isCSSVariable } from '@oakjs/react-renderer';
 
 import { useBuilder } from '../../hooks';
-import Icon from '../../Icon';
 import Text from '../../Text';
 
 export declare interface ImageFieldValue {
@@ -48,7 +48,7 @@ export interface ImageFieldProps extends Omit<
   disabled?: boolean;
   accept?: string[];
   /**
-   * Additional addons (`FieldAddon`s), displayed after the upload button
+   * Additional addons (`InputGroup.Addon`s), displayed after the upload button
    * (e.g. to pick an image from a library)
    */
   addons?: ReactNode;
@@ -83,7 +83,7 @@ const ImageField = ({
     }
   }, [value]);
 
-  const onOpenFileDialog = (e: MouseEvent<HTMLAnchorElement>) => {
+  const onOpenFileDialog = (e: MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
 
     if (state.loading) {
@@ -144,8 +144,8 @@ const ImageField = ({
     dispatch({ loading: false });
   };
 
-  const onManualChange = useCallback((e: FieldContent) => {
-    set(state.value, 'url', e.value);
+  const onManualChange = useCallback((url: TextFieldValue) => {
+    set(state.value, 'url', url);
     onChange?.({ value: state.value });
   }, [onChange, state.value]);
 
@@ -162,7 +162,7 @@ const ImageField = ({
   return (
     <div
       className={classNames(
-        'image-field oak:flex oak:items-center oak:gap-2',
+        'image-field flex items-center gap-2',
         {
           'loading': state.loading,
         },
@@ -172,21 +172,21 @@ const ImageField = ({
       { state.value?.url && (
         <div
           className={classNames(
-            'oak:flex-none oak:w-10 oak:h-10 oak:rounded oak:bg-ash-muted',
-            'oak:bg-center oak:bg-cover oak:bg-no-repeat',
-            'oak:border oak:border-ash-border',
+            'flex-none w-10 h-10 rounded bg-muted',
+            'bg-center bg-cover bg-no-repeat',
+            'border border-border',
           )}
           style={{ backgroundImage: getThumbnail() }}
         />
       ) }
-      <FieldGroup className="oak:w-full oak:min-w-0">
-        <TextField
+      <InputGroup.Root className="min-w-0">
+        <TextField.Root
           value={state.value?.url?.toString() || ''}
           placeholder="https://example.com/image.png"
-          onChange={onManualChange}
+          onValueChange={onManualChange}
           disabled={disabled || state.loading}
         />
-        <Tooltip
+        <Tooltip.Simple
           text={(
             <Text name="core.tooltips.uploadImage">
               Upload image
@@ -195,25 +195,26 @@ const ImageField = ({
           container={floatingsRef?.current}
           disabled={disabled || state.loading}
         >
-          <FieldAddon
-            onClick={onOpenFileDialog}
-            className={classNames(
-              'oak:cursor-pointer',
-              {
-                'oak:pointer-events-none oak:opacity-50':
-                  disabled || state.loading,
-              }
-            )}
-          >
-            { state.loading ? (
-              <Spinner />
-            ) : (
-              <Icon>file</Icon>
-            ) }
-          </FieldAddon>
-        </Tooltip>
+          <InputGroup.Addon asChild>
+            <button
+              type="button"
+              disabled={disabled || state.loading}
+              onClick={onOpenFileDialog}
+              className={classNames(
+                'flex-none! cursor-pointer hover:text-foreground',
+                'disabled:cursor-not-allowed disabled:opacity-50',
+              )}
+            >
+              { state.loading ? (
+                <Spinner />
+              ) : (
+                <Upload className="size-4" />
+              ) }
+            </button>
+          </InputGroup.Addon>
+        </Tooltip.Simple>
         { addons }
-      </FieldGroup>
+      </InputGroup.Root>
     </div>
   );
 };

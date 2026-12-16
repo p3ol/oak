@@ -34,7 +34,7 @@ describe('<Container />', () => {
 
     // Open catalogue
     const catalogue = container.querySelector<HTMLElement>('.catalogue');
-    fireEvent.click(within(catalogue).getByText('add'));
+    fireEvent.click(catalogue.querySelector('.handle'));
 
     // Add a text
     fireEvent.click(within(container).getByText('Text'));
@@ -60,7 +60,7 @@ describe('<Container />', () => {
     // Open catalogue
     const catalogue = container
       .querySelector<HTMLElement>('.catalogue:first-child');
-    fireEvent.click(within(catalogue).getByText('add'));
+    fireEvent.click(catalogue.querySelector('.handle'));
 
     // Add a text
     const menu = container.querySelector<HTMLElement>('.catalogue-menu');

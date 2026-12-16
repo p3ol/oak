@@ -107,7 +107,7 @@ const Foldable = ({
         aria-controls={contentId}
         hidden={single ? undefined : key !== active}
         { ...mergeAttributes(toggleAttributes || {}, {
-          className: 'oak:cursor-pointer',
+          className: 'cursor-pointer',
         }) }
         onClick={toggle}
         { ...containerAttributes(key) }

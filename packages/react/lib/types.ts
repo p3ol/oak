@@ -24,14 +24,6 @@ import type {
   SettingOverride,
   SettingOverrideObject,
 } from '@oakjs/core';
-import type {
-  ColorFieldProps,
-  DateFieldProps,
-  DroppableRef,
-  SelectFieldProps,
-  TextFieldProps,
-  ToggleProps,
-} from '@junipero/react';
 
 import type { EditableRef } from './Editable';
 import type { ImageFieldProps } from './fields';
@@ -70,12 +62,21 @@ export declare interface CommonFieldProps {
   };
 }
 
+export declare interface FieldRenderProps<T = any> extends CommonFieldProps {
+  id?: string;
+  name?: string;
+  value?: T;
+  disabled?: boolean;
+  required?: boolean;
+  placeholder?: string;
+  className?: string;
+  onChange?(field: FieldContent<T>): void;
+  [key: string]: any;
+}
+
 export declare interface ReactFieldObject extends FieldObject {
   render?(
-    props: (
-      TextFieldProps | SelectFieldProps | ColorFieldProps | DateFieldProps |
-      ImageFieldProps | ToggleProps
-    ) & CommonFieldProps,
+    props: FieldRenderProps | (ImageFieldProps & CommonFieldProps),
   ): ReactNode;
 }
 
@@ -104,7 +105,7 @@ export declare interface ReactComponentOptionObject
       parent: ElementObject[];
       component: ReactComponentObject;
       index: number;
-      elementInnerRef: RefObject<DroppableRef>;
+      elementInnerRef: RefObject<HTMLDivElement>;
       editableRef: RefObject<EditableRef>;
     },
   ): ReactNode;
@@ -124,10 +125,7 @@ export declare interface ReactComponentSettingsFieldObject
 
 export declare interface ReactFieldOverrideObject extends FieldOverrideObject {
   render?(
-    props: (
-      TextFieldProps | SelectFieldProps | ColorFieldProps | DateFieldProps |
-      ImageFieldProps | ToggleProps
-    ) & CommonFieldProps,
+    props: FieldRenderProps | (ImageFieldProps & CommonFieldProps),
   ): ReactNode;
 }
 

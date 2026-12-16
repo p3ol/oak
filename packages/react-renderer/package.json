@@ -26,14 +26,14 @@
     "react": "^19.0.0"
   },
   "dependencies": {
-    "@junipero/core": "3.14.1"
+    "@junipero/core": "4.0.0-alpha.1"
   },
   "scripts": {
     "clean": "rm -rf ./dist || true",
     "build": "yarn clean && yarn build:code && yarn build:dts && yarn build:css",
     "build:code": "yarn run -T tsdown",
     "build:dts": "yarn run -T tsc --project ./tsconfig.build.json",
-    "build:css": "node --import=tsx ../../scripts/build-css.ts ./lib/index.css ./dist/oak-renderer.css"
+    "build:css": "cp lib/theme.css dist/theme.css"
   },
   "publishConfig": {
     "access": "public"
@@ -49,12 +49,10 @@
       "import": "./dist/server.js",
       "require": "./dist/server.cjs"
     },
-    "./styles.css": "./dist/oak-renderer.css",
-    "./tailwind.css": "./lib/tailwind.css"
+    "./theme.css": "./dist/theme.css"
   },
   "files": [
-    "dist",
-    "lib/tailwind.css"
+    "dist"
   ],
   "targets": [
     "chrome109",

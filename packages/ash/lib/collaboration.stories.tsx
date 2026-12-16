@@ -14,7 +14,6 @@ import { setYjsContent, useYjs } from './yjs';
 import Builder from './Builder';
 import { baseAddon } from './addons';
 import { paywallContent, withIds } from './stories.fixtures';
-import './index.css';
 
 export default {
   title: 'Ash/Collaboration',
@@ -128,13 +127,13 @@ const Editor = ({
       leftSidebarWidth={210}
       rightSidebarWidth={250}
       header={(
-        <div className="oak:flex oak:items-center oak:gap-2 oak:text-[13px]">
+        <div className="flex items-center gap-2 text-[13px]">
           <span
-            className="oak:w-2.5 oak:h-2.5 oak:rounded-full"
+            className="w-2.5 h-2.5 rounded-full"
             style={{ background: color }}
           />
           <strong>{ name }</strong>
-          <span className="oak:text-ash-text-muted">is editing</span>
+          <span className="text-muted-foreground">is editing</span>
         </div>
       )}
     />
@@ -157,7 +156,7 @@ const Session = ({ addons }: { addons: AshAddonObject[] }) => {
           awareness={awarenesses[0]}
           addons={addons}
           name="Alice"
-          color="var(--junipero-grapefruit)"
+          color="var(--color-prism-pink)"
         />
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
@@ -166,7 +165,7 @@ const Session = ({ addons }: { addons: AshAddonObject[] }) => {
           awareness={awarenesses[1]}
           addons={addons}
           name="Bob"
-          color="var(--junipero-lime)"
+          color="var(--color-prism-green)"
         />
       </div>
     </div>

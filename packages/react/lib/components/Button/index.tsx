@@ -21,17 +21,18 @@ const Button_ = ({
 
   return (
     <Button
-      className={classNames(
-        'default oak:pointer-events-none! sanitize-html',
-        className
-      )}
-      dangerouslySetInnerHTML={
-        { __html: sanitizeHTML(element.content as string, {
-          parser: polyfills?.DOMParser,
-          serializer: polyfills?.XMLSerializer,
-        }) }
-      }
-    />
+      className={classNames('default pointer-events-none!', className)}
+    >
+      <span
+        className="sanitize-html"
+        dangerouslySetInnerHTML={
+          { __html: sanitizeHTML(element.content as string, {
+            parser: polyfills?.DOMParser,
+            serializer: polyfills?.XMLSerializer,
+          }) }
+        }
+      />
+    </Button>
   );
 };
 

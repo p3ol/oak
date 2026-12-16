@@ -6,14 +6,16 @@ import {
   useRef,
   useState,
 } from 'react';
-import { Tooltip, classNames } from '@junipero/react';
+import {
+  IconButton,
+  InfiniteCanvas,
+  Tooltip,
+  classNames,
+} from '@junipero/react';
+import { Hand, MousePointer2, Plus, Redo2, Undo2 } from 'lucide-react';
 
 import type { Tool } from '../types';
 import { useBuilder, useEditor } from '../hooks';
-import MoveToolIcon from '../Icon/MoveToolIcon';
-import PanToolIcon from '../Icon/PanToolIcon';
-import PlusIcon from '../Icon/PlusIcon';
-import Icon from '../Icon';
 import Insert from '../Insert';
 import Text from '../Text';
 
@@ -21,7 +23,6 @@ const stop = (e: MouseEvent) => e.stopPropagation();
 
 export declare interface ToolbarButtonProps {
   active?: boolean;
-  size?: 'sm' | 'md';
   /** Accessible name of the button (the title is only a tooltip) */
   label?: string;
   disabled?: boolean;
@@ -33,7 +34,6 @@ export declare interface ToolbarButtonProps {
 
 export const ToolbarButton = ({
   active,
-  size = 'md',
   label,
   disabled,
   title,
@@ -44,42 +44,29 @@ export const ToolbarButton = ({
   const { floatingsRef } = useBuilder();
 
   return (
-    <Tooltip
+    <Tooltip.Simple
       container={floatingsRef?.current}
-      placement="top"
+      side="top"
       disabled={disabled}
       text={(
-        <span className="oak:flex oak:items-center oak:gap-2">
+        <span className="flex items-center gap-2">
           { title }
-          { shortcut && <span className="oak:opacity-60">{ shortcut }</span> }
+          { shortcut && <span className="opacity-60">{ shortcut }</span> }
         </span>
       )}
     >
-      <button
-        type="button"
+      <IconButton
+        variant={active ? 'primary' : 'ghost'}
         disabled={disabled}
         aria-pressed={active}
         aria-label={label}
         onClick={onClick}
-        className={classNames(
-          'oak:flex oak:items-center oak:justify-center',
-          size === 'sm' ? 'oak:w-6 oak:h-6 oak:rounded' : 'oak:w-8 oak:h-8',
-          'oak:rounded-md oak:border-0 oak:cursor-pointer oak:transition-colors',
-          'oak:disabled:opacity-40 oak:disabled:cursor-default',
-          active
-            ? 'oak:bg-velvet oak:text-seashell'
-            : 'oak:bg-transparent oak:text-ash-text oak:enabled:hover:bg-ash-muted',
-        )}
       >
         { children }
-      </button>
-    </Tooltip>
+      </IconButton>
+    </Tooltip.Simple>
   );
 };
-
-const Separator = () => (
-  <div className="oak:w-px oak:h-5 oak:bg-ash-border oak:mx-1" />
-);
 
 /**
  * Components catalogue displayed above the toolbar
@@ -115,9 +102,10 @@ const CataloguePopover = ({ onClose }: { onClose: () => void }) => {
     <div
       ref={innerRef}
       className={classNames(
-        'oak:absolute oak:bottom-full oak:left-0 oak:mb-2 oak:w-[300px]',
-        'oak:max-h-[min(480px,60vh)] oak:overflow-y-auto oak:bg-ash-surface',
-        'oak:rounded-lg oak:shadow-lg oak:border oak:border-ash-border',
+        'absolute bottom-full left-0 mb-2 w-[300px]',
+        'max-h-[min(480px,60vh)] overflow-y-auto bg-popover',
+        'text-popover-foreground rounded-lg shadow-popover',
+        'border border-border',
       )}
     >
       <Insert compact onInsert={onClose} />
@@ -135,26 +123,24 @@ const Toolbar = () => {
     id: 'move',
     title: <Text name="ash.tools.move">Move</Text>,
     shortcut: 'V',
-    icon: <MoveToolIcon />,
+    icon: <MousePointer2 />,
   }, {
     id: 'pan',
     title: <Text name="ash.tools.pan">Hand tool</Text>,
     shortcut: 'H',
-    icon: <PanToolIcon />,
+    icon: <Hand />,
   }];
 
   return (
-    <div
+    <InfiniteCanvas.Controls
+      size="2"
       className={classNames(
-        'oak-ash-toolbar oak:absolute oak:bottom-4 oak:left-1/2',
-        'oak:-translate-x-1/2 oak:z-20 oak:flex oak:items-center oak:gap-1',
+        'oak-ash-toolbar absolute bottom-4 left-1/2',
+        '-translate-x-1/2 z-20 gap-1! p-1!',
         // Not enough room to be centered next to the zoom controls
-        'oak:@max-[600px]:left-auto oak:@max-[600px]:right-4',
-        'oak:@max-[600px]:translate-x-0',
-        'oak:p-1 oak:bg-ash-surface oak:rounded-lg oak:shadow-md',
-        'oak:border oak:border-ash-border',
+        '@max-[600px]:left-auto @max-[600px]:right-4',
+        '@max-[600px]:translate-x-0',
       )}
-      onMouseDown={stop}
       onClick={stop}
     >
       <ToolbarButton
@@ -162,12 +148,12 @@ const Toolbar = () => {
         title={<Text name="ash.tools.insert">Insert component</Text>}
         onClick={() => setCatalogueOpened(o => !o)}
       >
-        <PlusIcon />
+        <Plus />
       </ToolbarButton>
       { catalogueOpened && (
         <CataloguePopover onClose={closeCatalogue} />
       ) }
-      <Separator />
+      <InfiniteCanvas.ControlsSeparator />
       { tools.map(t => (
         <ToolbarButton
           key={t.id}
@@ -179,7 +165,7 @@ const Toolbar = () => {
           { t.icon }
         </ToolbarButton>
       )) }
-      <Separator />
+      <InfiniteCanvas.ControlsSeparator />
       <ToolbarButton
         disabled={!canUndo}
         label={builder.getText('core.tooltips.undo', 'Undo')}
@@ -187,7 +173,7 @@ const Toolbar = () => {
         shortcut="⌘Z"
         onClick={() => undo()}
       >
-        <Icon className="oak:text-lg!">undo</Icon>
+        <Undo2 />
       </ToolbarButton>
       <ToolbarButton
         disabled={!canRedo}
@@ -196,9 +182,9 @@ const Toolbar = () => {
         shortcut="⇧⌘Z"
         onClick={() => redo()}
       >
-        <Icon className="oak:text-lg!">redo</Icon>
+        <Redo2 />
       </ToolbarButton>
-    </div>
+    </InfiniteCanvas.Controls>
   );
 };
 

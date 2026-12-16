@@ -1,52 +1,56 @@
 import type { ComponentObject, ElementObject } from '@oakjs/core';
-import { type RefObject, type MouseEvent, cloneElement } from 'react';
-import { type ModalRef, Modal } from '@junipero/react';
-import { slideInLeftModal } from '@junipero/transitions';
+import { type RefObject, type MouseEvent, cloneElement, useState } from 'react';
+import { Dialog } from '@junipero/react';
 
 import type { SpecialComponentPropsWithRef } from '../types';
 import type { EditableRef } from '.';
 import { useBuilder } from '../hooks';
+import Text from '../Text';
 import Form from './Form';
 
 export interface ModalEditableProps
   extends SpecialComponentPropsWithRef<any, EditableRef> {
   element: ElementObject;
   component: ComponentObject;
-  modalRef?: RefObject<ModalRef>;
 }
 
 const ModalEditable = ({
   ref,
   element,
   component,
-  modalRef,
   children,
 }: ModalEditableProps) => {
   const { floatingsRef } = useBuilder();
+  const [opened, setOpened] = useState(false);
 
   const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
     e?.preventDefault();
-    modalRef.current?.open();
+    setOpened(true);
   };
 
   return (
     <>
       { cloneElement(children, { onClick }) }
-      <Modal
-        ref={modalRef}
-        animate={slideInLeftModal}
-        className="panel editable"
-        closable={false}
-        container={floatingsRef.current}
-      >
-        <Form
-          element={element}
-          component={component}
-          onSave={() => modalRef.current?.close()}
-          onCancel={() => modalRef.current?.close()}
-          editableRef={ref as RefObject<EditableRef>}
-        />
-      </Modal>
+      <Dialog.Root open={opened} onOpenChange={setOpened}>
+        <Dialog.Content
+          variant="panel"
+          className="panel editable overflow-y-auto!"
+          closable={false}
+          container={floatingsRef.current}
+          aria-describedby={undefined}
+        >
+          <Dialog.Title className="sr-only">
+            <Text>{ component?.name as string }</Text>
+          </Dialog.Title>
+          <Form
+            element={element}
+            component={component}
+            onSave={() => setOpened(false)}
+            onCancel={() => setOpened(false)}
+            editableRef={ref as RefObject<EditableRef>}
+          />
+        </Dialog.Content>
+      </Dialog.Root>
     </>
   );
 };

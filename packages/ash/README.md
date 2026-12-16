@@ -37,7 +37,6 @@ yarn add @oakjs/ash
 
 ```tsx
 import { Builder, baseAddon } from '@oakjs/ash';
-import '@oakjs/ash/styles.css';
 
 export const Editor = () => (
   <div style={{ height: '100vh' }}>
@@ -47,6 +46,33 @@ export const Editor = () => (
 ```
 
 The builder fills its parent: make sure the parent has a height.
+
+### Styles
+
+Ash is styled with [Tailwind CSS v4](https://tailwindcss.com) and
+[junipero](https://junipero.design)'s design system. In an app using
+tailwind, import the sources of junipero, the page renderers & ash in your
+main stylesheet:
+
+```css
+@import "tailwindcss";
+@import "@junipero/react/theme.css";
+@import "@oakjs/react-renderer/theme.css";
+@import "@oakjs/ash/theme.css";
+```
+
+Apps without tailwind can import the precompiled stylesheet instead:
+
+```js
+import '@oakjs/theme/dist/ash.min.css';
+```
+
+The interface uses junipero's fonts (Geist, Geist Mono & Space Grotesk): load
+them in your app, e.g. from Google Fonts:
+
+```html
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+```
 
 Coming from `@oakjs/react`? See
 [Migrating from @oakjs/react](#migrating-from-oakjsreact).
@@ -526,17 +552,15 @@ import { Preview } from '@oakjs/ash';
 The interface (sidebars, toolbar, panels) and the canvas have separate
 themes.
 
-**Interface**: uses tailwind's dark mode, through a `dark` custom variant
-that is enabled by:
+**Interface**: uses junipero's light & dark themes, following:
 
-- a `dark` class, `data-theme="dark"` or `data-bs-theme="dark"` on an
-  ancestor (tailwind, shadcn, daisyUI, bootstrap, storybook's themes addon...),
-- otherwise the browser's preference (`prefers-color-scheme`), unless an
-  ancestor declares `light` the same way.
+- a `dark` / `light` class, or a `data-theme` / `data-bs-theme` attribute on
+  an ancestor (tailwind, shadcn, daisyUI, bootstrap, storybook's themes
+  addon...),
+- otherwise the browser's preference (`prefers-color-scheme`).
 
 Pass `theme="light"` or `theme="dark"` to force it (it adds the matching class
-to the builder root). Interface colors are css variables (`--ash-surface`,
-`--ash-text`, `--ash-border`...) defined on `.oak-ash`, that you can override.
+to the builder root).
 
 **Canvas**: has its own theme, independent from the interface (light by
 default, see `defaultCanvasTheme`). The button next to the zoom controls
@@ -547,21 +571,23 @@ styles.
 
 ## Colors
 
-The interface only uses [junipero](https://junipero.design)'s color
-variables (`--junipero-velvet`, `--junipero-onyx`...), so the primary color
-can be changed with a single variable, its shades being derived from it:
+The interface uses [junipero](https://junipero.design)'s color tokens
+(`--color-background`, `--color-foreground`, `--color-muted`,
+`--color-border`...), that can be overridden like any css variable. Its
+primary color (`#3D63DD` by default), used for buttons, active states and the
+selection & drop indicators in the canvas, can be changed with a single
+variable (its hover shade is derived from it):
 
 ```css
-/* Junipero declares its colors on every element, hence the `*` */
-.oak-ash, .oak-ash * {
-  --junipero-velvet: #E11D48;
+.oak-ash {
+  --color-primary: #E11D48;
 }
 ```
 
-Other interface colors are exposed as tokens defined on `.oak-ash`
-(`--ash-surface`, `--ash-muted`, `--ash-border`, `--ash-text`,
-`--ash-text-muted`, `--ash-accent-soft`...) and on `.oak-ash-canvas` for the
-canvas (`--ash-canvas-bg`, `--ash-page-bg`, `--ash-page-text`...).
+Use `--ash-accent` to give the selection & drop indicators a different color.
+
+The canvas colors are exposed as tokens defined on `.oak-ash-canvas`
+(`--ash-canvas-bg`, `--ash-page-bg`, `--ash-page-text`...).
 
 ## Keyboard shortcuts
 
@@ -623,7 +649,9 @@ const quoteComponent = (): AshComponentObject => ({
   type: 'component',
   // The catalogue group to display the component in (defaults to "Other")
   group: 'core',
-  // A junipero icon name, or a function returning a react node
+  // A base component icon name (row, col, title, multiline, image, button,
+  // blank_space, foldable, clickable), or a function returning a react
+  // node, e.g. a lucide icon: () => <Quote />
   icon: 'multiline',
   editable: true,
   duplicable: true,
@@ -700,12 +728,14 @@ components: [{
 Elements can contain other elements. By default, children are stored in
 `element.content`:
 
-```ts
+```tsx
+import { Box } from 'lucide-react';
+
 const boxComponent = (): AshComponentObject => ({
   id: 'box',
   name: 'Box',
   type: 'component',
-  icon: 'appearences',
+  icon: () => <Box />,
   construct: () => ({ type: 'box', content: [] }),
   render: Box,
 });
@@ -716,12 +746,14 @@ children elsewhere. Each container must be an array stored at the root of
 the element, and its key must match the one given to `renderContainer()` and
 `containerAttributes()` in the renderer:
 
-```ts
+```tsx
+import { IdCard } from 'lucide-react';
+
 const cardComponent = (): AshComponentObject => ({
   id: 'card',
   name: 'Card',
   type: 'component',
-  icon: 'card',
+  icon: () => <IdCard />,
   construct: () => ({ type: 'card', header: [], content: [] }),
   getContainers: element => [element.header, element.content],
   render: Card,
@@ -1024,9 +1056,9 @@ responsive classes (like columns, which change size per breakpoint).
 
 Responsive settings use container queries: content adapts to the page width
 selected in the builder, not to the window size. Renderers can use tailwind
-classes prefixed with `oak:` (the classes used by base renderers are always
-available). Classes that are not used by base renderers need to be part of
-your own tailwind build, both in the builder and on your website.
+classes (the classes used by base renderers are always available). Classes
+that are not used by base renderers need to be part of your own tailwind
+build, both in the builder and on your website.
 
 ### Reusing base renderers
 
@@ -1068,7 +1100,8 @@ of editor previews), and a few builder props tied to the old interface.
 ### Checklist
 
 1. Replace `@oakjs/react` & `@oakjs/theme` with `@oakjs/ash`
-2. Import `@oakjs/ash/styles.css` and give the builder's parent a height
+2. Import ash's styles (see [Styles](#styles)) and give the builder's parent
+   a height
 3. Remove the props that no longer exist (see [Builder](#builder))
 4. Turn your components' `render` into page renderers (see
    [Components](#components-1))
@@ -1087,7 +1120,7 @@ of editor previews), and a few builder props tied to the old interface.
 - import { Builder, baseAddon } from '@oakjs/react';
 - import '@oakjs/theme/dist/oak.min.css';
 + import { Builder, baseAddon } from '@oakjs/ash';
-+ import '@oakjs/ash/styles.css';
++ import '@oakjs/theme/dist/ash.min.css';
 
 + const addons = [baseAddon()];
 
@@ -1099,7 +1132,7 @@ of editor previews), and a few builder props tied to the old interface.
   );
 ```
 
-`@oakjs/theme` (and its `--oak-*` css variables) is not used by ash: see
+`@oakjs/theme`'s `--oak-*` css variables are not used by ash: see
 [Colors](#colors) to customize the interface, and [Dark mode](#dark-mode).
 
 ### Builder
@@ -1207,9 +1240,10 @@ page renderer, like components.
 
 ### Addon packages
 
-The rich text addons only declare a field and work with ash as is (don't
-forget their stylesheets). Inside ash, they follow the builder's colors
-(light & dark), with or without `@oakjs/theme`:
+The rich text addons only declare a field and work with ash as is (add their
+`theme.css` to your tailwind build, or use `@oakjs/theme/dist/ash.min.css`
+which includes them). Inside ash, they follow the builder's colors (light &
+dark):
 
 - `@oakjs/addon-ckeditor5-react`
 - `@oakjs/addon-remirror`

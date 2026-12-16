@@ -91,6 +91,7 @@ const Container = ({
 
   return (
     <Droppable
+      asChild
       disabled={
         content.length > 0 ||
         (override?.droppable ?? droppable) === false
@@ -100,9 +101,9 @@ const Container = ({
       <div
         { ...rest }
         className={classNames(
-          'container oak:flex-auto oak:flex oak:flex-col oak:gap-2',
-          'oak:p-4',
-          depth % 2 === 0 ? 'even' : 'odd',
+          'oak-container flex-auto flex flex-col gap-2 p-4 rounded-[10px]',
+          'data-over:bg-input',
+          depth % 2 === 0 ? 'even bg-muted' : 'odd bg-background',
           className
         )}
         data-depth={depth}
@@ -114,12 +115,12 @@ const Container = ({
             onAppend={onPrepend}
             element={element}
             onPaste={onPasteBefore}
-            className="oak:inline-flex oak:self-center small"
+            className="inline-flex self-center small"
           />
         ) }
 
         { content.length > 0 && (
-          <div className="content oak:flex oak:flex-col oak:gap-4">
+          <div className="content flex flex-col gap-4">
             { content.map((elt, i) => (
               <Element
                 depth={depth + 1}
@@ -141,7 +142,7 @@ const Container = ({
             onAppend={onAppend}
             onPaste={onPasteAfter}
             className={classNames(
-              'oak:inline-flex oak:self-center',
+              'inline-flex self-center',
               { small: content.length > 0 }
             )}
           />

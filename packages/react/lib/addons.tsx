@@ -1,24 +1,26 @@
-import type { ComponentsGroupObject, AddonObject } from '@oakjs/core';
+import type {
+  ComponentsGroupObject,
+  AddonObject,
+  FieldContent,
+} from '@oakjs/core';
 import {
-  type TextFieldProps,
-  type SelectFieldProps,
-  type ColorFieldProps,
-  type ToggleProps,
-  type DateFieldProps,
-  type SelectFieldOptionObject,
-  TextField,
-  SelectField,
+  type ComboboxValue,
+  type FieldValueMeta,
+  Combobox,
   ColorField,
-  DateField,
-  Toggle,
+  DatePicker,
+  Select,
+  Switch,
+  TextArea,
+  TextField,
   classNames,
 } from '@junipero/react';
-import { slideInDownMenu } from '@junipero/transitions';
 import * as coreAddons from '@oakjs/core/addons';
 
 import type {
   BaseAddonOptions,
   CommonFieldProps,
+  FieldRenderProps,
   ReactComponentObject,
   ReactFieldObject,
 } from './types';
@@ -36,20 +38,41 @@ import {
   Title,
 } from './components';
 import Text from './Text';
-import DynamicComponent from './DynamicComponent';
+
+const toFieldContent = <T, >(
+  onChange?: (field: FieldContent<T>) => void,
+) => (value: T, meta: FieldValueMeta) => onChange?.({ value, ...meta });
+
+const getContainer = (fieldOptions: CommonFieldProps['fieldOptions']) =>
+  fieldOptions.editableRef?.current?.innerRef?.current as HTMLDivElement;
+
+const getOptionTitle = (
+  option: any,
+  fieldOptions: CommonFieldProps['fieldOptions'],
+) => fieldOptions.setting?.parseTitle?.(option) ??
+  (option?.title ? fieldOptions.t?.(option.title) : String(option));
+
+const getOptionValue = (
+  option: any,
+  fieldOptions: CommonFieldProps['fieldOptions'],
+) => fieldOptions.setting?.parseValue?.(option) ?? option?.value ?? option;
 
 export const textField = (props?: ReactFieldObject): ReactFieldObject => ({
   ...coreAddons.textField(),
   render: ({
     fieldOptions = {},
+    value,
+    onChange,
     ...fieldProps
-  }: TextFieldProps & CommonFieldProps) => (
-    <TextField
+  }: FieldRenderProps<string | number>) => (
+    <TextField.Root
       { ...fieldProps }
+      value={value ?? ''}
       { ...fieldOptions.setting?.placeholder && {
         placeholder: fieldOptions.t(fieldOptions.setting.placeholder),
       } }
       type={fieldOptions.setting?.valueType || 'text'}
+      onValueChange={toFieldContent(onChange)}
     />
   ),
   ...props,
@@ -59,16 +82,18 @@ export const textareaField = (props?: ReactFieldObject): ReactFieldObject => ({
   ...coreAddons.textareaField(),
   render: ({
     fieldOptions = {},
+    value,
+    onChange,
     ...fieldProps
-  }: TextFieldProps & CommonFieldProps) => (
-    <TextField
+  }: FieldRenderProps<string>) => (
+    <TextArea
       { ...fieldProps }
-      tag="textarea"
       rows={fieldProps.rows || 5}
+      value={value ?? ''}
       { ...fieldOptions.setting?.placeholder && {
         placeholder: fieldOptions.t(fieldOptions.setting.placeholder),
       } }
-      type={fieldOptions.setting?.valueType || 'text'}
+      onValueChange={toFieldContent(onChange)}
     />
   ),
   ...props,
@@ -78,25 +103,42 @@ export const selectField = (props?: ReactFieldObject): ReactFieldObject => ({
   ...coreAddons.selectField(),
   render: ({
     fieldOptions = {},
+    value,
+    placeholder,
+    className,
+    onChange,
     ...fieldProps
-  }: SelectFieldProps & CommonFieldProps) => (
-    <SelectField
-      clearable={false}
-      { ...fieldProps }
-      options={fieldOptions.setting?.options}
-      { ...fieldOptions.setting?.placeholder && {
-        placeholder: fieldOptions.t?.(fieldOptions.setting.placeholder),
-      } }
-      animateMenu={slideInDownMenu}
-      parseTitle={fieldOptions.setting?.parseTitle ||
-        ((o: SelectFieldOptionObject) =>
-          o?.title ? fieldOptions.t?.(o.title) : o)}
-      parseValue={fieldOptions.setting?.parseValue ||
-        ((o: SelectFieldOptionObject) => o?.value ?? o)}
-      container={fieldOptions.editableRef?.current
-        ?.innerRef.current as HTMLDivElement}
-    />
-  ),
+  }: FieldRenderProps) => {
+    const options: any[] = fieldOptions.setting?.options || [];
+    const selected = options
+      .findIndex(o => getOptionValue(o, fieldOptions) === value);
+
+    return (
+      <Select.Root
+        { ...fieldProps }
+        value={selected >= 0 ? String(selected) : ''}
+        onValueChange={(index, meta) => onChange?.({
+          value: getOptionValue(options[Number(index)], fieldOptions),
+          ...meta,
+        })}
+      >
+        <Select.Trigger className={classNames('w-full', className)}>
+          <Select.Value
+            placeholder={fieldOptions.setting?.placeholder
+              ? fieldOptions.t?.(fieldOptions.setting.placeholder)
+              : placeholder}
+          />
+        </Select.Trigger>
+        <Select.Content container={getContainer(fieldOptions)}>
+          { options.map((option, i) => (
+            <Select.Item key={i} value={String(i)}>
+              { getOptionTitle(option, fieldOptions) }
+            </Select.Item>
+          )) }
+        </Select.Content>
+      </Select.Root>
+    );
+  },
   ...props,
 });
 
@@ -104,16 +146,25 @@ export const tagsField = (props?: ReactFieldObject): ReactFieldObject => ({
   ...coreAddons.tagsField(),
   render: ({
     fieldOptions = {},
+    value,
+    onChange,
     ...fieldProps
-  }: SelectFieldProps & CommonFieldProps) => (
-    <DynamicComponent
-      renderer={selectField().render}
+  }: FieldRenderProps<ComboboxValue[]>) => (
+    <Combobox.Root
       multiple={true}
       allowArbitraryItems={true}
       noOptionsEnabled={false}
       clearable={true}
       { ...fieldProps }
-      fieldOptions={fieldOptions}
+      value={value || []}
+      options={fieldOptions.setting?.options}
+      { ...fieldOptions.setting?.placeholder && {
+        placeholder: fieldOptions.t?.(fieldOptions.setting.placeholder),
+      } }
+      parseTitle={o => getOptionTitle(o, fieldOptions)}
+      parseValue={o => getOptionValue(o, fieldOptions)}
+      container={getContainer(fieldOptions)}
+      onValueChange={toFieldContent(onChange)}
     />
   ),
   ...props,
@@ -123,15 +174,18 @@ export const colorField = (props?: ReactFieldObject): ReactFieldObject => ({
   ...coreAddons.colorField(),
   render: ({
     fieldOptions = {},
+    value,
+    onChange,
     ...fieldProps
-  }: ColorFieldProps & CommonFieldProps) => (
+  }: FieldRenderProps<string>) => (
     <ColorField
       { ...fieldProps }
+      value={value || ''}
       { ...fieldOptions.setting?.placeholder && {
         placeholder: fieldOptions.t?.(fieldOptions.setting?.placeholder),
       } }
-      container={fieldOptions.editableRef?.current
-        ?.innerRef.current as HTMLDivElement}
+      container={getContainer(fieldOptions)}
+      onValueChange={toFieldContent(onChange)}
     />
   ),
   ...props,
@@ -160,19 +214,18 @@ export const dateField = (props?: ReactFieldObject): ReactFieldObject => ({
   ...coreAddons.dateField(),
   render: ({
     fieldOptions = {},
+    value,
+    onChange,
     ...fieldProps
-  }: DateFieldProps & CommonFieldProps) => (
-    <DateField
+  }: FieldRenderProps<Date | string>) => (
+    <DatePicker
       { ...fieldProps }
       { ...fieldOptions.setting?.placeholder && {
         placeholder: fieldOptions.t?.(fieldOptions.setting.placeholder),
       } }
-      container={fieldOptions.editableRef?.current
-        ?.innerRef.current as HTMLDivElement}
-      value={
-        typeof fieldProps.value === 'string'
-          ? new Date(fieldProps.value) : fieldProps.value
-      }
+      container={getContainer(fieldOptions)}
+      value={typeof value === 'string' ? new Date(value) : value ?? null}
+      onValueChange={toFieldContent(onChange)}
     />
   ),
   ...props,
@@ -182,15 +235,25 @@ export const toggleField = (props?: ReactFieldObject): ReactFieldObject => ({
   ...coreAddons.toggleField(),
   render: ({
     fieldOptions = {},
+    value,
+    onChange,
     ...fieldProps
-  }: ToggleProps & CommonFieldProps) => (
-    <Toggle { ...fieldProps } checked={fieldProps.value}>
+  }: FieldRenderProps<boolean>) => (
+    <Switch
+      { ...fieldProps }
+      checked={!!value}
+      onCheckedChange={(checked, meta) => onChange?.({
+        value: checked,
+        checked,
+        ...meta,
+      })}
+    >
       <Text>
-        { fieldProps.value
+        { value
           ? fieldOptions.setting?.checkedLabel
           : fieldOptions.setting?.uncheckedLabel }
       </Text>
-    </Toggle>
+    </Switch>
   ),
   ...props,
 });

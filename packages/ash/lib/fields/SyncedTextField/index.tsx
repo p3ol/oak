@@ -1,7 +1,16 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
-  type TextFieldProps,
-  type TextFieldRef,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
+import type { FieldContent } from '@oakjs/core';
+import {
+  type FieldValueMeta,
+  type TextAreaProps,
+  type TextFieldRootProps,
+  type TextFieldValue,
+  TextArea,
   TextField,
 } from '@junipero/react';
 
@@ -12,7 +21,14 @@ import { measureTextSelection } from './measure';
 
 const MAX_FRAMES = 5;
 
-export declare interface SyncedTextFieldProps extends TextFieldProps {
+export declare interface SyncedTextFieldProps extends Omit<
+  TextFieldRootProps,
+  'value' | 'defaultValue' | 'onChange' | 'onValueChange'
+> {
+  tag?: 'input' | 'textarea';
+  rows?: number;
+  value?: TextFieldValue;
+  onChange?(field: FieldContent<TextFieldValue>): void;
   /** Other users whose cursor is in this field */
   collaborators?: FieldCollaborator[];
   /** Called when the local selection changes (`null` on blur) */
@@ -37,14 +53,18 @@ const getSelection = (
  * be displayed in it, and the local one shared.
  */
 const SyncedTextField = ({
+  tag = 'input',
+  rows,
   collaborators,
+  value: valueProp,
+  onChange,
   onSelectionChange,
   ...props
 }: SyncedTextFieldProps) => {
-  const fieldRef = useRef<TextFieldRef>(null);
+  const inputRef = useRef<HTMLInputElement & HTMLTextAreaElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const value = props.value === undefined || props.value === null
-    ? '' : String(props.value);
+  const value = valueProp === undefined || valueProp === null
+    ? '' : String(valueProp);
 
   // Local selection
   const onSelectionChangeRef = useRef(onSelectionChange);
@@ -65,7 +85,7 @@ const SyncedTextField = ({
   }).current;
 
   useEffect(() => {
-    const input = fieldRef.current?.inputRef?.current;
+    const input = inputRef.current;
 
     if (!input) {
       return;
@@ -95,7 +115,7 @@ const SyncedTextField = ({
 
   // Changes made from the outside
   useEffect(() => {
-    const input = fieldRef.current?.inputRef?.current;
+    const input = inputRef.current;
 
     // Changes made by the user are already displayed by the input
     if (
@@ -131,7 +151,7 @@ const SyncedTextField = ({
   const [layoutVersion, setLayoutVersion] = useState(0);
 
   useLayoutEffect(() => {
-    const input = fieldRef.current?.inputRef?.current;
+    const input = inputRef.current;
     const container = containerRef.current;
 
     if (!input || !container || !collaborators?.length) {
@@ -149,7 +169,7 @@ const SyncedTextField = ({
   const hasCollaborators = !!collaborators?.length;
 
   useEffect(() => {
-    const input = fieldRef.current?.inputRef?.current;
+    const input = inputRef.current;
 
     if (!input || !hasCollaborators) {
       return;
@@ -166,9 +186,28 @@ const SyncedTextField = ({
     };
   }, [hasCollaborators]);
 
+  const onValueChange = (v: TextFieldValue, meta: FieldValueMeta) => {
+    onChange?.({ value: v, ...meta });
+  };
+
   return (
-    <div ref={containerRef} className="oak-ash-synced-field oak:relative">
-      <TextField { ...props } ref={fieldRef} />
+    <div ref={containerRef} className="oak-ash-synced-field relative">
+      { tag === 'textarea' ? (
+        <TextArea
+          { ...props as unknown as TextAreaProps }
+          ref={inputRef}
+          rows={rows}
+          value={value}
+          onValueChange={onValueChange}
+        />
+      ) : (
+        <TextField.Root
+          { ...props }
+          ref={inputRef}
+          value={valueProp ?? ''}
+          onValueChange={onValueChange}
+        />
+      ) }
       <FieldCursors cursors={cursors} />
     </div>
   );

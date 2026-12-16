@@ -1,0 +1,6 @@
+/* Precompiled stylesheet of @oakjs/react-renderer, for pages rendered without tailwind */
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "@oakjs/react-renderer/theme.css";

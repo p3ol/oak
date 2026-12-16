@@ -23,7 +23,7 @@
     "node": ">= 20"
   },
   "peerDependencies": {
-    "@junipero/react": "^3.0.0",
+    "@junipero/react": "^4.0.0-alpha.1",
     "@lexical/extension": "^0.53.0",
     "@lexical/html": "^0.53.0",
     "@lexical/link": "^0.53.0",
@@ -53,10 +53,10 @@
   },
   "scripts": {
     "clean": "rm -rf ./dist || true",
-    "build": "yarn clean && yarn build:code && yarn build:dts && yarn build:styles",
+    "build": "yarn clean && yarn build:code && yarn build:dts && yarn build:css",
     "build:code": "yarn run -T tsdown",
     "build:dts": "yarn run -T tsc --project ./tsconfig.build.json",
-    "build:styles": "node --import=tsx ../../scripts/build-css.ts --sass ./lib/index.sass ./dist/oak-addon-lexical.min.css"
+    "build:css": "cp lib/theme.css dist/theme.css"
   },
   "publishConfig": {
     "access": "public"
@@ -72,7 +72,7 @@
       "import": "./dist/addons.js",
       "require": "./dist/addons.cjs"
     },
-    "./dist/*": "./dist/*"
+    "./theme.css": "./dist/theme.css"
   },
   "files": [
     "dist"
@@ -84,5 +84,8 @@
     "safari18",
     "opera80",
     "node20"
-  ]
+  ],
+  "dependencies": {
+    "lucide-react": "1.93.0"
+  }
 }

@@ -26,24 +26,38 @@ yarn add @oakjs/theme
 
 # Usage
 
+`@oakjs/theme` contains the precompiled stylesheets of oak, for apps that
+don't use [Tailwind CSS](https://tailwindcss.com). Each one includes
+[junipero](https://junipero.design)'s styles and the rich text addons.
+
 ```javascript
+// @oakjs/ash
+import '@oakjs/theme/dist/ash.min.css';
+
+// @oakjs/react
 import '@oakjs/theme/dist/oak.min.css';
+
+// Pages rendered with @oakjs/react-renderer
+import '@oakjs/theme/dist/renderer.min.css';
 ```
 
-If you need to tree-shake some unneeded styles, you can import every component/utility manually instead:
+Apps that already use tailwind (v4) should import the packages' sources from
+their own stylesheet instead, so that oak shares the app's utilities:
 
 ```css
-@import "@oakjs/theme/dist/css/reset.min.css";
-@import "@oakjs/theme/dist/css/Builder.min.css";
-@import "@oakjs/theme/dist/css/Catalogue.min.css";
-@import "@oakjs/theme/dist/css/Editable.min.css";
-@import "@oakjs/theme/dist/css/Option.min.css";
-@import "@oakjs/theme/dist/css/Element.min.css";
-@import "@oakjs/theme/dist/css/Row.min.css";
-/* ...and so on */
+@import "tailwindcss";
+@import "@junipero/react/theme.css";
+@import "@oakjs/react-renderer/theme.css";
+@import "@oakjs/ash/theme.css";
 ```
 
-The full list is available inside the `dist/css` folder.
+The stylesheets don't reset your page: they ship a reset scoped to junipero's
+components. Load junipero's fonts (Geist, Geist Mono & Space Grotesk) in your
+app, e.g. from Google Fonts:
+
+```html
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+```
 
 # Contributing
 

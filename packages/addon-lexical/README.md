@@ -25,6 +25,22 @@ yarn add @oakjs/addon-lexical lexical @lexical/react @lexical/html \
   @lexical/table @lexical/utils
 ```
 
+## Styles
+
+The precompiled stylesheets of `@oakjs/theme` (`dist/ash.min.css` for
+`@oakjs/ash`, `dist/oak.min.css` for `@oakjs/react`) include the field's styles.
+
+Apps using tailwind (v4) can instead add the field's source to their own
+stylesheet, after junipero's theme & the builder's:
+
+```css
+@import "tailwindcss";
+@import "@junipero/react/theme.css";
+@import "@oakjs/react-renderer/theme.css";
+@import "@oakjs/ash/theme.css";
+@import "@oakjs/addon-lexical/theme.css";
+```
+
 # Usage
 
 The field works with both builders (`@oakjs/ash` & `@oakjs/react`): it only
@@ -36,8 +52,7 @@ follows the builder's colors (light & dark).
 import { Builder, baseAddon } from '@oakjs/ash';
 import { lexicalFieldAddon } from '@oakjs/addon-lexical';
 
-import '@oakjs/ash/styles.css';
-import '@oakjs/addon-lexical/dist/oak-addon-lexical.min.css';
+import '@oakjs/theme/dist/ash.min.css';
 
 const richTextAddon = {
   overrides: [{

@@ -1,0 +1,28 @@
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "@junipero/react/theme.css";
+@import "@junipero/theme/lib/reset.css";
+@import "../packages/theme/lib/ash-page.css";
+@import "../packages/react-renderer/lib/theme.css";
+@import "../packages/react/lib/theme.css";
+@import "../packages/ash/lib/theme.css";
+@import "../packages/addon-lexical/lib/theme.css";
+@import "../packages/addon-remirror/lib/theme.css";
+@import "../packages/addon-ckeditor5-react/lib/theme.css";
+
+@layer base {
+  html, body {
+    min-height: 100%;
+  }
+
+  body {
+    padding: 20px 0;
+    font-family: var(--font-sans);
+  }
+
+  html.dark {
+    background: var(--color-background);
+  }
+}

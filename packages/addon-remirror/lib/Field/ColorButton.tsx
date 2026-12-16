@@ -1,12 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import {
-  type ColorFieldRef,
-  type FieldContent,
-  type DropdownProps,
+  type FieldValueMeta,
   ColorField,
-  Dropdown,
-  DropdownMenu,
-  DropdownToggle,
+  Popover,
+  classNames,
 } from '@junipero/react';
 import { useActive, useChainedCommands, useCommands } from '@remirror/react';
 
@@ -16,57 +13,57 @@ import MenuButton, { type MenuButtonProps } from './MenuButton';
 
 const ColorButton = (props: MenuButtonProps) => {
   const { t, container } = useRemirrorField();
-  const fieldRef = useRef<ColorFieldRef>(null);
+  const anchorRef = useRef<HTMLSpanElement>(null);
   const { setTextColor } = useCommands();
   const { textColor } = useActive<Extensions>();
   const chain = useChainedCommands();
   const [opened, setOpened] = useState(false);
   const [color, setColor] = useState('#000000');
 
-  useEffect(() => {
-    if (opened) {
-      fieldRef.current?.open();
-    } else {
-      fieldRef.current?.close();
+  const onValueChange = (value: string, { valid }: FieldValueMeta) => {
+    setColor(value);
+
+    if (valid && value) {
+      chain.setTextColor(value).run();
     }
-  }, [opened]);
-
-  const onToggle: DropdownProps['onToggle'] = ({ opened: o }) => {
-    setOpened(o);
-  };
-
-  const onChange = (field: FieldContent<string>) => {
-    setColor(field.value);
-    chain.setTextColor(field.value).run();
   };
 
   return (
-    <Dropdown
-      onToggle={onToggle}
-      className="text-color-field"
-      container={container}
-    >
-      <DropdownToggle>
-        <span className="menu-button-wrapper">
+    <Popover.Root open={opened} onOpenChange={setOpened}>
+      <Popover.Anchor asChild>
+        <span
+          ref={anchorRef}
+          className={classNames(
+            'menu-button-wrapper text-color-field inline-flex items-center',
+          )}
+        >
           <MenuButton
             enabled={() => setTextColor?.enabled(color)}
             isActive={textColor}
-            onClick={() => fieldRef.current?.open()}
+            onClick={() => setOpened(o => !o)}
             className="color-button"
             tooltipText={t('addons.remirror.fields.editor.color', 'Color')}
             { ...props }
           />
         </span>
-      </DropdownToggle>
-      <DropdownMenu apparition="css" className="text-color-menu">
+      </Popover.Anchor>
+      <Popover.Content
+        container={container}
+        className="text-color-menu w-64 p-2! data-[state=open]:animate-none!"
+        onInteractOutside={e => {
+          if (anchorRef.current?.contains(e.target as Node)) {
+            e.preventDefault();
+          }
+        }}
+      >
         <ColorField
-          ref={fieldRef}
-          onChange={onChange}
+          defaultOpen={true}
+          container={container}
           value={color}
-          trigger="manual"
+          onValueChange={onValueChange}
         />
-      </DropdownMenu>
-    </Dropdown>
+      </Popover.Content>
+    </Popover.Root>
   );
 };
 

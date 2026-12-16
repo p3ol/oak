@@ -1,16 +1,29 @@
 import {
+  Baseline,
+  Bold,
+  Italic,
+  Link,
+  Minus,
+  Plus,
+  TextAlignCenter,
+  TextAlignEnd,
+  TextAlignJustify,
+  TextAlignStart,
+  Underline,
+} from 'lucide-react';
+import {
   useActive,
   useChainedCommands,
   useCommands,
   useHelpers,
 } from '@remirror/react';
+import { classNames } from '@junipero/react';
 
 import type { Extensions } from '../types';
 import MenuButton from './MenuButton';
 import LinkButton from './LinkButton';
 import ColorButton from './ColorButton';
 import { useRemirrorField } from './context';
-import Icon from './Icon';
 
 const Menu = () => {
   const { t } = useRemirrorField();
@@ -42,7 +55,12 @@ const Menu = () => {
   };
 
   return (
-    <div className="menu">
+    <div
+      className={classNames(
+        'menu flex flex-wrap items-stretch gap-1 rounded-t-[5px] border-b',
+        'border-border bg-muted p-1',
+      )}
+    >
       <MenuButton
         enabled={toggleBold?.enabled}
         isActive={bold}
@@ -50,7 +68,7 @@ const Menu = () => {
         onClick={() => chain.toggleBold().focus().run()}
         className="bold"
       >
-        <Icon>bold</Icon>
+        <Bold />
       </MenuButton>
       <MenuButton
         enabled={toggleItalic?.enabled}
@@ -59,7 +77,7 @@ const Menu = () => {
         onClick={() => chain.toggleItalic().focus().run()}
         className="italic"
       >
-        <Icon>italic</Icon>
+        <Italic />
       </MenuButton>
       <MenuButton
         enabled={toggleUnderline?.enabled}
@@ -68,15 +86,15 @@ const Menu = () => {
         onClick={() => chain.toggleUnderline().focus().run()}
         className="underline"
       >
-        <Icon>underline</Icon>
+        <Underline />
       </MenuButton>
       <LinkButton>
-        <Icon>url</Icon>
+        <Link />
       </LinkButton>
       <ColorButton>
-        <Icon>text_color</Icon>
+        <Baseline />
       </ColorButton>
-      <div className="font-size">
+      <div className="font-size flex items-center gap-1 px-1">
         <MenuButton
           enabled={decreaseFontSize?.enabled}
           isActive={() => false}
@@ -85,9 +103,9 @@ const Menu = () => {
           )}
           onClick={() => chain.decreaseFontSize().focus().run()}
         >
-          <Icon>minus</Icon>
+          <Minus />
         </MenuButton>
-        <div className="junipero secondary font-size-value">
+        <div className="font-size-value text-small text-muted-foreground">
           { fontSize() }
         </div>
         <MenuButton
@@ -98,7 +116,7 @@ const Menu = () => {
           )}
           onClick={() => chain.increaseFontSize().focus().run()}
         >
-          <Icon>add</Icon>
+          <Plus />
         </MenuButton>
       </div>
       <MenuButton
@@ -107,7 +125,7 @@ const Menu = () => {
         tooltipText={t('addons.remirror.fields.editor.alignLeft', 'Left align')}
         onClick={() => chain.leftAlign().focus().run()}
       >
-        <Icon>align_left</Icon>
+        <TextAlignStart />
       </MenuButton>
       <MenuButton
         enabled={centerAlign?.enabled}
@@ -117,7 +135,7 @@ const Menu = () => {
         )}
         onClick={() => chain.centerAlign().focus().run()}
       >
-        <Icon>align_center</Icon>
+        <TextAlignCenter />
       </MenuButton>
       <MenuButton
         enabled={rightAlign?.enabled}
@@ -127,7 +145,7 @@ const Menu = () => {
         )}
         onClick={() => chain.rightAlign().focus().run()}
       >
-        <Icon>align_right</Icon>
+        <TextAlignEnd />
       </MenuButton>
       <MenuButton
         enabled={justifyAlign?.enabled}
@@ -135,7 +153,7 @@ const Menu = () => {
         tooltipText={t('addons.remirror.fields.editor.justify', 'Justify')}
         onClick={() => chain.justifyAlign().focus().run()}
       >
-        <Icon>align_justify</Icon>
+        <TextAlignJustify />
       </MenuButton>
     </div>
   );

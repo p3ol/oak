@@ -1,18 +1,14 @@
-import type { ComponentsGroupObject } from '@oakjs/core';
+import type { ComponentsGroupObject, FieldContent } from '@oakjs/core';
 import {
-  type TextFieldProps,
-  type SelectFieldProps,
-  type ColorFieldProps,
-  type ToggleProps,
-  type DateFieldProps,
-  type SelectFieldOptionObject,
-  SelectField,
+  type ComboboxValue,
+  type FieldValueMeta,
+  Combobox,
   ColorField,
-  DateField,
-  Toggle,
+  DatePicker,
+  Select,
+  Switch,
   classNames,
 } from '@junipero/react';
-import { slideInDownMenu } from '@junipero/transitions';
 import * as coreAddons from '@oakjs/core/addons';
 import * as renderers from '@oakjs/react-renderer';
 
@@ -25,19 +21,34 @@ import type {
 } from './types';
 import {
   type ImageFieldProps,
+  type SyncedTextFieldProps,
   ImageField,
   SyncedTextField,
 } from './fields';
 import Text from './Text';
-import DynamicComponent from './DynamicComponent';
-import ColIcon from './Icon/ColIcon';
+
+export declare interface FieldRenderProps<T = any> extends CommonFieldProps {
+  id?: string;
+  name?: string;
+  value?: T;
+  disabled?: boolean;
+  required?: boolean;
+  placeholder?: string;
+  className?: string;
+  onChange?(field: FieldContent<T>): void;
+  [key: string]: any;
+}
+
+const toFieldContent = <T, >(
+  onChange?: (field: FieldContent<T>) => void,
+) => (value: T, meta: FieldValueMeta) => onChange?.({ value, ...meta });
 
 export const textField = (props?: AshFieldObject): AshFieldObject => ({
   ...coreAddons.textField(),
   render: ({
     fieldOptions = {},
     ...fieldProps
-  }: TextFieldProps & CommonFieldProps) => (
+  }: SyncedTextFieldProps & CommonFieldProps) => (
     <SyncedTextField
       { ...fieldProps }
       collaborators={fieldOptions.collaborators}
@@ -56,7 +67,7 @@ export const textareaField = (props?: AshFieldObject): AshFieldObject => ({
   render: ({
     fieldOptions = {},
     ...fieldProps
-  }: TextFieldProps & CommonFieldProps) => (
+  }: SyncedTextFieldProps & CommonFieldProps) => (
     <SyncedTextField
       { ...fieldProps }
       collaborators={fieldOptions.collaborators}
@@ -66,34 +77,62 @@ export const textareaField = (props?: AshFieldObject): AshFieldObject => ({
       { ...fieldOptions.setting?.placeholder && {
         placeholder: fieldOptions.t?.(fieldOptions.setting.placeholder),
       } }
-      type={fieldOptions.setting?.valueType || 'text'}
     />
   ),
   ...props,
 });
 
+const getOptionTitle = (
+  option: any,
+  fieldOptions: CommonFieldProps['fieldOptions'],
+) => fieldOptions.setting?.parseTitle?.(option) ??
+  (option?.title ? fieldOptions.t?.(option.title) : String(option));
+
+const getOptionValue = (
+  option: any,
+  fieldOptions: CommonFieldProps['fieldOptions'],
+) => fieldOptions.setting?.parseValue?.(option) ?? option?.value ?? option;
+
 export const selectField = (props?: AshFieldObject): AshFieldObject => ({
   ...coreAddons.selectField(),
   render: ({
     fieldOptions = {},
+    value,
+    placeholder,
+    className,
+    onChange,
     ...fieldProps
-  }: SelectFieldProps & CommonFieldProps) => (
-    <SelectField
-      clearable={false}
-      { ...fieldProps }
-      options={fieldOptions.setting?.options}
-      { ...fieldOptions.setting?.placeholder && {
-        placeholder: fieldOptions.t?.(fieldOptions.setting.placeholder),
-      } }
-      animateMenu={slideInDownMenu}
-      parseTitle={fieldOptions.setting?.parseTitle ||
-        ((o: SelectFieldOptionObject) =>
-          o?.title ? fieldOptions.t?.(o.title) : o)}
-      parseValue={fieldOptions.setting?.parseValue ||
-        ((o: SelectFieldOptionObject) => o?.value ?? o)}
-      container={fieldOptions.floatingsRef?.current}
-    />
-  ),
+  }: FieldRenderProps) => {
+    const options: any[] = fieldOptions.setting?.options || [];
+    const selected = options
+      .findIndex(o => getOptionValue(o, fieldOptions) === value);
+
+    return (
+      <Select.Root
+        { ...fieldProps }
+        value={selected >= 0 ? String(selected) : ''}
+        onValueChange={(index, meta) => onChange?.({
+          value: getOptionValue(options[Number(index)], fieldOptions),
+          ...meta,
+        })}
+      >
+        <Select.Trigger className={classNames('w-full', className)}>
+          <Select.Value
+            placeholder={fieldOptions.setting?.placeholder
+              ? fieldOptions.t?.(fieldOptions.setting.placeholder)
+              : placeholder}
+          />
+        </Select.Trigger>
+        <Select.Content container={fieldOptions.floatingsRef?.current}>
+          { options.map((option, i) => (
+            <Select.Item key={i} value={String(i)}>
+              { getOptionTitle(option, fieldOptions) }
+            </Select.Item>
+          )) }
+        </Select.Content>
+      </Select.Root>
+    );
+  },
   ...props,
 });
 
@@ -101,16 +140,25 @@ export const tagsField = (props?: AshFieldObject): AshFieldObject => ({
   ...coreAddons.tagsField(),
   render: ({
     fieldOptions = {},
+    value,
+    onChange,
     ...fieldProps
-  }: SelectFieldProps & CommonFieldProps) => (
-    <DynamicComponent
-      renderer={selectField().render}
+  }: FieldRenderProps<ComboboxValue[]>) => (
+    <Combobox.Root
       multiple={true}
       allowArbitraryItems={true}
       noOptionsEnabled={false}
       clearable={true}
       { ...fieldProps }
-      fieldOptions={fieldOptions}
+      value={value || []}
+      options={fieldOptions.setting?.options}
+      { ...fieldOptions.setting?.placeholder && {
+        placeholder: fieldOptions.t?.(fieldOptions.setting.placeholder),
+      } }
+      parseTitle={o => getOptionTitle(o, fieldOptions)}
+      parseValue={o => getOptionValue(o, fieldOptions)}
+      container={fieldOptions.floatingsRef?.current}
+      onValueChange={toFieldContent(onChange)}
     />
   ),
   ...props,
@@ -120,14 +168,18 @@ export const colorField = (props?: AshFieldObject): AshFieldObject => ({
   ...coreAddons.colorField(),
   render: ({
     fieldOptions = {},
+    value,
+    onChange,
     ...fieldProps
-  }: ColorFieldProps & CommonFieldProps) => (
+  }: FieldRenderProps<string>) => (
     <ColorField
       { ...fieldProps }
+      value={value || ''}
       { ...fieldOptions.setting?.placeholder && {
         placeholder: fieldOptions.t?.(fieldOptions.setting.placeholder),
       } }
       container={fieldOptions.floatingsRef?.current}
+      onValueChange={toFieldContent(onChange)}
     />
   ),
   ...props,
@@ -156,18 +208,18 @@ export const dateField = (props?: AshFieldObject): AshFieldObject => ({
   ...coreAddons.dateField(),
   render: ({
     fieldOptions = {},
+    value,
+    onChange,
     ...fieldProps
-  }: DateFieldProps & CommonFieldProps) => (
-    <DateField
+  }: FieldRenderProps<Date | string>) => (
+    <DatePicker
       { ...fieldProps }
       { ...fieldOptions.setting?.placeholder && {
         placeholder: fieldOptions.t?.(fieldOptions.setting.placeholder),
       } }
       container={fieldOptions.floatingsRef?.current}
-      value={
-        typeof fieldProps.value === 'string'
-          ? new Date(fieldProps.value) : fieldProps.value
-      }
+      value={typeof value === 'string' ? new Date(value) : value ?? null}
+      onValueChange={toFieldContent(onChange)}
     />
   ),
   ...props,
@@ -177,15 +229,25 @@ export const toggleField = (props?: AshFieldObject): AshFieldObject => ({
   ...coreAddons.toggleField(),
   render: ({
     fieldOptions = {},
+    value,
+    onChange,
     ...fieldProps
-  }: ToggleProps & CommonFieldProps & { value?: boolean }) => (
-    <Toggle { ...fieldProps } checked={fieldProps.value}>
+  }: FieldRenderProps<boolean>) => (
+    <Switch
+      { ...fieldProps }
+      checked={!!value}
+      onCheckedChange={(checked, meta) => onChange?.({
+        value: checked,
+        checked,
+        ...meta,
+      })}
+    >
       <Text>
-        { fieldProps.value
+        { value
           ? fieldOptions.setting?.checkedLabel
           : fieldOptions.setting?.uncheckedLabel }
       </Text>
-    </Toggle>
+    </Switch>
   ),
   ...props,
 });
@@ -206,7 +268,7 @@ export const rowComponent = (props?: AshComponentObject) =>
 
 export const colComponent = (props?: AshComponentObject) =>
   withRenderer(coreAddons.colComponent(), renderers.Col, {
-    icon: () => <ColIcon />,
+    icon: 'col',
     ...props,
   } satisfies AshComponentObject);
 

@@ -4,7 +4,9 @@ import {
   type PointType,
   $createRangeSelection,
   $getRoot,
+  $getSelection,
   $isElementNode,
+  $isRangeSelection,
   $isRootNode,
   $isTextNode,
   $setSelection,
@@ -164,4 +166,29 @@ export const $selectOffsets = (anchor: number, focus: number) => {
   selection.anchor.set(a.key, a.offset, a.type);
   selection.focus.set(f.key, f.offset, f.type);
   $setSelection(selection);
+};
+
+export const $saveSelection = (): SavedSelection | null => {
+  const selection = $getSelection();
+
+  return $isRangeSelection(selection)
+    ? {
+      text: $serialize(),
+      anchor: $getPointOffset(selection.anchor),
+      focus: $getPointOffset(selection.focus),
+    }
+    : null;
+};
+
+export const $restoreSelection = (saved: SavedSelection) => {
+  const text = $serialize();
+
+  try {
+    $selectOffsets(
+      mapPosition(saved.anchor, saved.text, text),
+      mapPosition(saved.focus, saved.text, text),
+    );
+  } catch {
+    $setSelection(null);
+  }
 };

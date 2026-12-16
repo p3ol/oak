@@ -130,16 +130,16 @@ describe('utils', () => {
 
   it('should compute responsive classes', () => {
     expect(getVisibilityClasses({ responsive: { xs: 'hide', md: 'show' } }))
-      .toBe('oak:@max-[575.98px]:hidden');
+      .toBe('@max-[575.98px]:hidden');
 
-    expect(getColClasses({})).toBe('oak:colsize-fluid');
-    expect(getColClasses({ size: 6 })).toBe('oak:colsize-6');
+    expect(getColClasses({})).toBe('colsize-fluid');
+    expect(getColClasses({ size: 6 })).toBe('colsize-6');
     expect(getColClasses({ size: 6, responsive: { xs: 12, sm: 12 } }))
-      .toBe('oak:colsize-12 oak:@min-[768px]:colsize-6');
+      .toBe('colsize-12 @min-[768px]:colsize-6');
     expect(getColClasses({ size: 4, responsive: { lg: 'hide' } }))
       .toBe(
-        'oak:colsize-4 oak:@min-[992px]:colsize-hide ' +
-        'oak:@min-[1200px]:colsize-4'
+        'colsize-4 @min-[992px]:colsize-hide ' +
+        '@min-[1200px]:colsize-4'
       );
   });
 
@@ -153,7 +153,7 @@ describe('utils', () => {
     })).toEqual({
       'data-oak-id': '1',
       'data-oak-type': 'title',
-      className: 'custom oak:@min-[1200px]:hidden',
+      className: 'custom @min-[1200px]:hidden',
       dir: 'rtl',
       style: { paddingTop: '4px' },
     });
@@ -297,7 +297,7 @@ describe('components', () => {
     const link = container.querySelector<HTMLElement>('[data-oak-id="b"]');
 
     expect(link.tagName).toBe('A');
-    expect(link.className).toContain('oak:inline-flex');
+    expect(link.className).toContain('inline-flex');
     expect(link.className).toContain('my-button');
     expect(link.style.backgroundColor).toBe('rgb(255, 0, 0)');
   });

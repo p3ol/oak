@@ -64,16 +64,18 @@ const Clickable = ({
           )}
           data-depth={depth}
         >
-          <Droppable onDrop={onDropElement.bind(null, 'before')}>
+          <Droppable asChild onDrop={onDropElement.bind(null, 'before')}>
             <div className="drop-zone before" />
           </Droppable>
-          <div className="sections oak:flex oak:flex-col oak:gap-4 oak:p-4">
+          <div
+            className={classNames(
+              'sections flex flex-col gap-4 p-4 rounded-[0_10px_10px_10px]',
+              depth % 2 === 0 ? 'bg-muted' : 'bg-background',
+            )}
+          >
             <div className="section">
               <div
-                className={classNames(
-                  'title junipero secondary',
-                  'oak:text-alternate-text-color!'
-                )}
+                className="title text-small text-muted-foreground"
               >
                 <Text name="core.components.clickable.sectionsTitle.content">
                   Clickable content
@@ -87,7 +89,7 @@ const Clickable = ({
               />
             </div>
           </div>
-          <Droppable onDrop={onDropElement.bind(null, 'after')}>
+          <Droppable asChild onDrop={onDropElement.bind(null, 'after')}>
             <div className="drop-zone after" />
           </Droppable>
         </div>

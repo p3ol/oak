@@ -13,8 +13,8 @@ export declare interface SidebarProps {
 }
 
 const HANDLE_CLASS = classNames(
-  'oak:z-30 oak:transition-colors oak:delay-75',
-  'oak:hover:bg-velvet/40 oak:active:bg-velvet',
+  'z-30 transition-colors delay-75',
+  'hover:bg-ring/40 active:bg-ring',
 );
 
 const Sidebar = ({
@@ -29,11 +29,11 @@ const Sidebar = ({
   <Resizable
     as="aside"
     className={classNames(
-      'oak-ash-sidebar oak:flex oak:flex-col oak:flex-none oak:bg-ash-surface',
-      'oak:min-h-0 oak:h-full',
+      'oak-ash-sidebar control-1 flex flex-col flex-none',
+      'bg-background min-h-0 h-full',
       side === 'left'
-        ? 'oak:border-r oak:border-ash-border'
-        : 'oak:border-l oak:border-ash-border',
+        ? 'border-r border-border'
+        : 'border-l border-border',
       className,
     )}
     defaultSize={{ width: defaultWidth, height: '100%' }}

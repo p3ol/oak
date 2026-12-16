@@ -8,7 +8,7 @@ import {
   useState,
 } from 'react';
 import {
-  type InfiniteCanvasRef,
+  type InfiniteCanvasApi,
   InfiniteCanvas,
   classNames,
 } from '@junipero/react';
@@ -67,7 +67,8 @@ const getElementId = (frame: HTMLElement, target: EventTarget | null) => {
 };
 
 const Canvas = () => {
-  const canvasRef = useRef<InfiniteCanvasRef>(null);
+  const canvasRef = useRef<HTMLDivElement>(null);
+  const apiRef = useRef<InfiniteCanvasApi>(null);
   const pointerDrag = useRef<PointerDrag | null>(null);
   const marqueeDrag = useRef<MarqueeDrag | null>(null);
   // Selection box, relative to the canvas
@@ -110,8 +111,8 @@ const Canvas = () => {
   latest.current = { tree, dragSource, builder, selectedIds };
 
   const fitWidth = useCallback((duration = 0) => {
-    const canvas = canvasRef.current;
-    const rect = canvas?.innerRef.current?.getBoundingClientRect();
+    const canvas = apiRef.current;
+    const rect = canvasRef.current?.getBoundingClientRect();
 
     if (!canvas || !rect?.width) {
       return;
@@ -129,10 +130,12 @@ const Canvas = () => {
   // Moves the canvas to an element (e.g. the one a collaborator selected)
   useEffect(() => registerCanvas({
     centerOn: (id, { duration = 200 } = {}) => {
-      const canvas = canvasRef.current;
+      const canvas = apiRef.current;
       const frame = frameRef.current;
-      const inner = canvas?.innerRef.current;
-      const content = canvas?.contentRef.current;
+      const inner = canvasRef.current;
+      const content = inner?.querySelector(
+        '[data-slot=infinite-canvas-content]'
+      );
       const el = frame?.querySelector(
         `[data-oak-id="${CSS.escape(id)}"]`
       ) as HTMLElement | null;
@@ -182,7 +185,7 @@ const Canvas = () => {
     }
 
     const onKeyDown = (e: KeyboardEvent) => {
-      const canvas = canvasRef.current;
+      const canvas = apiRef.current;
       const mod = e.metaKey || e.ctrlKey;
 
       if (!canvas || !isShortcutScoped(e, rootRef?.current)) {
@@ -377,8 +380,7 @@ const Canvas = () => {
     }
 
     const rect = getMarqueeRect(startX, startY, e.clientX, e.clientY);
-    const canvasRect = canvasRef.current?.innerRef.current
-      ?.getBoundingClientRect();
+    const canvasRect = canvasRef.current?.getBoundingClientRect();
 
     setMarquee({
       x: rect.left - (canvasRect?.left ?? 0),
@@ -567,9 +569,9 @@ const Canvas = () => {
     <div
       ref={frameRef}
       className={classNames(
-        'oak-ash-frame oak:relative oak:flex oak:flex-col',
-        previewMode.frameClassName ?? 'oak:bg-cv-page',
-        { 'oak:cursor-default': activeTool === 'move' },
+        'oak-ash-frame relative flex flex-col',
+        previewMode.frameClassName ?? 'bg-cv-page',
+        { 'cursor-default': activeTool === 'move' },
       )}
       onMouseDown={onFrameMouseDown}
       onMouseMove={onFrameMouseMove}
@@ -588,13 +590,14 @@ const Canvas = () => {
   );
 
   return (
-    <InfiniteCanvas
+    <InfiniteCanvas.Root
       ref={canvasRef}
+      apiRef={apiRef}
       className={classNames(
-        'oak-ash-canvas oak:absolute! oak:inset-0 oak:overflow-hidden',
+        'oak-ash-canvas absolute! inset-0 overflow-hidden',
         // Container for the toolbar & zoom controls layout
-        'oak:@container',
-        'oak:bg-cv-bg',
+        '@container',
+        'bg-cv-bg',
         { 'oak-ash-canvas-dark': canvasTheme === 'dark' },
       )}
       cursorMode={activeTool === 'pan' ? 'pan' : 'default'}
@@ -614,7 +617,7 @@ const Canvas = () => {
           <ZoomControls onFitWidth={() => fitWidth(200)} />
           { canvasOverlay && (
             <div
-              className="oak-ash-canvas-overlay oak:contents"
+              className="oak-ash-canvas-overlay contents"
               onMouseDown={e => e.stopPropagation()}
             >
               { canvasOverlay }
@@ -624,9 +627,9 @@ const Canvas = () => {
             <div
               className={classNames(
                 // Above the page (canvas content), below the toolbars
-                'oak-ash-marquee oak:absolute oak:pointer-events-none oak:z-10',
-                'oak:border oak:border-solid oak:border-velvet',
-                'oak:bg-velvet/10 oak:box-border',
+                'oak-ash-marquee absolute pointer-events-none z-10',
+                'border border-solid border-ash-accent',
+                'bg-ash-accent/10 box-border',
               )}
               data-oak-marquee="true"
               style={{
@@ -643,8 +646,8 @@ const Canvas = () => {
       <div className="oak-ash-frame-wrapper" style={{ width: pageWidth }}>
         <div
           className={classNames(
-            'oak:flex oak:items-center oak:justify-between oak:pb-2',
-            'oak:text-xs oak:text-cv-label oak:select-none',
+            'flex items-center justify-between pb-2',
+            'text-xs text-cv-label select-none',
           )}
         >
           <span><Text>{ previewMode.name }</Text></span>
@@ -655,7 +658,7 @@ const Canvas = () => {
           width: pageWidth,
         }) : frame }
       </div>
-    </InfiniteCanvas>
+    </InfiniteCanvas.Root>
   );
 };
 

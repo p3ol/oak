@@ -1,4 +1,5 @@
 import type {
+  FieldContent,
   SettingOverride,
   ComponentObject,
   ComponentSettingsFieldObject,
@@ -12,19 +13,12 @@ import {
   type RefObject,
   useMemo,
 } from 'react';
-import {
-  type FieldContent,
-  Abstract,
-  FieldControl,
-  Label,
-  Tooltip,
-  classNames,
-} from '@junipero/react';
+import { Info } from 'lucide-react';
+import { Field as JuniperoField, Tooltip, classNames } from '@junipero/react';
 
 import type { EditableRef } from './index';
 import { useBuilder } from '../hooks';
 import Text from '../Text';
-import Icon from '../Icon';
 import Field from './Field';
 
 export interface SettingProps extends ComponentPropsWithoutRef<any> {
@@ -48,7 +42,7 @@ const Setting = ({
   onSettingChange,
   onSettingCustomChange,
 }: SettingProps) => {
-  const { builder } = useBuilder();
+  const { builder, floatingsRef } = useBuilder();
 
   const override = useMemo(() => (
     builder.getOverride('setting', element.type, { setting }) as SettingOverride
@@ -77,55 +71,46 @@ const Setting = ({
   }
 
   return (
-    <div className="field oak:px-[20px]">
-      <FieldControl>
+    <div className="field px-[20px]">
+      <JuniperoField.Root>
         { (override?.label || setting.label) && (
-          <Label
-            className="oak:flex oak:items-center oak:gap-2 oak:pt-0!"
-          >
+          <JuniperoField.Label>
             <Text>{ (override?.label || setting.label) as string }</Text>
             { (override?.info || setting.info) && (
-              <Tooltip
+              <Tooltip.Simple
+                container={floatingsRef?.current}
                 text={
                   <Text>{ (override?.info || setting.info) as string }</Text>
                 }
               >
-                <Icon className="oak:text-[18px]!">
-                  info_circle
-                </Icon>
-              </Tooltip>
+                <Info className="size-4 text-muted-foreground" />
+              </Tooltip.Simple>
             ) }
-          </Label>
+          </JuniperoField.Label>
         ) }
         { hasSubfields ? (
           <div
             className={classNames(
-              'sub-fields oak:flex oak:gap-2',
+              'sub-fields flex gap-2',
             )}
           >
             { (override?.fields || setting.fields).map((f, n) => (
               <div className="field" key={n}>
-                <FieldControl>
+                <JuniperoField.Root>
                   { f.label && (
-                    <Label
-                      className={classNames(
-                        'field-label oak:flex oak:items-center',
-                        'oak:gap-1'
-                      )}
-                    >
+                    <JuniperoField.Label className="field-label text-xs!">
                       <Text>{ f.label as string }</Text>
                       { f.info && (
-                        <Tooltip
+                        <Tooltip.Simple
+                          container={floatingsRef?.current}
                           text={
                             <Text>{ f.info as string }</Text>
                           }
                         >
-                          <Icon className="oak:text-[14px]!">
-                            info_circle
-                          </Icon>
-                        </Tooltip>
+                          <Info className="size-3.5 text-muted-foreground" />
+                        </Tooltip.Simple>
                       ) }
-                    </Label>
+                    </JuniperoField.Label>
                   ) }
                   <Field
                     setting={f}
@@ -135,7 +120,7 @@ const Setting = ({
                     onChange={onSettingChange}
                     onCustomChange={onSettingCustomChange}
                   />
-                </FieldControl>
+                </JuniperoField.Root>
               </div>
             )) }
           </div>
@@ -150,11 +135,11 @@ const Setting = ({
           />
         ) }
         { (override?.description || setting.description) && (
-          <Abstract className="secondary">
+          <JuniperoField.Description>
             <Text>{ override?.description || setting.description }</Text>
-          </Abstract>
+          </JuniperoField.Description>
         ) }
-      </FieldControl>
+      </JuniperoField.Root>
     </div>
   );
 };

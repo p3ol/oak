@@ -16,7 +16,9 @@
     "Maxime Da Silva <maximed@poool.fr>"
   ],
   "license": "MIT",
-  "sideEffects": false,
+  "sideEffects": [
+    "*.css"
+  ],
   "engines": {
     "node": ">= 20"
   },
@@ -26,17 +28,19 @@
   },
   "dependencies": {
     "@floating-ui/react": "0.27.20",
-    "@junipero/hooks": "3.15.2",
-    "@junipero/react": "3.17.0",
-    "@junipero/transitions": "3.17.0",
+    "@junipero/hooks": "4.0.0-alpha.1",
+    "@junipero/react": "4.0.0-alpha.1",
+    "@junipero/transitions": "4.0.0-alpha.1",
     "@oakjs/core": "^3.16.2",
+    "lucide-react": "1.93.0",
     "uuid": "14.0.3"
   },
   "scripts": {
     "clean": "rm -rf ./dist || true",
-    "build": "yarn clean && yarn build:code && yarn build:dts",
+    "build": "yarn clean && yarn build:code && yarn build:dts && yarn build:css",
     "build:code": "yarn run -T tsdown",
     "build:dts": "yarn run -T tsc --project ./tsconfig.build.json",
+    "build:css": "cp lib/theme.css dist/theme.css",
     "test": "jest"
   },
   "publishConfig": {
@@ -57,7 +61,8 @@
       "types": "./dist/types/options.d.ts",
       "import": "./dist/options.js",
       "require": "./dist/options.cjs"
-    }
+    },
+    "./theme.css": "./dist/theme.css"
   },
   "targets": [
     "chrome109",

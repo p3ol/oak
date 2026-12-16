@@ -1,8 +1,8 @@
 import type { ComponentObject } from '@oakjs/core';
 import { classNames } from '@junipero/react';
+import { ClipboardPaste } from 'lucide-react';
 
 import { useCatalogue } from '../hooks';
-import Icon from '../Icon';
 import Text from '../Text';
 import ComponentButton from './ComponentButton';
 
@@ -21,18 +21,18 @@ const Insert = ({ compact, className, onInsert }: InsertProps) => {
   };
 
   return (
-    <div className={classNames('oak:flex oak:flex-col oak:gap-4 oak:p-3', className)}>
+    <div className={classNames('flex flex-col gap-4 p-3', className)}>
       { groups.map(group => (
-        <section key={group.id} className="oak:flex oak:flex-col oak:gap-2">
+        <section key={group.id} className="flex flex-col gap-2">
           <h4
             className={classNames(
-              'oak:m-0 oak:text-[11px] oak:uppercase oak:tracking-wide',
-              'oak:text-ash-text-muted oak:font-medium',
+              'm-0 text-[11px] uppercase tracking-wide',
+              'text-muted-foreground font-medium',
             )}
           >
             <Text>{ group.name }</Text>
           </h4>
-          <div className="oak:grid oak:grid-cols-2 oak:gap-2">
+          <div className="grid grid-cols-2 gap-2">
             { group.components.map((component: ComponentObject) => (
               <ComponentButton
                 key={component.id}
@@ -52,13 +52,13 @@ const Insert = ({ compact, className, onInsert }: InsertProps) => {
           onInsert?.(null);
         }}
         className={classNames(
-          'oak:flex oak:items-center oak:justify-center oak:gap-2 oak:h-9',
-          'oak:rounded-md oak:border oak:border-dashed oak:border-ash-border',
-          'oak:bg-transparent oak:text-ash-text-muted oak:text-xs oak:cursor-pointer',
-          'oak:hover:text-ash-text oak:hover:border-ash-text-muted',
+          'flex items-center justify-center gap-2 h-9',
+          'rounded-md border border-dashed border-border',
+          'bg-transparent text-muted-foreground text-xs cursor-pointer',
+          'hover:text-foreground hover:border-muted-foreground',
         )}
       >
-        <Icon className="oak:text-base!">appearences</Icon>
+        <ClipboardPaste className="size-4" />
         <Text name="core.pasteFromClipboard">Paste from clipboard</Text>
       </button>
     </div>

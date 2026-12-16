@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import type { ElementObject } from '@oakjs/core';
 import { action } from 'storybook/actions';
+import { Button, IconButton } from '@junipero/react';
+import { ChevronLeft } from 'lucide-react';
 
 import type {
   AshAddonObject,
@@ -9,11 +11,9 @@ import type {
   PageValue,
 } from './types';
 import { useBuilder } from './hooks';
-import ChevronIcon from './Icon/ChevronIcon';
 import Builder from './Builder';
 import { baseAddon } from './addons';
 import { paywallContent, withIds } from './stories.fixtures';
-import './index.css';
 
 export default {
   title: 'Ash/Builder',
@@ -101,9 +101,9 @@ const codeField = (): AshFieldObject => ({
         fontSize: 12,
         padding: 8,
         borderRadius: 4,
-        border: '1px solid var(--ash-border)',
+        border: '1px solid var(--color-border)',
         background: 'var(--ash-field-bg)',
-        color: 'var(--ash-text)',
+        color: 'var(--color-foreground)',
       }}
     />
   ),
@@ -165,7 +165,7 @@ export const WithPageSettings = () => {
 export const WithCustomPrimaryColor = () => (
   <div style={{ height: '100vh' }}>
     <style>
-      { '.custom-primary, .custom-primary * { --junipero-velvet: #E11D48; }' }
+      { '.oak-ash.custom-primary { --color-primary: #E11D48; }' }
     </style>
     <Builder
       className="custom-primary"
@@ -196,40 +196,28 @@ const DashboardHeader = ({ status }: { status: SaveStatus }) => {
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-      <button
-        type="button"
+      <IconButton
+        variant="ghost"
         aria-label="Back to paywalls"
         onClick={action('back')}
-        className={[
-          'oak:flex oak:flex-none oak:items-center oak:justify-center',
-          'oak:w-8 oak:h-8 oak:rounded-md oak:border-0 oak:bg-transparent',
-          'oak:text-ash-text oak:cursor-pointer oak:hover:bg-ash-muted',
-        ].join(' ')}
       >
-        <ChevronIcon style={{ transform: 'scaleX(-1)' }} />
-      </button>
+        <ChevronLeft />
+      </IconButton>
       <div style={{ minWidth: 0, flex: 1 }}>
-        <div className="oak:text-[13px] oak:font-semibold oak:truncate">
+        <div className="text-[13px] font-semibold truncate">
           Paywall · The Daily Oak
         </div>
-        <div className="oak:text-[11px] oak:text-ash-text-muted">
+        <div className="text-[11px] text-muted-foreground">
           { SAVE_STATUSES[status] }
         </div>
       </div>
-      <button
-        type="button"
+      <Button
         title="Save (⌘S)"
-        disabled={status === 'saving'}
+        loading={status === 'saving'}
         onClick={() => save()}
-        className={[
-          'oak:flex-none oak:h-8 oak:px-3 oak:rounded-md oak:border-0',
-          'oak:bg-velvet oak:text-seashell oak:text-[13px] oak:font-medium',
-          'oak:cursor-pointer oak:enabled:hover:bg-velvet-hover',
-          'oak:disabled:opacity-50 oak:disabled:cursor-default',
-        ].join(' ')}
       >
         Save
-      </button>
+      </Button>
     </div>
   );
 };
@@ -252,7 +240,7 @@ export const WithSidebarHeader = () => {
         defaultValue={paywallContent}
         defaultPageWidth={720}
         header={<DashboardHeader status={status} />}
-        headerClassName="oak:px-2 oak:py-2 oak:border-b oak:border-ash-border"
+        headerClassName="px-2 py-2 border-b border-border"
         onChange={() => setStatus('unsaved')}
         onSave={onSave}
       />

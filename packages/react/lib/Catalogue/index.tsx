@@ -15,12 +15,12 @@ import {
 import { createPortal } from 'react-dom';
 import {
   Tabs,
-  Tab,
   classNames,
   mockState,
   ensureNode,
 } from '@junipero/react';
 import { slideInDownMenu } from '@junipero/transitions';
+import { ClipboardPaste, Plus } from 'lucide-react';
 import {
   type UseFloatingOptions,
   type Boundary,
@@ -211,19 +211,27 @@ const Catalogue = ({
       <a
         ref={refs.setReference}
         className={classNames(
-          'handle oak:inline-flex oak:items-center',
-          'oak:justify-center',
+          'handle inline-flex items-center justify-center size-10',
+          'rounded-full cursor-pointer no-underline transition-transform',
+          'duration-100 ease-in-out hover:bg-primary-hover',
+          'hover:text-primary-foreground [.small>&]:size-5',
+          state.opened
+            ? 'rotate-45 bg-primary text-primary-foreground'
+            : 'bg-muted text-muted-foreground',
         )}
         draggable={false}
         { ...getReferenceProps() }
       >
-        <Icon>add</Icon>
+        <Plus className="size-7 [.small_&]:size-4" />
       </a>
 
       { floatingsRef?.current && createPortal(slideInDownMenu((
         <div
           ref={refs.setFloating}
-          className="catalogue-menu"
+          className={classNames(
+            'catalogue-menu z-50 w-[400px] min-h-[100px] text-left rounded-xl',
+            'border border-border bg-popover shadow-popover',
+          )}
           data-elementid={element?.id}
           style={{
             position: strategy,
@@ -234,13 +242,18 @@ const Catalogue = ({
           { ...getFloatingProps() }
         >
           <div className="groups">
-            <Tabs>
-              { groups.map(group => (
-                <Tab
-                  key={group.id}
-                  title={<Text>{ group.name }</Text>}
-                >
-                  <div className="group oak:grid oak:grid-cols-2 oak:gap-2">
+            <Tabs.Root
+              className={classNames(
+                '[&>[data-slot=tabs-list]]:px-2.5',
+                '[&>[data-slot=tabs-list]]:overflow-x-auto',
+                '[&>[data-slot=tabs-list]]:overflow-y-hidden',
+                '[&>[data-slot=tabs-content]]:px-2.5',
+                '[&>[data-slot=tabs-content]]:pb-2.5',
+              )}
+              tabs={groups.map(group => ({
+                title: <Text>{ group.name }</Text>,
+                content: (
+                  <div className="components grid grid-cols-2 gap-2">
                     { group.components.map((component: ComponentObject) => (
                       <a
                         key={component.id}
@@ -248,36 +261,49 @@ const Catalogue = ({
                         draggable={false}
                         onClick={onAppend_.bind(null, component)}
                         className={classNames(
-                          'component',
+                          'component group',
                           'component-' + component.id,
-                          'oak:flex oak:items-center oak:px-2 oak:py-1',
-                          'oak:gap-2 junipero'
+                          'flex items-center px-2 py-1 gap-2 text-sm',
+                          'rounded-[4px] no-underline bg-muted text-foreground',
+                          'hover:bg-primary hover:text-primary-foreground',
                         )}
                       >
-                        <Icon className="oak:text-2xl!">
+                        <Icon
+                          className={classNames(
+                            'size-6 text-primary',
+                            'group-hover:text-primary-foreground',
+                          )}
+                        >
                           { typeof component.icon === 'function'
                             ? component.icon.bind(null, component)
                             : component.icon }
                         </Icon>
-                        <span className="name">
+                        <span className="name truncate">
                           <Text>{ component.name as string }</Text>
                         </span>
                       </a>
                     )) }
                   </div>
-                </Tab>
-              )) }
-            </Tabs>
+                ),
+              }))}
+            />
 
             { canPaste() && (
               <a
                 onClick={onPaste?.bind(null, state.clipboard)}
                 className={classNames(
-                  'clipboard junipero oak:flex oak:items-center oak:px-2',
-                  'oak:py-1 oak:gap-2',
+                  'clipboard group flex items-center justify-center gap-2',
+                  'px-2 py-2.5 text-sm rounded-b-[5px] cursor-pointer',
+                  'bg-muted text-foreground hover:bg-primary',
+                  'hover:text-primary-foreground',
                 )}
               >
-                <Icon>appearences</Icon>
+                <ClipboardPaste
+                  className={classNames(
+                    'size-6 text-primary',
+                    'group-hover:text-primary-foreground',
+                  )}
+                />
                 <Text name="core.pasteFromClipboard">
                   Paste from clipboard
                 </Text>

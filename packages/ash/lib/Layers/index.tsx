@@ -13,6 +13,7 @@ import {
   Droppable,
   classNames,
 } from '@junipero/react';
+import { ChevronRight, EyeOff } from 'lucide-react';
 
 import type { DragSource, DropTarget } from '../types';
 import {
@@ -30,8 +31,6 @@ import {
 } from '../dnd';
 import { useBuilder, useEditor } from '../hooks';
 import { getSelectedNodes } from '../selection';
-import ChevronIcon from '../Icon/ChevronIcon';
-import EyeOffIcon from '../Icon/EyeOffIcon';
 import {
   getCollaboratorColor,
   getCollaboratorInitial,
@@ -112,9 +111,9 @@ const DropLine = ({ position, indent }: {
 }) => position ? (
   <div
     className={classNames(
-      'oak:absolute oak:right-1 oak:h-0.5 oak:bg-velvet oak:rounded-full',
-      'oak:pointer-events-none oak:z-10',
-      position === 'before' ? 'oak:-top-px' : 'oak:-bottom-px',
+      'absolute right-1 h-0.5 bg-ash-accent rounded-full',
+      'pointer-events-none z-10',
+      position === 'before' ? '-top-px' : '-bottom-px',
     )}
     style={{ left: indent }}
   />
@@ -135,15 +134,16 @@ const EmptyContainerRow = ({ container, depth }: EmptyContainerRowProps) => {
 
   return (
     <Droppable
+      asChild
       onDrop={drop.onDrop}
       onDragOver={drop.onDragOver}
       onDragLeave={drop.onDragLeave}
     >
       <div
         className={classNames(
-          'oak:relative oak:h-7 oak:flex oak:items-center oak:text-xs',
-          'oak:text-ash-text-muted oak:italic oak:rounded',
-          { 'oak:bg-ash-accent-soft': drop.position },
+          'relative h-7 flex items-center text-xs',
+          'text-muted-foreground italic rounded',
+          { 'bg-accent': drop.position },
         )}
         style={{ paddingLeft: depth * INDENT + 30 }}
       >
@@ -176,8 +176,8 @@ const ContainerGroup = ({
       { labelled && (
         <div
           className={classNames(
-            'oak:h-6 oak:flex oak:items-center oak:text-[11px] oak:uppercase',
-            'oak:tracking-wide oak:text-ash-text-muted oak:select-none',
+            'h-6 flex items-center text-[11px] uppercase',
+            'tracking-wide text-muted-foreground select-none',
           )}
           style={{ paddingLeft: depth * INDENT + 30 }}
         >
@@ -280,11 +280,13 @@ const Layer = ({ node, depth, collapsed, onToggle }: LayerProps) => {
   return (
     <>
       <Droppable
+        asChild
         onDrop={drop.onDrop}
         onDragOver={drop.onDragOver}
         onDragLeave={drop.onDragLeave}
       >
         <Draggable
+          asChild
           disabled={!draggable}
           data={{ [DRAG_DATA_KEY]: getDragSource() }}
           onDragStart={() => setDragSource(getDragSource())}
@@ -297,15 +299,15 @@ const Layer = ({ node, depth, collapsed, onToggle }: LayerProps) => {
             aria-expanded={hasChildren ? !isCollapsed : undefined}
             data-hidden={hidden || undefined}
             className={classNames(
-              'oak:relative oak:flex oak:items-center oak:gap-1.5 oak:h-7',
-              'oak:pr-2 oak:rounded oak:cursor-default oak:select-none',
-              'oak:text-[13px] oak:whitespace-nowrap',
+              'relative flex items-center gap-1.5 h-7',
+              'pr-2 rounded cursor-default select-none',
+              'text-[13px] whitespace-nowrap',
               selected
-                ? 'oak:bg-ash-accent-soft oak:text-velvet'
+                ? 'bg-accent text-accent-foreground'
                 : hoveredId === node.id
-                  ? 'oak:bg-ash-muted oak:text-ash-text'
-                  : 'oak:text-ash-text',
-              'oak:[&.dragged]:opacity-40',
+                  ? 'bg-muted text-foreground'
+                  : 'text-foreground',
+              'data-dragged:opacity-40',
             )}
             style={{ paddingLeft: depth * INDENT + 4 }}
             onClick={onClick}
@@ -315,24 +317,27 @@ const Layer = ({ node, depth, collapsed, onToggle }: LayerProps) => {
             <DropLine position={drop.position} indent={depth * INDENT + 4} />
             <span
               className={classNames(
-                'oak:flex oak:items-center oak:justify-center oak:w-4',
-                'oak:h-4 oak:flex-none oak:text-ash-text-muted',
-                { 'oak:cursor-pointer': hasChildren },
+                'flex items-center justify-center w-4',
+                'h-4 flex-none text-muted-foreground',
+                { 'cursor-pointer': hasChildren },
               )}
               onClick={hasChildren ? onToggle_ : undefined}
             >
               { hasChildren && (
-                <ChevronIcon
-                  open={!isCollapsed}
-                  className="oak:hover:text-ash-text"
+                <ChevronRight
+                  className={classNames(
+                    'size-3 flex-none transition-transform duration-100',
+                    'hover:text-foreground',
+                    { 'rotate-90': !isCollapsed },
+                  )}
                 />
               ) }
             </span>
             <Icon
               className={classNames(
-                'oak:text-base! oak:flex-none',
-                selected ? 'oak:text-velvet' : 'oak:text-ash-text-muted',
-                { 'oak:opacity-50': hidden },
+                'size-4 flex-none',
+                selected ? 'text-foreground' : 'text-muted-foreground',
+                { 'opacity-50': hidden },
               )}
             >
               { icon }
@@ -341,8 +346,8 @@ const Layer = ({ node, depth, collapsed, onToggle }: LayerProps) => {
               className={classNames(
                 // Its full width when possible (the preview is truncated
                 // first), truncated otherwise
-                'oak:truncate oak:flex-initial oak:min-w-0',
-                { 'oak:opacity-50': hidden },
+                'truncate flex-initial min-w-0',
+                { 'opacity-50': hidden },
               )}
             >
               { component
@@ -352,9 +357,9 @@ const Layer = ({ node, depth, collapsed, onToggle }: LayerProps) => {
             { preview && (
               <span
                 className={classNames(
-                  'oak:truncate oak:text-ash-text-muted oak:min-w-0',
-                  'oak:flex-1',
-                  { 'oak:opacity-50': hidden },
+                  'truncate text-muted-foreground min-w-0',
+                  'flex-1',
+                  { 'opacity-50': hidden },
                 )}
               >
                 { preview }
@@ -363,28 +368,28 @@ const Layer = ({ node, depth, collapsed, onToggle }: LayerProps) => {
             { hidden && (
               <span
                 className={classNames(
-                  'oak:flex oak:flex-none oak:text-ash-text-muted',
-                  { 'oak:ml-auto': !selectingCollaborators.length },
+                  'flex flex-none text-muted-foreground',
+                  { 'ml-auto': !selectingCollaborators.length },
                 )}
                 title={builder.getText?.(
                   'ash.layers.hiddenInPreview', 'Hidden in this preview'
                 ) || 'Hidden in this preview'}
                 data-testid="LayerHidden"
               >
-                <EyeOffIcon size={14} />
+                <EyeOff className="size-3.5" />
               </span>
             ) }
             { selectingCollaborators.length > 0 && (
-              <span className="oak:ml-auto oak:flex oak:flex-none oak:-space-x-1 oak:pl-1">
+              <span className="ml-auto flex flex-none -space-x-1 pl-1">
                 { selectingCollaborators.map(c => (
                   <span
                     key={c.id}
                     title={c.name}
                     className={classNames(
-                      'oak-ash-collaborator-avatar oak:flex oak:items-center',
-                      'oak:justify-center oak:w-4 oak:h-4 oak:rounded-full',
-                      'oak:text-[9px] oak:font-semibold oak:text-onyx',
-                      'oak:ring-2 oak:ring-ash-surface',
+                      'oak-ash-collaborator-avatar flex items-center',
+                      'justify-center w-4 h-4 rounded-full',
+                      'text-[9px] font-semibold text-ash-collaborator-foreground',
+                      'ring-2 ring-background',
                     )}
                     style={{ background: getCollaboratorColor(c) }}
                   >
@@ -449,7 +454,7 @@ const Layers = () => {
   }, [selectedId, tree]);
 
   return (
-    <div role="tree" className="oak:flex oak:flex-col oak:p-2 oak:min-w-0">
+    <div role="tree" className="flex flex-col p-2 min-w-0">
       <ContainerGroup
         container={tree.root}
         depth={0}

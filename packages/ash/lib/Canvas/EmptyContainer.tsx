@@ -22,15 +22,16 @@ const EmptyContainer = ({ root }: EmptyContainerProps) => {
     <div
       data-oak-placeholder="true"
       className={classNames(
-        'oak:flex oak:flex-col oak:gap-4 oak:items-center oak:justify-center',
-        'oak:text-center oak:border oak:border-dashed',
-        'oak:border-cv-placeholder oak:rounded',
-        'oak:text-cv-label oak:select-none oak:box-border oak:w-full',
+        'flex flex-col gap-4 items-center justify-center',
+        'text-center border border-dashed',
+        'border-cv-placeholder rounded',
+        'text-cv-label select-none box-border w-full',
+        'font-sans',
         root
-          ? 'oak:min-h-[240px] oak:m-0 oak:text-sm'
-          : 'oak:min-h-12 oak:text-xs',
+          ? 'min-h-[240px] m-0 text-sm'
+          : 'min-h-12 text-xs',
       )}
-      style={{ fontFamily: 'var(--junipero-font-family)', lineHeight: 1.4 }}
+      style={{ lineHeight: 1.4 }}
     >
       { root ? (
         <>

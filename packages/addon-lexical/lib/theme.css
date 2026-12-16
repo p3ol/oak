@@ -1,0 +1,157 @@
+/*
+ * Tailwind source for @oakjs/addon-lexical. Import it after tailwind & junipero:
+ *
+ *   @import "tailwindcss";
+ *   @import "@junipero/react/theme.css";
+ *   @import "@oakjs/addon-lexical/theme.css";
+ *
+ * Apps without tailwind can use @oakjs/theme's precompiled stylesheets
+ */
+
+@source "./";
+
+@layer components {
+  .oak-lexical-editor {
+    > :first-child {
+      margin-top: 0;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+
+    .oak-lexical-paragraph {
+      margin: 0 0 .5em;
+    }
+
+    :is(
+      .oak-lexical-h1, .oak-lexical-h2, .oak-lexical-h3,
+      .oak-lexical-h4, .oak-lexical-h5, .oak-lexical-h6
+    ) {
+      margin: .6em 0 .4em;
+      font-weight: bold;
+      line-height: 1.25;
+    }
+
+    .oak-lexical-h1 {
+      font-size: 2em;
+    }
+
+    .oak-lexical-h2 {
+      font-size: 1.5em;
+    }
+
+    .oak-lexical-h3 {
+      font-size: 1.17em;
+    }
+
+    .oak-lexical-h5 {
+      font-size: .83em;
+    }
+
+    .oak-lexical-h6 {
+      font-size: .67em;
+    }
+
+    .oak-lexical-quote {
+      margin: 0 0 .5em;
+      padding-left: 12px;
+      border-left: 4px solid var(--color-border);
+      color: var(--color-muted-foreground);
+      font-style: italic;
+    }
+
+    :is(.oak-lexical-ul, .oak-lexical-ol) {
+      margin: 0 0 .5em;
+      padding-left: 24px;
+    }
+
+    .oak-lexical-ul {
+      list-style: disc;
+    }
+
+    .oak-lexical-ol {
+      list-style: decimal;
+    }
+
+    .oak-lexical-nested-li {
+      list-style-type: none;
+    }
+
+    .oak-lexical-link {
+      color: var(--color-foreground);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .oak-lexical-bold {
+      font-weight: bold;
+    }
+
+    .oak-lexical-italic {
+      font-style: italic;
+    }
+
+    .oak-lexical-underline {
+      text-decoration: underline;
+    }
+
+    .oak-lexical-strikethrough {
+      text-decoration: line-through;
+    }
+
+    .oak-lexical-underline-strikethrough {
+      text-decoration: underline line-through;
+    }
+
+    .oak-lexical-hr {
+      margin: 12px 0;
+      padding: 2px 0;
+      border: none;
+      cursor: pointer;
+
+      &::after {
+        content: "";
+        display: block;
+        height: 1px;
+        background: var(--color-border);
+      }
+
+      &.selected {
+        outline: 2px solid var(--color-ring);
+      }
+    }
+
+    .oak-lexical-table {
+      width: 100%;
+      margin: 0 0 .5em;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    :is(.oak-lexical-td, .oak-lexical-th) {
+      min-width: 40px;
+      padding: 4px 8px;
+      border: 1px solid var(--color-border);
+      vertical-align: top;
+      text-align: start;
+
+      .oak-lexical-paragraph {
+        margin: 0;
+      }
+    }
+
+    .oak-lexical-th {
+      background: var(--color-muted);
+      font-weight: bold;
+    }
+
+    .oak-lexical-td-selected {
+      background: var(--color-accent);
+    }
+
+    .oak-lexical-table-selection *::selection {
+      background: transparent;
+    }
+  }
+}

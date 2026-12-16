@@ -1,22 +1,18 @@
 import type { ReactNode } from 'react';
 import { classNames } from '@junipero/react';
+import { AppWindow, Newspaper, PanelBottom, SquareSquare, X } from 'lucide-react';
 
 import type { PreviewMode } from '../types';
-import ArticlePreviewIcon from '../Icon/ArticlePreviewIcon';
-import CloseIcon from '../Icon/CloseIcon';
-import DrawerPreviewIcon from '../Icon/DrawerPreviewIcon';
-import ModalPreviewIcon from '../Icon/ModalPreviewIcon';
-import PagePreviewIcon from '../Icon/PagePreviewIcon';
 
 const Bar = ({ className, width }: { className?: string; width: string }) => (
   <div
-    className={classNames('oak:h-2.5 oak:rounded-full oak:bg-cv-line', className)}
+    className={classNames('h-2.5 rounded-full bg-cv-line', className)}
     style={{ width }}
   />
 );
 
 const Paragraph = ({ lines = 4 }: { lines?: number }) => (
-  <div className="oak:flex oak:flex-col oak:gap-2.5">
+  <div className="flex flex-col gap-2.5">
     { Array.from({ length: lines }).map((_, i) => (
       <Bar key={i} width={i === lines - 1 ? '62%' : `${96 - (i % 3) * 4}%`} />
     )) }
@@ -26,15 +22,15 @@ const Paragraph = ({ lines = 4 }: { lines?: number }) => (
 export const SiteHeader = () => (
   <div
     className={classNames(
-      'oak:flex oak:items-center oak:justify-between oak:gap-4 oak:h-14',
-      'oak:px-6 oak:border-b oak:border-cv-border oak:bg-cv-site',
+      'flex items-center justify-between gap-4 h-14',
+      'px-6 border-b border-cv-border bg-cv-site',
     )}
   >
-    <div className="oak:flex oak:items-center oak:gap-2">
-      <div className="oak:w-6 oak:h-6 oak:rounded oak:bg-cv-strong" />
-      <Bar width="88px" className="oak:opacity-70" />
+    <div className="flex items-center gap-2">
+      <div className="w-6 h-6 rounded bg-cv-strong" />
+      <Bar width="88px" className="opacity-70" />
     </div>
-    <div className="oak:flex oak:items-center oak:gap-4">
+    <div className="flex items-center gap-4">
       <Bar width="48px" />
       <Bar width="48px" />
       <Bar width="48px" />
@@ -52,19 +48,19 @@ export const ArticleSkeleton = ({
   paragraphs?: number;
   fade?: boolean;
 }) => (
-  <div className="oak:flex oak:flex-col oak:gap-6">
-    <div className="oak:flex oak:flex-col oak:gap-3">
-      <Bar width="72px" className="oak:bg-velvet/50" />
-      <div className="oak:h-6 oak:w-[90%] oak:rounded-md oak:bg-cv-strong" />
-      <div className="oak:h-6 oak:w-[60%] oak:rounded-md oak:bg-cv-strong" />
+  <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-3">
+      <Bar width="72px" className="bg-ash-accent/50" />
+      <div className="h-6 w-[90%] rounded-md bg-cv-strong" />
+      <div className="h-6 w-[60%] rounded-md bg-cv-strong" />
     </div>
-    <div className="oak:h-40 oak:rounded-lg oak:bg-cv-media" />
+    <div className="h-40 rounded-lg bg-cv-media" />
     { Array.from({ length: paragraphs }).map((_, i) => (
       <div
         key={i}
-        className={classNames('oak:relative', {
+        className={classNames('relative', {
           // Last visible paragraph fades out above the previewed content
-          'oak:[mask-image:linear-gradient(to_bottom,black,transparent)]':
+          '[mask-image:linear-gradient(to_bottom,black,transparent)]':
             fade && i === paragraphs - 1,
         })}
       >
@@ -77,8 +73,8 @@ export const ArticleSkeleton = ({
 const Website = ({ children }: { children?: ReactNode }) => (
   <div
     className={classNames(
-      'oak:relative oak:bg-cv-site oak:shadow-sm oak:overflow-hidden',
-      'oak:select-none',
+      'relative bg-cv-site shadow-sm overflow-hidden',
+      'select-none',
     )}
   >
     <SiteHeader />
@@ -87,8 +83,8 @@ const Website = ({ children }: { children?: ReactNode }) => (
 );
 
 const BackgroundArticle = () => (
-  <div className="oak:absolute oak:inset-x-0 oak:top-14 oak:bottom-0">
-    <div className="oak:max-w-[680px] oak:mx-auto oak:px-6 oak:py-10">
+  <div className="absolute inset-x-0 top-14 bottom-0">
+    <div className="max-w-[680px] mx-auto px-6 py-10">
       <ArticleSkeleton paragraphs={6} />
     </div>
   </div>
@@ -97,25 +93,25 @@ const BackgroundArticle = () => (
 export const pagePreviewMode = (): PreviewMode => ({
   id: 'page',
   name: t => t('ash.preview.modes.page', 'Full page'),
-  icon: <PagePreviewIcon />,
-  frameClassName: 'oak:bg-cv-page oak:shadow-sm oak:min-h-[480px]',
+  icon: <AppWindow className="size-5" />,
+  frameClassName: 'bg-cv-page shadow-sm min-h-[480px]',
 });
 
 export const articlePreviewMode = (): PreviewMode => ({
   id: 'article',
   name: t => t('ash.preview.modes.article', 'Inside an article'),
-  icon: <ArticlePreviewIcon />,
-  frameClassName: 'oak:bg-cv-page',
+  icon: <Newspaper className="size-5" />,
+  frameClassName: 'bg-cv-page',
   render: ({ children }) => (
     <Website>
       <div
         className={classNames(
-          'oak:max-w-[680px] oak:mx-auto oak:px-6 oak:pt-10 oak:pb-16',
-          'oak:flex oak:flex-col oak:gap-6',
+          'max-w-[680px] mx-auto px-6 pt-10 pb-16',
+          'flex flex-col gap-6',
         )}
       >
         <ArticleSkeleton paragraphs={2} fade />
-        <div className="oak:select-text">{ children }</div>
+        <div className="select-text">{ children }</div>
       </div>
     </Website>
   ),
@@ -124,32 +120,32 @@ export const articlePreviewMode = (): PreviewMode => ({
 export const modalPreviewMode = (): PreviewMode => ({
   id: 'modal',
   name: t => t('ash.preview.modes.modal', 'Modal'),
-  icon: <ModalPreviewIcon />,
-  frameClassName: 'oak:bg-cv-page',
+  icon: <SquareSquare className="size-5" />,
+  frameClassName: 'bg-cv-page',
   render: ({ children }) => (
     <Website>
-      <div className="oak:relative oak:min-h-[720px]">
+      <div className="relative min-h-[720px]">
         <BackgroundArticle />
-        <div className="oak:absolute oak:inset-0 oak:bg-cv-backdrop" />
+        <div className="absolute inset-0 bg-cv-backdrop" />
         <div
           className={classNames(
-            'oak:relative oak:flex oak:justify-center oak:px-4 oak:py-20',
+            'relative flex justify-center px-4 py-20',
           )}
         >
           <div
             className={classNames(
-              'oak:relative oak:w-full oak:max-w-[560px] oak:bg-cv-page',
-              'oak:rounded-xl oak:shadow-xl oak:p-6 oak:select-text',
+              'relative w-full max-w-[560px] bg-cv-page',
+              'rounded-xl shadow-xl p-6 select-text',
             )}
           >
             <div
               aria-hidden
               className={classNames(
-                'oak:absolute oak:top-3 oak:right-3 oak:w-6 oak:h-6',
-                'oak:flex oak:items-center oak:justify-center oak:text-cv-label',
+                'absolute top-3 right-3 w-6 h-6',
+                'flex items-center justify-center text-cv-label',
               )}
             >
-              <CloseIcon />
+              <X className="size-3" />
             </div>
             { children }
           </div>
@@ -162,29 +158,29 @@ export const modalPreviewMode = (): PreviewMode => ({
 export const drawerPreviewMode = (): PreviewMode => ({
   id: 'drawer',
   name: t => t('ash.preview.modes.drawer', 'Bottom drawer'),
-  icon: <DrawerPreviewIcon />,
-  frameClassName: 'oak:bg-cv-page',
+  icon: <PanelBottom className="size-5" />,
+  frameClassName: 'bg-cv-page',
   render: ({ children }) => (
     <Website>
-      <div className="oak:relative oak:min-h-[720px] oak:flex oak:flex-col">
+      <div className="relative min-h-[720px] flex flex-col">
         <BackgroundArticle />
-        <div className="oak:absolute oak:inset-0 oak:bg-cv-backdrop oak:opacity-40" />
-        <div className="oak:flex-auto oak:min-h-60" />
+        <div className="absolute inset-0 bg-cv-backdrop opacity-40" />
+        <div className="flex-auto min-h-60" />
         <div
           className={classNames(
-            'oak:relative oak:bg-cv-page oak:rounded-t-2xl oak:px-6 oak:pt-3',
-            'oak:pb-8 oak:shadow-[0_-8px_30px_var(--junipero-shadow)]',
-            'oak:select-text',
+            'relative bg-cv-page rounded-t-2xl px-6 pt-3',
+            'pb-8 shadow-[0_-8px_30px_var(--color-shadow)]',
+            'select-text',
           )}
         >
           <div
             aria-hidden
             className={classNames(
-              'oak:w-10 oak:h-1 oak:rounded-full oak:bg-cv-line oak:mx-auto',
-              'oak:mb-5',
+              'w-10 h-1 rounded-full bg-cv-line mx-auto',
+              'mb-5',
             )}
           />
-          <div className="oak:max-w-[720px] oak:mx-auto">{ children }</div>
+          <div className="max-w-[720px] mx-auto">{ children }</div>
         </div>
       </div>
     </Website>

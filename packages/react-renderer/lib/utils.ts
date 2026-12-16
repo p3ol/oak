@@ -28,20 +28,20 @@ export const BREAKPOINT_WIDTHS: Record<Breakpoint, number> = {
 
 // Class names must be written in full so that tailwind can find them
 const HIDDEN_CLASSES: Record<Breakpoint, string> = {
-  xs: 'oak:@max-[575.98px]:hidden',
-  sm: 'oak:@min-[576px]:@max-[767.98px]:hidden',
-  md: 'oak:@min-[768px]:@max-[991.98px]:hidden',
-  lg: 'oak:@min-[992px]:@max-[1199.98px]:hidden',
-  xl: 'oak:@min-[1200px]:hidden',
+  xs: '@max-[575.98px]:hidden',
+  sm: '@min-[576px]:@max-[767.98px]:hidden',
+  md: '@min-[768px]:@max-[991.98px]:hidden',
+  lg: '@min-[992px]:@max-[1199.98px]:hidden',
+  xl: '@min-[1200px]:hidden',
 };
 
-// Generated through @source inline() in tailwind.css
+// Generated through @source inline() in theme.css
 const COL_VARIANTS: Record<Breakpoint, string> = {
-  xs: 'oak:',
-  sm: 'oak:@min-[576px]:',
-  md: 'oak:@min-[768px]:',
-  lg: 'oak:@min-[992px]:',
-  xl: 'oak:@min-[1200px]:',
+  xs: '',
+  sm: '@min-[576px]:',
+  md: '@min-[768px]:',
+  lg: '@min-[992px]:',
+  xl: '@min-[1200px]:',
 };
 
 const COL_VALUES = [

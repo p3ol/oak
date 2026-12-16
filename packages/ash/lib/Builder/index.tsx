@@ -147,8 +147,8 @@ export declare interface BuilderProps
    */
   previewSettings?: PreviewSettingObject[];
   /**
-   * Theme of the builder interface. `auto` (default) uses tailwind's dark
-   * mode: a `dark` class (or `data-theme="dark"`) on an ancestor, or the
+   * Theme of the builder interface. `auto` (default) follows a `dark` /
+   * `light` class (or `data-theme` attribute) on an ancestor, or the
    * browser's preference.
    */
   theme?: Theme | 'auto';
@@ -636,11 +636,11 @@ const Builder = ({
           id={id}
           ref={rootRef}
           className={classNames(
-            'oak-ash oak:flex oak:w-full oak:h-full oak:min-h-0',
-            'oak:overflow-hidden oak:bg-ash-muted oak:text-ash-text',
-            // Forced themes, see the `dark` variant in index.css
+            'oak-ash flex w-full h-full min-h-0 font-sans',
+            'overflow-hidden bg-muted text-foreground',
+            // Forced themes, see the interface theme in index.css
             { dark: theme === 'dark', light: theme === 'light' },
-            'oak:relative oak:isolate',
+            'relative isolate',
             className,
           )}
         >
@@ -648,9 +648,9 @@ const Builder = ({
             { header && (
               <div
                 className={classNames(
-                  'oak-ash-sidebar-header oak:flex-none',
+                  'oak-ash-sidebar-header flex-none',
                   headerClassName ??
-                    'oak:px-3 oak:py-3 oak:border-b oak:border-ash-border',
+                    'px-3 py-3 border-b border-border',
                 )}
               >
                 { header }
@@ -659,8 +659,8 @@ const Builder = ({
             <div
               role="tablist"
               className={classNames(
-                'oak:flex oak:items-center oak:gap-1 oak:px-2 oak:h-11',
-                'oak:flex-none oak:border-b oak:border-ash-border',
+                'flex items-center gap-1 px-2 h-11',
+                'flex-none border-b border-border',
               )}
             >
               { panels.map(panel => (
@@ -671,27 +671,27 @@ const Builder = ({
                   aria-selected={leftPanel === panel.id}
                   onClick={() => setLeftPanel(panel.id)}
                   className={classNames(
-                    'oak:px-2.5 oak:py-1 oak:rounded oak:border-0',
-                    'oak:text-[13px] oak:font-medium oak:cursor-pointer',
+                    'px-2.5 py-1 rounded border-0',
+                    'text-[13px] font-medium cursor-pointer',
                     leftPanel === panel.id
-                      ? 'oak:bg-ash-muted oak:text-ash-text'
-                      : 'oak:bg-transparent oak:text-ash-text-muted oak:hover:text-ash-text',
+                      ? 'bg-muted text-foreground'
+                      : 'bg-transparent text-muted-foreground hover:text-foreground',
                   )}
                 >
                   { panel.title }
                 </button>
               )) }
             </div>
-            <div className="oak:flex-auto oak:min-h-0 oak:overflow-auto">
+            <div className="flex-auto min-h-0 overflow-auto">
               { leftPanel === 'layers' ? <Layers /> : <Insert /> }
             </div>
           </Sidebar>
 
-          <main className="oak:relative oak:flex oak:flex-auto oak:min-w-0 oak:h-full">
+          <main className="relative flex flex-auto min-w-0 h-full">
             <div
               className={classNames(
-                'oak:relative oak:isolate oak:flex-auto oak:min-w-0',
-                'oak:h-full',
+                'relative isolate flex-auto min-w-0',
+                'h-full',
               )}
             >
               <Canvas />
@@ -705,7 +705,10 @@ const Builder = ({
 
           <div
             ref={floatingsRef}
-            className="oak-ash-floatings oak:absolute oak:top-0 oak:left-0 oak:z-50"
+            className={classNames(
+              'oak-ash-floatings control-1 absolute top-0 left-0',
+              'z-50',
+            )}
           />
         </div>
       </EditorContext>

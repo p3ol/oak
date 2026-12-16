@@ -24,6 +24,22 @@ An addon to use [CKEditor5](https://ckeditor.com) as an oak field for the React 
 yarn add @oakjs/addon-ckeditor5-react @ckeditor/ckeditor5-react @oakjs/ckeditor5-build-custom
 ```
 
+## Styles
+
+The precompiled stylesheets of `@oakjs/theme` (`dist/ash.min.css` for
+`@oakjs/ash`, `dist/oak.min.css` for `@oakjs/react`) include the field's styles.
+
+Apps using tailwind (v4) can instead add the field's source to their own
+stylesheet, after junipero's theme & the builder's:
+
+```css
+@import "tailwindcss";
+@import "@junipero/react/theme.css";
+@import "@oakjs/react-renderer/theme.css";
+@import "@oakjs/ash/theme.css";
+@import "@oakjs/addon-ckeditor5-react/theme.css";
+```
+
 # Usage
 
 ```jsx
@@ -31,7 +47,6 @@ import { Builder, baseAddon } from '@oakjs/react';
 import { ckeditorFieldAddon } from '@oakjs/addon-ckeditor5-react';
 
 import '@oakjs/theme/dist/oak.min.css';
-import '@oakjs/addon-ckeditor5/dist/oak-addon-ckeditor.min.css';
 
 const myAddon = () => ({
   overrides: [{

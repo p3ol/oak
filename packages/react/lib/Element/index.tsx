@@ -14,8 +14,14 @@ import {
   useCallback,
 } from 'react';
 import {
-  type DroppableRef,
-  type ModalRef,
+  CircleHelp,
+  ClipboardCopy,
+  Copy,
+  Pencil,
+  Settings,
+  X,
+} from 'lucide-react';
+import {
   Draggable,
   Droppable,
   Tooltip,
@@ -35,7 +41,7 @@ import Editable from '../Editable';
 import DynamicComponent from '../DynamicComponent';
 
 export interface ElementRef extends OakRef {
-  innerRef: RefObject<DroppableRef>;
+  innerRef: RefObject<HTMLDivElement>;
 }
 
 export interface ElementProps extends ComponentPropsWithoutRef<any> {
@@ -55,9 +61,8 @@ const Element = ({
   className,
   depth = 0,
 }: ElementProps) => {
-  const innerRef = useRef<DroppableRef>(null);
+  const innerRef = useRef<HTMLDivElement>(null);
   const editableRef = useRef<EditableRef>(null);
-  const modalRef = useRef<ModalRef>(null);
   const [editableOpened, setEditableOpened] = useState(false);
   const [elementCollapsed, setElementCollapsed] = useState(false);
   const { builder, addons } = useBuilder();
@@ -149,6 +154,7 @@ const Element = ({
   return (
     <ElementContext value={getElementContext()}>
       <Droppable
+        asChild
         ref={innerRef}
         onDrop={onDrop_}
         disabled={
@@ -156,6 +162,7 @@ const Element = ({
         }
       >
         <Draggable
+          asChild
           data={element}
           disabled={
             (override?.draggable ?? component?.draggable) === false ||
@@ -164,7 +171,7 @@ const Element = ({
         >
           <div
             className={classNames(
-              'oak element oak:flex-none',
+              'oak element relative flex-none',
               'type-' + (component?.id || 'unknown'),
               className
             )}
@@ -173,33 +180,31 @@ const Element = ({
               ? rendered : component ? (
                 <div
                   className={classNames(
-                    'inner oak:flex oak:gap-2 oak:p-4 oak:items-stretch',
-                    depth % 2 === 0 ? 'even' : 'odd',
-                    { 'oak:cursor-pointer': elementCollapsed },
+                    'inner flex gap-2 p-4 items-stretch min-h-[50px]',
+                    'rounded-[10px] text-foreground',
+                    depth % 2 === 0 ? 'even bg-muted' : 'odd bg-background',
+                    { 'cursor-pointer': elementCollapsed },
                   )}
                   onClick={unfoldBlock}
                 >
-                  <Icon>
+                  <Icon className="text-primary">
                     { typeof component?.icon === 'function'
                       ? component.icon.bind(null, component)
                       : component?.icon}
                   </Icon>
                   <div
                     className={classNames(
-                      'element-info oak:flex-auto oak:flex oak:flex-col',
-                      'oak:gap-2 oak:justify-between'
+                      'element-info flex-auto flex flex-col',
+                      'gap-2 justify-between'
                     )}
                   >
-                    <div className="oak:flex oak:items-center">
-                      <h6 className="junipero oak:inline oak:m-0">
+                    <div className="flex items-center">
+                      <h6 className="inline m-0 text-base font-semibold">
                         <Text>{ component?.name as string }</Text>
                       </h6>
                       { elementCollapsed && (
                         <span
-                          className={classNames(
-                            'junipero extra',
-                            'oak:text-alternate-text-color! oak:ml-1'
-                          )}
+                          className="text-xs text-muted-foreground ml-1"
                         >
                           <Text name="core.components.collapsed">
                             (expand to see inner content)
@@ -208,7 +213,7 @@ const Element = ({
                       )}
                     </div>
                     { !elementCollapsed && rendered && (
-                      <div className="element-content oak:flex-auto">
+                      <div className="element-content flex-auto">
                         { rendered }
                       </div>
                     ) }
@@ -223,13 +228,16 @@ const Element = ({
               ) : (
                 <div
                   className={classNames(
-                    'inner oak:flex oak:gap-2 oak:p-4',
-                    depth % 2 === 0 ? 'even' : 'odd'
+                    'inner flex gap-2 p-4 min-h-[50px] rounded-[10px]',
+                    'text-foreground',
+                    depth % 2 === 0 ? 'even bg-muted' : 'odd bg-background',
                   )}
                 >
-                  <Icon>help_circle</Icon>
+                  <Icon className="text-primary">
+                    <CircleHelp />
+                  </Icon>
                   <div className="element-info">
-                    <h6 className="junipero oak:m-0 oak:mb-2">
+                    <h6 className="m-0 mb-2 text-base font-semibold">
                       <Text name="core.components.unknown">Unknown</Text>
                     </h6>
                     <div className="element-content">
@@ -241,14 +249,16 @@ const Element = ({
 
             <div
               className={classNames(
-                'options oak:flex oak:items-center',
-                { 'oak-has-inner-content': component?.hasCustomInnerContent },
+                'options absolute flex items-center w-auto',
+                component?.hasCustomInnerContent
+                  ? 'oak-has-inner-content bottom-full left-0 z-3'
+                  : 'top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2',
                 { opened: editableOpened }
               )}
             >
               { (override?.removable ?? component?.removable ?? true) && (
                 <Option
-                  option={{ icon: 'close' }}
+                  option={{ icon: <X /> }}
                   className="remove"
                   onClick={onDelete_}
                   name={<Text name="core.tooltips.remove">Remove</Text> }
@@ -256,7 +266,7 @@ const Element = ({
               )}
               { (override?.duplicable ?? component?.duplicable) && (
                 <Option
-                  option={{ icon: 'copy' }}
+                  option={{ icon: <Copy /> }}
                   className="duplicate"
                   onClick={onDuplicate_}
                   name={(
@@ -266,7 +276,7 @@ const Element = ({
               ) }
               { (override?.copyable ?? component?.copyable) && (
                 <Option
-                  option={{ icon: 'copy_file' }}
+                  option={{ icon: <ClipboardCopy /> }}
                   className="copy"
                   onClick={onCopy_}
                   name={<Text name="core.tooltips.copy">Copy</Text>}
@@ -292,12 +302,11 @@ const Element = ({
                   element={element}
                   component={component}
                   ref={editableRef}
-                  modalRef={modalRef}
                   setOpened={setEditableOpened}
                   opened={editableOpened}
                 >
                   <Option
-                    option={{ icon: 'pen' }}
+                    option={{ icon: <Pencil /> }}
                     className="edit"
                     name={<Text name="core.tooltips.edit">Edit</Text>}
                   />
@@ -305,22 +314,20 @@ const Element = ({
               ) }
             </div>
             { builder.options.debug && (
-              <Tooltip
-                className="extra"
+              <Tooltip.Simple
                 text="Print debug in console"
-                placement="left"
+                side="left"
               >
                 <span
-                  className="debug oak:cursor-pointer"
+                  className={classNames(
+                    'debug absolute bottom-[5px] right-[5px] z-10',
+                    'cursor-pointer',
+                  )}
                   onClick={onPrintDebug}
                 >
-                  <Icon
-                    className="oak:text-sm! oak:text-alternate-text-color!"
-                  >
-                    settings
-                  </Icon>
+                  <Settings className="size-3.5 text-muted-foreground" />
                 </span>
-              </Tooltip>
+              </Tooltip.Simple>
             ) }
           </div>
         </Draggable>

@@ -59,7 +59,7 @@ const Form = ({
   editableRef,
   ...rest
 }: FormProps) => {
-  const { builder } = useBuilder();
+  const { builder, editableType } = useBuilder();
   const overrides = builder.getOverride('component', element.type);
   const deserialize = (overrides as ComponentOverride)?.deserialize ||
     component?.deserialize ||
@@ -228,8 +228,8 @@ const Form = ({
       >
         <div
           className={classNames(
-            'form-title junipero oak:flex oak:py-2 oak:px-5 oak:sticky',
-            'oak:top-0 oak:z-10',
+            'form-title flex py-2 px-5 sticky top-0 z-10 text-sm',
+            'bg-primary text-primary-foreground',
           )}
         >
           { component.settings?.title ? (
@@ -240,19 +240,27 @@ const Form = ({
             </Text>
           ) }
         </div>
-        <Tabs
+        <Tabs.Root
+          className={classNames(
+            'gap-0! [&>[data-slot=tabs-list]]:px-5',
+            '[&>[data-slot=tabs-list]]:overflow-x-auto',
+            '[&>[data-slot=tabs-list]]:overflow-y-hidden',
+          )}
           tabs={computeTabs()}
         />
         <div
           className={classNames(
-            'buttons oak:flex oak:items-center oak:justify-end oak:gap-2',
-            'oak:p-5 oak:z-20',
+            'buttons flex items-center justify-end gap-2',
+            'p-5 z-20',
+            editableType === 'modal' && (
+              'sticky bottom-0 bg-popover border-t border-border'
+            ),
           )}
         >
-          <Button type="button" className="subtle" onClick={onCancel_}>
+          <Button variant="ghost" onClick={onCancel_}>
             <Text name="core.settings.cancel">Cancel</Text>
           </Button>
-          <Button type="button" className="primary" onClick={onSave_}>
+          <Button onClick={onSave_}>
             <Text name="core.settings.save">Save</Text>
           </Button>
         </div>

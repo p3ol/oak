@@ -1,4 +1,5 @@
 import type {
+  FieldContent,
   SettingOverride,
   ComponentObject,
   ComponentSettingsFieldObject,
@@ -8,18 +9,11 @@ import type {
   FieldOverrideObject,
 } from '@oakjs/core';
 import { type ComponentPropsWithoutRef, useMemo } from 'react';
-import {
-  type FieldContent,
-  Abstract,
-  FieldControl,
-  Label,
-  Tooltip,
-  classNames,
-} from '@junipero/react';
+import { Field as JuniperoField, Tooltip, classNames } from '@junipero/react';
+import { Info } from 'lucide-react';
 
 import { useBuilder } from '../hooks';
 import Text from '../Text';
-import Icon from '../Icon';
 import Field from './Field';
 
 export interface SettingProps extends ComponentPropsWithoutRef<any> {
@@ -70,57 +64,46 @@ const Setting = ({
   }
 
   return (
-    <div className="field oak:px-4">
-      <FieldControl>
+    <div className="field px-4">
+      <JuniperoField.Root>
         { (override?.label || setting.label) && (
-          <Label
-            className="oak:flex oak:items-center oak:gap-2 oak:pt-0!"
-          >
+          <JuniperoField.Label>
             <Text>{ (override?.label || setting.label) as string }</Text>
             { (override?.info || setting.info) && (
-              <Tooltip
+              <Tooltip.Simple
                 container={floatingsRef?.current}
                 text={
                   <Text>{ (override?.info || setting.info) as string }</Text>
                 }
               >
-                <Icon className="oak:text-[18px]!">
-                  info_circle
-                </Icon>
-              </Tooltip>
+                <Info className="size-4 text-muted-foreground" />
+              </Tooltip.Simple>
             ) }
-          </Label>
+          </JuniperoField.Label>
         ) }
         { hasSubfields ? (
           <div
             className={classNames(
-              'sub-fields oak:grid oak:grid-cols-2 oak:gap-2',
+              'sub-fields grid grid-cols-2 gap-2',
             )}
           >
             { (override?.fields || setting.fields).map((f, n) => (
-              <div className="field oak:min-w-0" key={n}>
-                <FieldControl>
+              <div className="field min-w-0" key={n}>
+                <JuniperoField.Root>
                   { f.label && (
-                    <Label
-                      className={classNames(
-                        'field-label oak:flex oak:items-center',
-                        'oak:gap-1'
-                      )}
-                    >
+                    <JuniperoField.Label className="field-label text-xs!">
                       <Text>{ f.label as string }</Text>
                       { f.info && (
-                        <Tooltip
+                        <Tooltip.Simple
                           container={floatingsRef?.current}
                           text={
                             <Text>{ f.info as string }</Text>
                           }
                         >
-                          <Icon className="oak:text-[14px]!">
-                            info_circle
-                          </Icon>
-                        </Tooltip>
+                          <Info className="size-3.5 text-muted-foreground" />
+                        </Tooltip.Simple>
                       ) }
-                    </Label>
+                    </JuniperoField.Label>
                   ) }
                   <Field
                     setting={f}
@@ -129,7 +112,7 @@ const Setting = ({
                     onChange={onSettingChange}
                     onCustomChange={onSettingCustomChange}
                   />
-                </FieldControl>
+                </JuniperoField.Root>
               </div>
             )) }
           </div>
@@ -143,11 +126,11 @@ const Setting = ({
           />
         ) }
         { (override?.description || setting.description) && (
-          <Abstract className="secondary">
+          <JuniperoField.Description>
             <Text>{ override?.description || setting.description }</Text>
-          </Abstract>
+          </JuniperoField.Description>
         ) }
-      </FieldControl>
+      </JuniperoField.Root>
     </div>
   );
 };

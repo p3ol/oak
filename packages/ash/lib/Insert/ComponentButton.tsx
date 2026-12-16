@@ -25,6 +25,7 @@ const ComponentButton = ({
 
   return (
     <Draggable
+      asChild
       data={{
         [DRAG_DATA_KEY]: { type: 'component', componentId: component.id },
       }}
@@ -37,21 +38,21 @@ const ComponentButton = ({
         type="button"
         onClick={() => onClick(component)}
         className={classNames(
-          'oak:flex oak:items-center oak:rounded-md oak:border',
-          'oak:border-ash-border oak:bg-ash-surface oak:cursor-grab oak:text-ash-text',
-          'oak:text-xs oak:hover:border-velvet oak:hover:text-velvet',
-          'oak:transition-colors oak:min-w-0',
+          'flex items-center rounded-md border',
+          'border-border bg-background cursor-grab text-foreground',
+          'text-xs hover:border-input hover:bg-accent',
+          'transition-colors min-w-0',
           compact
-            ? 'oak:gap-2 oak:h-9 oak:px-2'
-            : 'oak:flex-col oak:justify-center oak:gap-1 oak:h-16 oak:px-2',
+            ? 'gap-2 h-9 px-2'
+            : 'flex-col justify-center gap-1 h-16 px-2',
         )}
       >
-        <Icon className={compact ? 'oak:text-lg!' : 'oak:text-2xl!'}>
+        <Icon className={compact ? 'size-4' : 'size-6'}>
           { typeof component.icon === 'function'
             ? (component.icon as any).bind(null, component)
             : component.icon }
         </Icon>
-        <span className="oak:truncate oak:max-w-full">
+        <span className="truncate max-w-full">
           <Text>{ component.name }</Text>
         </span>
       </button>

@@ -8,10 +8,10 @@ import {
   useState,
 } from 'react';
 import { classNames } from '@junipero/react';
+import { ChevronRight } from 'lucide-react';
 
 import type { SettingProps } from './Setting';
 import { useBuilder } from '../hooks';
-import ChevronIcon from '../Icon/ChevronIcon';
 import Text from '../Text';
 import Tab, { type TabProps } from './Tab';
 
@@ -53,7 +53,7 @@ const SettingsGroup = ({
     // index.css): scroll the toggle below them instead of under them
     const titles = toggle
       .closest('.oak-ash-tabs:not(.oak-ash-subtabs)')
-      ?.querySelector<HTMLElement>(':scope > .titles');
+      ?.querySelector<HTMLElement>(':scope > [data-slot=tabs-list]');
     toggle.style.scrollMarginTop = `${titles?.offsetHeight || 0}px`;
     toggle.scrollIntoView({ behavior: 'smooth' });
   }, [open]);
@@ -83,28 +83,34 @@ const SettingsGroup = ({
   }
 
   return (
-    <div className="fields-group oak:flex oak:flex-col oak:gap-4">
+    <div className="fields-group flex flex-col gap-4">
       <div
         ref={toggleRef}
         role="button"
         tabIndex={0}
         aria-expanded={open}
         className={classNames(
-          'fields-group-toggle oak:flex oak:items-center oak:gap-2',
-          'oak:cursor-pointer oak:py-2 oak:px-4 oak:select-none',
-          'oak:bg-ash-surface oak:text-sm',
-          'oak:font-medium',
-          { open, 'oak:border-y oak:border-ash-border': bordered }
+          'fields-group-toggle flex items-center gap-2',
+          'cursor-pointer py-2 px-4 select-none',
+          'bg-background text-sm',
+          'font-medium',
+          { open, 'border-y border-border': bordered }
         )}
         onClick={toggle}
         onKeyDown={onToggleKeyDown}
       >
-        <ChevronIcon open={open} className="oak:text-ash-text-muted" />
+        <ChevronRight
+          className={classNames(
+            'size-3 flex-none text-muted-foreground transition-transform',
+            'duration-100',
+            { 'rotate-90': open },
+          )}
+        />
         <Text>{ setting.label }</Text>
       </div>
       { open && (
         <Tab
-          className={classNames('oak:max-h-none!', contentClassName)}
+          className={classNames('max-h-none!', contentClassName)}
           tab={setting}
           component={component}
           element={element}

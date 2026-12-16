@@ -1,0 +1,211 @@
+/*
+ * Tailwind source for @oakjs/ash. Import it after tailwind & junipero:
+ *
+ *   @import "tailwindcss";
+ *   @import "@junipero/react/theme.css";
+ *   @import "@oakjs/react-renderer/theme.css";
+ *   @import "@oakjs/ash/theme.css";
+ *
+ * Apps without tailwind can use @oakjs/theme's precompiled `ash.min.css`
+ */
+
+@source "./";
+
+/*
+ * Theme tokens. `inline` makes utilities reference the variables directly, so
+ * that they can change at runtime (light/dark).
+ * - junipero's colors (background, muted-foreground, ring...) come from its
+ *   theme
+ * - ash-*: builder interface
+ * - cv-*: canvas & everything previewed inside it
+ */
+@theme inline {
+  --color-ash-accent: var(--ash-accent);
+  --color-ash-accent-foreground: var(--ash-accent-foreground);
+  --color-ash-collaborator-foreground: var(--ash-collaborator-foreground);
+
+  --color-cv-bg: var(--ash-canvas-bg);
+  --color-cv-label: var(--ash-canvas-label);
+  --color-cv-page: var(--ash-page-bg);
+  --color-cv-placeholder: var(--ash-canvas-placeholder);
+  --color-cv-site: var(--ash-site-bg);
+  --color-cv-border: var(--ash-site-border);
+  --color-cv-line: var(--ash-site-line);
+  --color-cv-strong: var(--ash-site-strong);
+  --color-cv-media: var(--ash-site-media);
+  --color-cv-backdrop: var(--ash-site-backdrop);
+}
+
+@layer base {
+  /*
+   * The primary color (buttons, active states, selection & drop
+   * indicators...) can be changed with a single variable:
+   *
+   *   .oak-ash { --color-primary: #E11D48; }
+   */
+  .oak-ash {
+    --color-primary: #3d63dd;
+    --color-primary-hover: color-mix(in oklab, var(--color-primary), #000 12%);
+    --color-primary-foreground: #fff;
+    --ash-accent: var(--color-primary);
+    --ash-accent-foreground: var(--color-primary-foreground);
+    --ash-collaborator-foreground: #0a0a0a;
+  }
+
+  /*
+   * Interface theme. Junipero is light by default, and follows the closest
+   * `light` / `dark` class (or `data-theme` attribute). With the `auto` theme,
+   * the builder also follows the browser's preference & bootstrap's
+   * `data-bs-theme` attribute.
+   */
+  .oak-ash:where(
+    :is([data-bs-theme="dark"], [data-bs-theme="dark"] *):not(.light)
+  ) {
+    color-scheme: dark;
+    --color-background: #0a0a0a;
+    --color-foreground: #ededed;
+    --color-card: #111;
+    --color-card-foreground: #ededed;
+    --color-popover: #161616;
+    --color-popover-foreground: #ededed;
+    --color-secondary: #1f1f1f;
+    --color-secondary-hover: #262626;
+    --color-secondary-foreground: #ededed;
+    --color-muted: #1a1a1a;
+    --color-muted-foreground: #a1a1a1;
+    --color-accent: #262626;
+    --color-accent-foreground: #ededed;
+    --color-border: #262626;
+    --color-input: #6e6e6e;
+    --color-ring: #fff;
+    --color-destructive: #c0352c;
+    --color-destructive-hover: #a82d25;
+    --color-destructive-foreground: #fff;
+    --color-danger: #ef6f66;
+    --color-danger-subtle: #2e1210;
+    --color-danger-border: #7a2a24;
+    --color-success: #5fc28f;
+    --color-success-subtle: #0e2419;
+    --color-success-border: #1d5a3c;
+    --color-warning: #f2b548;
+    --color-warning-subtle: #2a1f0a;
+    --color-warning-border: #6b4c12;
+    --color-info: #6fa8ff;
+    --color-info-subtle: #0d1b33;
+    --color-info-border: #24467d;
+    --color-overlay: #000000b3;
+    --color-shadow: #000c;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .oak-ash:not(
+      .light,
+      :is(
+        .dark, [data-theme="dark"], [data-bs-theme="dark"],
+        .light, [data-theme="light"], [data-bs-theme="light"]
+      ) .oak-ash
+    ) {
+      color-scheme: dark;
+      --color-background: #0a0a0a;
+      --color-foreground: #ededed;
+      --color-card: #111;
+      --color-card-foreground: #ededed;
+      --color-popover: #161616;
+      --color-popover-foreground: #ededed;
+      --color-secondary: #1f1f1f;
+      --color-secondary-hover: #262626;
+      --color-secondary-foreground: #ededed;
+      --color-muted: #1a1a1a;
+      --color-muted-foreground: #a1a1a1;
+      --color-accent: #262626;
+      --color-accent-foreground: #ededed;
+      --color-border: #262626;
+      --color-input: #6e6e6e;
+      --color-ring: #fff;
+      --color-destructive: #c0352c;
+      --color-destructive-hover: #a82d25;
+      --color-destructive-foreground: #fff;
+      --color-danger: #ef6f66;
+      --color-danger-subtle: #2e1210;
+      --color-danger-border: #7a2a24;
+      --color-success: #5fc28f;
+      --color-success-subtle: #0e2419;
+      --color-success-border: #1d5a3c;
+      --color-warning: #f2b548;
+      --color-warning-subtle: #2a1f0a;
+      --color-warning-border: #6b4c12;
+      --color-info: #6fa8ff;
+      --color-info-subtle: #0d1b33;
+      --color-info-border: #24467d;
+      --color-overlay: #000000b3;
+      --color-shadow: #000c;
+    }
+  }
+
+  .oak-ash.light {
+    color-scheme: light;
+  }
+
+  .oak-ash.dark {
+    color-scheme: dark;
+  }
+
+  /*
+   * Text baseline, so that the builder doesn't inherit the app's (e.g. a
+   * `body { line-height: 32px }` would make every sidebar row taller)
+   */
+  .oak-ash {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  /* Canvas (themed independently from the interface) */
+  .oak-ash-canvas {
+    --ash-canvas-bg: #f2f2f2;
+    --ash-canvas-dots: #c7c7c7;
+    --ash-canvas-label: #5c5c5c;
+    --ash-canvas-placeholder: #c7c7c7;
+    --ash-page-bg: #fff;
+    --ash-page-text: #111;
+    --ash-site-bg: #fff;
+    --ash-site-border: #e3e3e3;
+    --ash-site-line: #e3e3e3;
+    --ash-site-strong: #3a3a3a;
+    --ash-site-media: #f2f2f2;
+    --ash-site-backdrop: #0a0a0a66;
+  }
+
+  .oak-ash-canvas.oak-ash-canvas-dark {
+    --ash-canvas-bg: #0a0a0a;
+    --ash-canvas-dots: #333;
+    --ash-canvas-label: #a1a1a1;
+    --ash-canvas-placeholder: #3a3a3a;
+    --ash-page-bg: #111;
+    --ash-page-text: #ededed;
+    --ash-site-bg: #111;
+    --ash-site-border: #262626;
+    --ash-site-line: #262626;
+    --ash-site-strong: #c7c7c7;
+    --ash-site-media: #1f1f1f;
+    --ash-site-backdrop: #000000b3;
+  }
+
+  .oak-ash-page {
+    color: var(--ash-page-text);
+    font-size: 16px;
+    line-height: normal;
+    /* Hosts should set their website fonts through the `pageClassName` prop */
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  /*
+   * Links are disabled in the canvas (`href` removed by sanitizeHTML, see
+   * utils.ts) but must still look like links: browsers only style links
+   * having an `href`
+   */
+  .oak-ash-page a[role="link"]:not([href]) {
+    color: LinkText;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}

@@ -1,0 +1,58 @@
+@layer base {
+  /*
+   * The page displayed in the canvas must look like the final page: the
+   * canvas is a junipero component, so junipero's reset (scoped to its
+   * components & their content) is undone for the page, except for the
+   * junipero components it renders.
+   */
+  .oak-ash-page :where(*:not(.oak-ash-page [data-slot], .oak-ash-page [data-slot] *)),
+  .oak-ash-page :where(*:not(.oak-ash-page [data-slot], .oak-ash-page [data-slot] *))::before,
+  .oak-ash-page :where(*:not(.oak-ash-page [data-slot], .oak-ash-page [data-slot] *))::after {
+    box-sizing: revert;
+    border: revert;
+    margin: revert;
+    padding: revert;
+  }
+
+  .oak-ash-page :where(h1, h2, h3, h4, h5, h6):where(:not(.oak-ash-page [data-slot] *)) {
+    font-size: revert;
+    font-weight: revert;
+  }
+
+  .oak-ash-page :where(a):where(:not(.oak-ash-page [data-slot] *)) {
+    color: revert;
+    text-decoration: revert;
+  }
+
+  .oak-ash-page :where(ol, ul, menu):where(:not(.oak-ash-page [data-slot] *)) {
+    list-style: revert;
+  }
+
+  .oak-ash-page :where(table):where(:not(.oak-ash-page [data-slot] *)) {
+    text-indent: revert;
+    border-collapse: revert;
+  }
+
+  .oak-ash-page :where(img, svg, video, canvas):where(:not(.oak-ash-page [data-slot], .oak-ash-page [data-slot] *)) {
+    vertical-align: revert;
+    display: revert;
+  }
+
+  .oak-ash-page :where(button, input, select, textarea):where(:not(.oak-ash-page [data-slot], .oak-ash-page [data-slot] *)) {
+    font: revert;
+    font-feature-settings: revert;
+    font-variation-settings: revert;
+    letter-spacing: revert;
+    color: revert;
+    opacity: revert;
+    background-color: revert;
+    border-radius: revert;
+    appearance: revert;
+    resize: revert;
+  }
+
+  .oak-ash-page :where(*:not(.oak-ash-page [data-slot], .oak-ash-page [data-slot] *))::placeholder {
+    opacity: revert;
+    color: revert;
+  }
+}

@@ -17,7 +17,8 @@ import { RichTextExtension } from '@lexical/rich-text';
 import { ListItemNode, ListNode } from '@lexical/list';
 import { AutoLinkNode, LinkNode } from '@lexical/link';
 import { TableCellNode, TableNode, TableRowNode } from '@lexical/table';
-import { type FieldContent, classNames } from '@junipero/react';
+import type { FieldContent } from '@oakjs/core';
+import { classNames } from '@junipero/react';
 
 import type {
   FieldOptions,
@@ -129,11 +130,24 @@ const LexicalField = ({
       <div
         { ...rest }
         ref={containerRef}
-        className={classNames('oak-lexical-field', className)}
+        className={classNames(
+          'oak-lexical-field relative rounded-md border border-input',
+          'bg-background text-foreground transition-[outline-color]',
+          'has-[.oak-lexical-editor:focus]:outline-2',
+          'has-[.oak-lexical-editor:focus]:-outline-offset-1',
+          'has-[.oak-lexical-editor:focus]:outline-ring',
+          className,
+        )}
       >
         <LexicalExtensionComposer extension={extension} contentEditable={null}>
           <Toolbar items={toolbar} fontSizes={fontSizes} />
-          <ContentEditable className="oak-lexical-editor" />
+          <ContentEditable
+            className={classNames(
+              'oak-lexical-editor min-h-37.5 rounded-b-[5px] px-3 py-2.5',
+              'text-base leading-normal text-foreground outline-none',
+              'wrap-break-word',
+            )}
+          />
           <HistoryPlugin />
           <ListPlugin />
           <LinkPlugin />

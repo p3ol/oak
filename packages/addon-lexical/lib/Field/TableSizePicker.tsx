@@ -57,11 +57,15 @@ const TableSizePicker = ({ max = 6, onSelect }: TableSizePickerProps) => {
   ).replace('{rows}', String(rows)).replace('{columns}', String(columns));
 
   return (
-    <li className="oak-lexical-table-picker">
+    <div
+      className={classNames(
+        'oak-lexical-table-picker flex flex-col items-center gap-1.5 p-1.5',
+      )}
+    >
       <div
         ref={gridRef}
         role="grid"
-        className="oak-lexical-table-grid"
+        className="oak-lexical-table-grid grid gap-0.75"
         style={{ gridTemplateColumns: `repeat(${max}, auto)` }}
         onKeyDown={onKeyDown}
       >
@@ -73,9 +77,14 @@ const TableSizePicker = ({ max = 6, onSelect }: TableSizePickerProps) => {
             data-columns={columns}
             aria-label={label(rows, columns)}
             tabIndex={rows === size.rows && columns === size.columns ? 0 : -1}
-            className={classNames('oak-lexical-table-cell', {
-              active: rows <= size.rows && columns <= size.columns,
-            })}
+            className={classNames(
+              'oak-lexical-table-cell size-5 rounded-sm border cursor-pointer',
+              'transition-colors outline-none focus-visible:outline-2',
+              'focus-visible:outline-offset-1 focus-visible:outline-ring',
+              rows <= size.rows && columns <= size.columns
+                ? 'border-ring bg-accent'
+                : 'border-input bg-background',
+            )}
             onMouseEnter={() => setSize({ rows, columns })}
             onFocus={() => setSize({ rows, columns })}
             onMouseDown={(e: MouseEvent) => e.preventDefault()}
@@ -83,10 +92,13 @@ const TableSizePicker = ({ max = 6, onSelect }: TableSizePickerProps) => {
           />
         ))) }
       </div>
-      <div className="oak-lexical-table-size" aria-live="polite">
+      <div
+        className="oak-lexical-table-size text-small text-muted-foreground"
+        aria-live="polite"
+      >
         { label(size.rows, size.columns) }
       </div>
-    </li>
+    </div>
   );
 };
 

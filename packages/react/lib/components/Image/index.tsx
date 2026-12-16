@@ -23,18 +23,21 @@ const Image = ({
   return (
     <div
       className={classNames(
-        'image-component oak:flex oak:items-center oak:gap-4',
+        'image-component flex items-center gap-4',
         className
       )}
     >
       <div
-        className="preview oak:bg-inner-background-color"
+        className={classNames(
+          'preview size-[70px] rounded-[5px] bg-background bg-cover',
+          'bg-center bg-no-repeat',
+        )}
         style={{
           backgroundImage: element.url ? `url('${element.url}')` : null,
         }}
       />
       <div className="info">
-        <div className="junipero name">{ getName() }</div>
+        <div className="name text-sm">{ getName() }</div>
       </div>
     </div>
   );

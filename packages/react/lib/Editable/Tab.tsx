@@ -5,6 +5,7 @@ import {
   useMemo,
 } from 'react';
 import type {
+  FieldContent,
   ComponentObject,
   ComponentSettingsTabObject,
   ComponentSettingsFieldObject,
@@ -15,7 +16,7 @@ import type {
   FieldObject,
   FieldOverrideObject,
 } from '@oakjs/core';
-import { type FieldContent, cloneDeep, classNames, Tabs } from '@junipero/react';
+import { cloneDeep, classNames, Tabs } from '@junipero/react';
 
 import type { EditableRef } from './index';
 import Setting from './Setting';
@@ -74,10 +75,10 @@ const Tab = ({
     <div
       { ...rest }
       className={classNames(
-        'fields oak:py-2 oak:flex oak:flex-col oak:gap-4',
+        'fields py-2 flex flex-col gap-4',
         {
-          'oak:max-h-[500px] oak:overflow-y-auto': editableType !== 'modal',
-          'oak:pt-px': subtabs?.length > 0,
+          'max-h-[500px] overflow-y-auto': editableType !== 'modal',
+          'pt-px': subtabs?.length > 0,
         },
         className,
       )}
@@ -126,7 +127,12 @@ const Tab = ({
           )
         ) }
       { subtabs && (
-        <Tabs
+        <Tabs.Root
+          className={classNames(
+            '[&>[data-slot=tabs-list]]:px-5',
+            '[&>[data-slot=tabs-list]]:overflow-x-auto',
+            '[&>[data-slot=tabs-list]]:overflow-y-hidden',
+          )}
           tabs={subtabs.map(subtab => ({
             title: <Text>{subtab.title}</Text>,
             content: (

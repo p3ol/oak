@@ -106,20 +106,21 @@ const Row = ({
             className,
           )}
         >
-          <Droppable onDrop={onDropElement.bind(null, 'before')}>
+          <Droppable asChild onDrop={onDropElement.bind(null, 'before')}>
             <div className="drop-zone before" />
           </Droppable>
           <div
             className={classNames(
-              'row-content oak:flex oak:flex-wrap oak:w-full oak:gap-2',
+              'row-content flex flex-wrap w-full gap-2',
+              '[--col-gap:calc(var(--spacing)*2)]',
               element.settings?.flexDirection &&
-              'oak:flex-' + element.settings.flexDirection,
+              'flex-' + element.settings.flexDirection,
               element.settings?.alignItems
-                ? 'oak:items-' + element.settings.alignItems
+                ? 'items-' + element.settings.alignItems
                 : /col/.test(element.settings?.flexDirection)
-                  ? 'oak:items-stretch' : 'oak:items-start',
+                  ? 'items-stretch' : 'items-start',
               element.settings?.justifyContent &&
-              'oak:justify-' + element.settings.justifyContent,
+              'justify-' + element.settings.justifyContent,
             )}
           >
             { element?.cols?.map((col: ElementObject, i: Key) => (
@@ -135,7 +136,7 @@ const Row = ({
               />
             )) }
           </div>
-          <Droppable onDrop={onDropElement.bind(null, 'after')}>
+          <Droppable asChild onDrop={onDropElement.bind(null, 'after')}>
             <div className="drop-zone after" />
           </Droppable>
         </div>

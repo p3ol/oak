@@ -1,0 +1,11 @@
+/* Precompiled stylesheet of @oakjs/react, for apps without tailwind */
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "@junipero/react/theme.css";
+@import "@junipero/theme/lib/reset.css";
+@import "@oakjs/react/theme.css";
+@import "@oakjs/addon-lexical/theme.css";
+@import "@oakjs/addon-remirror/theme.css";
+@import "@oakjs/addon-ckeditor5-react/theme.css";

@@ -18,6 +18,7 @@ import type { ClassicEditor } from '../Editor';
 import type { CollaborationFieldOptions } from './types';
 import { getOffset, restoreSelection, saveSelection } from './selection';
 import { measureSelection } from './measure';
+import { positionDropdownPanels } from './panels';
 import Cursors, { type FieldCursorItem } from './Cursors';
 
 export interface CKEditorFieldProps extends ComponentPropsWithoutRef<any> {
@@ -175,6 +176,10 @@ const CKEditorField = ({
         observer.disconnect();
         editable.removeEventListener('scroll', relayout);
       });
+    }
+
+    if (ed.ui.element) {
+      ed.on('destroy', positionDropdownPanels(ed.ui.element));
     }
 
     relayout();

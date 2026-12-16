@@ -8,7 +8,7 @@ const Row = ({ element, attributes, renderContainer }: RendererComponentProps) =
   return (
     <div
       { ...mergeAttributes(attributes, {
-        className: 'oak:flex oak:flex-wrap oak:w-full',
+        className: 'flex flex-wrap w-full',
         style: {
           flexDirection: direction,
           justifyContent: element.settings?.justifyContent,

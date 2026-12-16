@@ -1,6 +1,7 @@
 import { type Key, useCallback, useMemo } from 'react';
 import type {
   ComponentSettingsFieldObject,
+  FieldContent,
   ElementObject,
   FieldObject,
   FieldOverride,
@@ -8,10 +9,8 @@ import type {
   SettingOverride,
 } from '@oakjs/core';
 import {
-  type FieldContent,
-  FieldControl,
-  Label,
-  Tabs,
+  type TextFieldValue,
+  Field,
   TextField,
   classNames,
   cloneDeep,
@@ -24,12 +23,13 @@ import { PAGE_COMPONENT } from '../previews';
 import { getFieldPriority, sortFields, withOverrideFields } from './fields';
 import Setting from './Setting';
 import SettingsGroup from './SettingsGroup';
+import PropertiesTabs from './PropertiesTabs';
 
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
   <h4
     className={classNames(
-      'oak:m-0 oak:px-4 oak:text-[11px] oak:uppercase oak:tracking-wide',
-      'oak:text-ash-text-muted oak:font-medium',
+      'm-0 px-4 text-[11px] uppercase tracking-wide',
+      'text-muted-foreground font-medium',
     )}
   >
     { children }
@@ -39,7 +39,7 @@ const SectionTitle = ({ children }: { children: React.ReactNode }) => (
 /**
  * Background of the page settings groups' content, when open
  */
-const GROUP_CONTENT_CLASS_NAME = 'oak:bg-seashell oak:dark:bg-onyx';
+const GROUP_CONTENT_CLASS_NAME = 'bg-background';
 
 export const DEFAULT_PAGE_PRESETS: PagePreset[] = [
   { id: 'desktop', name: t => t('ash.page.presets.desktop', 'Desktop'), width: 1280 },
@@ -206,8 +206,8 @@ const PageProperties = ({
     );
   });
 
-  const onWidthChange = (field: FieldContent) => {
-    const width = parseInt(field.value, 10);
+  const onWidthChange = (value: TextFieldValue) => {
+    const width = parseInt(String(value), 10);
 
     if (Number.isFinite(width) && width >= 200 && width <= 4000) {
       setPageWidth(width);
@@ -215,17 +215,17 @@ const PageProperties = ({
   };
 
   return (
-    <div className="oak:flex oak:flex-col oak:min-h-0 oak:flex-auto">
+    <div className="flex flex-col min-h-0 flex-auto">
       <div
         className={classNames(
-          'oak:flex-none oak:px-4 oak:py-3 oak:border-b oak:border-ash-border',
+          'flex-none px-4 py-3 border-b border-border',
         )}
       >
-        <h3 className="oak:m-0 oak:text-sm oak:font-semibold oak:text-ash-text">
+        <h3 className="m-0 text-sm font-semibold text-foreground">
           { pageTitle ?? <Text name="ash.page.title">Page</Text> }
         </h3>
         { pageDescription !== null && (
-          <p className="oak:m-0 oak:mt-1 oak:text-xs oak:text-ash-text-muted">
+          <p className="m-0 mt-1 text-xs text-muted-foreground">
             { pageDescription ?? (
               <>
                 { tree.nodes.size }{ ' ' }
@@ -235,20 +235,19 @@ const PageProperties = ({
           </p>
         ) }
       </div>
-      <div className="oak-ash-page-properties oak:flex-auto oak:min-h-0 oak:overflow-y-auto">
+      <div className="oak-ash-page-properties flex-auto min-h-0 overflow-y-auto">
         { tabs.length > 0 ? (
           <div
             className={classNames(
-              'oak-ash-page-settings oak:border-b oak:border-ash-border',
+              'oak-ash-page-settings border-b border-border',
             )}
           >
-            <Tabs
-              className="oak-ash-tabs"
+            <PropertiesTabs
               tabs={[
                 ...fields.length > 0 ? [{
                   title: <Text name="ash.page.settings">Settings</Text>,
                   content: (
-                    <div className="oak:flex oak:flex-col oak:gap-4 oak:py-4">
+                    <div className="flex flex-col gap-4 py-4">
                       { renderSettings(fields) }
                     </div>
                   ),
@@ -258,7 +257,7 @@ const PageProperties = ({
                   content: (
                     <div
                       key={(tab.key || i) as Key}
-                      className="oak:flex oak:flex-col oak:gap-4 oak:py-4"
+                      className="flex flex-col gap-4 py-4"
                     >
                       { renderSettings(sortFields(
                         builder,
@@ -274,8 +273,8 @@ const PageProperties = ({
         ) : fields.length > 0 && (
           <div
             className={classNames(
-              'oak-ash-page-settings oak:flex oak:flex-col oak:gap-4 oak:py-4',
-              'oak:border-b oak:border-ash-border',
+              'oak-ash-page-settings flex flex-col gap-4 py-4',
+              'border-b border-border',
             )}
           >
             <SectionTitle>
@@ -284,7 +283,7 @@ const PageProperties = ({
             { renderSettings(fields) }
           </div>
         ) }
-        <div className="oak:flex oak:flex-col oak:gap-4 oak:py-4">
+        <div className="flex flex-col gap-4 py-4">
           <SectionTitle>
             <Text name="ash.preview.title">Preview</Text>
           </SectionTitle>
@@ -292,20 +291,20 @@ const PageProperties = ({
             <div
               className={classNames(
                 'oak-ash-preview-settings oak-ash-preview-settings-above',
-                'oak:flex oak:flex-col oak:gap-4',
+                'flex flex-col gap-4',
               )}
             >
               { renderSettings(previewSettingsAbove, { preview: true }) }
             </div>
           ) }
-          <div className="oak:flex oak:flex-col oak:gap-4 oak:px-4">
+          <div className="flex flex-col gap-4 px-4">
             { previewModes.length > 1 && (
               <div className="field">
-                <FieldControl>
-                  <Label className="oak:pt-0!">
+                <Field.Root>
+                  <Field.Label>
                     <Text name="ash.preview.mode">Display</Text>
-                  </Label>
-                  <div className="oak:grid oak:grid-cols-2 oak:gap-2">
+                  </Field.Label>
+                  <div className="grid grid-cols-2 gap-2">
                     { previewModes.map(mode => (
                       <button
                         key={mode.id}
@@ -313,83 +312,83 @@ const PageProperties = ({
                         aria-pressed={previewMode.id === mode.id}
                         onClick={() => setPreviewMode(mode.id)}
                         className={classNames(
-                          'oak:flex oak:items-center oak:gap-2 oak:px-3 oak:py-2',
-                          'oak:rounded oak:border oak:cursor-pointer oak:text-left',
-                          'oak:text-xs',
+                          'flex items-center gap-2 px-3 py-2',
+                          'rounded border cursor-pointer text-left',
+                          'text-xs',
                           previewMode.id === mode.id
-                            ? 'oak:border-velvet oak:bg-ash-accent-soft ' +
-                            'oak:text-velvet'
-                            : 'oak:border-ash-border oak:bg-ash-surface oak:text-ash-text ' +
-                            'oak:hover:border-ash-text-muted',
+                            ? 'border-ring bg-accent ' +
+                            'text-accent-foreground'
+                            : 'border-border bg-background text-foreground ' +
+                            'hover:border-muted-foreground',
                         )}
                       >
                         { mode.icon && (
                           <span
                             className={classNames(
-                              'oak:flex-none oak:flex',
+                              'flex-none flex',
                               previewMode.id === mode.id
-                                ? 'oak:text-velvet' : 'oak:text-ash-text-muted',
+                                ? 'text-foreground' : 'text-muted-foreground',
                             )}
                           >
                             { mode.icon }
                           </span>
                         ) }
-                        <span className="oak:min-w-0">
+                        <span className="min-w-0">
                           <Text>{ mode.name }</Text>
                         </span>
                       </button>
                     )) }
                   </div>
-                </FieldControl>
+                </Field.Root>
               </div>
             ) }
             { !pageWidthFixed && (
               <>
                 <div className="field">
-                  <FieldControl>
-                    <Label className="oak:pt-0!">
+                  <Field.Root>
+                    <Field.Label>
                       <Text name="ash.page.preview">Screen size</Text>
-                    </Label>
-                    <div className="oak:grid oak:grid-cols-2 oak:gap-2">
+                    </Field.Label>
+                    <div className="grid grid-cols-2 gap-2">
                       { presets.map(preset => (
                         <button
                           key={preset.id}
                           type="button"
                           onClick={() => setPageWidth(preset.width)}
                           className={classNames(
-                            'oak:flex oak:flex-col oak:items-start oak:gap-0.5',
-                            'oak:px-3 oak:py-2 oak:rounded oak:border oak:cursor-pointer',
-                            'oak:text-left oak:bg-ash-surface',
+                            'flex flex-col items-start gap-0.5',
+                            'px-3 py-2 rounded border cursor-pointer',
+                            'text-left bg-background',
                             pageWidth === preset.width
-                              ? 'oak:border-velvet oak:bg-ash-accent-soft'
-                              : 'oak:border-ash-border oak:hover:border-ash-text-muted',
+                              ? 'border-ring bg-accent'
+                              : 'border-border hover:border-muted-foreground',
                           )}
                         >
-                          <span className="oak:text-sm oak:text-ash-text">
+                          <span className="text-sm text-foreground">
                             <Text>{ preset.name }</Text>
                           </span>
-                          <span className="oak:text-xs oak:text-ash-text-muted">
+                          <span className="text-xs text-muted-foreground">
                             { preset.width }px
                           </span>
                         </button>
                       )) }
                     </div>
-                  </FieldControl>
+                  </Field.Root>
                 </div>
                 <div className="field">
-                  <FieldControl>
-                    <Label className="oak:pt-0!">
+                  <Field.Root>
+                    <Field.Label>
                       <Text name="ash.page.width">Width (px)</Text>
-                    </Label>
-                    <TextField
+                    </Field.Label>
+                    <TextField.Root
                       key={pageWidth}
                       type="number"
-                      value={String(pageWidth)}
-                      onChange={onWidthChange}
+                      defaultValue={pageWidth}
+                      onValueChange={onWidthChange}
                     />
-                  </FieldControl>
+                  </Field.Root>
                 </div>
-                <p className="oak:m-0 oak:text-xs oak:text-ash-text-muted">
+                <p className="m-0 text-xs text-muted-foreground">
                   <Text name="ash.preview.help">
                     Responsive settings are applied based on the page width, so
                     you can check how your content behaves on every screen size.
@@ -402,7 +401,7 @@ const PageProperties = ({
             <div
               className={classNames(
                 'oak-ash-preview-settings oak-ash-preview-settings-below',
-                'oak:flex oak:flex-col oak:gap-4',
+                'flex flex-col gap-4',
               )}
             >
               { renderSettings(previewSettingsBelow, { preview: true }) }

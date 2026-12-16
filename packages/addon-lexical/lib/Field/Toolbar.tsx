@@ -1,4 +1,5 @@
 import { Fragment, useRef } from 'react';
+import { classNames } from '@junipero/react';
 import {
   type ElementFormatType,
   type TextFormatType,
@@ -146,7 +147,15 @@ const Toolbar = ({ items, fontSizes }: ToolbarProps) => {
 
     switch (item) {
       case '|':
-        return <span key={`separator-${i}`} className="oak-lexical-separator" />;
+        return (
+          <span
+            key={`separator-${i}`}
+            className={classNames(
+              'oak-lexical-separator mx-0.75 my-1 w-px self-stretch',
+              'bg-border',
+            )}
+          />
+        );
       case 'undo':
         return (
           <ToolbarButton
@@ -182,7 +191,6 @@ const Toolbar = ({ items, fontSizes }: ToolbarProps) => {
               <MenuItem
                 key={h.value}
                 active={state.block === h.value}
-                className={`oak-lexical-heading-${h.value}`}
                 onClick={() => {
                   setBlock(() => h.value === 'paragraph'
                     ? $createParagraphNode()
@@ -190,7 +198,15 @@ const Toolbar = ({ items, fontSizes }: ToolbarProps) => {
                   headingRef.current?.close();
                 }}
               >
-                { label(`headings.${h.value}`, h.label) }
+                <span
+                  className={classNames({
+                    'text-xl font-semibold': h.value === 'h2',
+                    'text-[17px] font-semibold': h.value === 'h3',
+                    'font-semibold': h.value === 'h4',
+                  })}
+                >
+                  { label(`headings.${h.value}`, h.label) }
+                </span>
               </MenuItem>
             )) }
           </ToolbarDropdown>
@@ -297,11 +313,12 @@ const Toolbar = ({ items, fontSizes }: ToolbarProps) => {
             label={label('alignment', 'Text alignment')}
             icon={<Icon name={current?.icon || 'alignLeft'} />}
             active={!!current && current.value !== 'left'}
-            menuClassName="oak-lexical-alignment-menu"
+            menuClassName="oak-lexical-alignment-menu flex gap-0.5 p-1!"
           >
             { ALIGNMENTS.map(a => (
               <MenuItem
                 key={a.value}
+                square
                 active={state.align === a.value}
                 title={label(`align.${a.value}`, a.label)}
                 aria-label={label(`align.${a.value}`, a.label)}
@@ -418,7 +435,13 @@ const Toolbar = ({ items, fontSizes }: ToolbarProps) => {
   };
 
   return (
-    <div className="oak-lexical-toolbar" role="toolbar">
+    <div
+      className={classNames(
+        'oak-lexical-toolbar flex flex-wrap items-center gap-0.5 p-1',
+        'rounded-t-[5px] border-b border-border bg-muted',
+      )}
+      role="toolbar"
+    >
       { items.map((item, i) => (
         <Fragment key={`${item}-${i}`}>{ renderItem(item, i) }</Fragment>
       )) }

@@ -25,8 +25,7 @@
   },
   "devDependencies": {
     "@ckeditor/ckeditor5-react": "12.0.0",
-    "@junipero/core": "3.14.1",
-    "@junipero/tailwind-plugin": "3.16.0",
+    "@junipero/core": "4.0.0-alpha.1",
     "@percy/storybook": "10.0.4",
     "@poool/oxlint-config": "6.3.3",
     "@remirror/pm": "3.0.1",
@@ -57,7 +56,6 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remirror": "3.0.3",
-    "sass": "1.109.0",
     "storybook": "11.0.6",
     "tailwindcss": "4.3.5",
     "tsdown": "0.23.10",

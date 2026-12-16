@@ -9,7 +9,8 @@ import {
   useRef,
   useState,
 } from 'react';
-import { type FieldContent, classNames } from '@junipero/react';
+import type { FieldContent } from '@oakjs/core';
+import { classNames } from '@junipero/react';
 import {
   type RemirrorEventListener,
   htmlToProsemirrorNode,
@@ -196,7 +197,14 @@ const RemirrorField = ({
       <div
         { ...rest }
         ref={containerRef}
-        className={classNames('remirror-field', className)}
+        className={classNames(
+          'remirror-field relative rounded-md border border-input',
+          'bg-background text-foreground',
+          'has-[.ProseMirror-focused]:outline-2',
+          'has-[.ProseMirror-focused]:-outline-offset-1',
+          'has-[.ProseMirror-focused]:outline-ring',
+          className,
+        )}
         onFocus={onFocus_}
         onBlur={onBlur_}
       >

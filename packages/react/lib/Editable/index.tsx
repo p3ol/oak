@@ -1,6 +1,5 @@
 import type { RefObject } from 'react';
 import type { ComponentObject, ElementObject } from '@oakjs/core';
-import type { ModalRef } from '@junipero/react';
 import type { Boundary, UseFloatingOptions } from '@floating-ui/react';
 
 import type { OakRef, SpecialComponentPropsWithRef } from '../types';
@@ -12,7 +11,6 @@ export interface EditableProps
   extends SpecialComponentPropsWithRef<any, EditableRef> {
   element: ElementObject;
   component: ComponentObject;
-  modalRef?: RefObject<ModalRef>;
   floatingOptions?: UseFloatingOptions & {
     boundary?: Boundary;
   };
@@ -36,7 +34,6 @@ const Editable = ({
   element,
   component,
   onToggle,
-  modalRef,
   setOpened,
   opened,
 }: EditableProps) => {
@@ -45,7 +42,6 @@ const Editable = ({
   return editableType === 'modal' ? (
     <ModalEditable
       ref={ref}
-      modalRef={modalRef}
       element={element}
       component={component}
     >
