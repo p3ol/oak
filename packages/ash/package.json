@@ -36,7 +36,7 @@
     "@junipero/transitions": "3.17.0",
     "@oakjs/core": "^3.16.2",
     "@oakjs/react-renderer": "^3.0.0",
-    "re-resizable": "6.11.2",
+    "re-resizable": "6.11.3",
     "uuid": "14.0.3"
   },
   "scripts": {
