@@ -126,6 +126,7 @@ export const useRootBuilder = ({
           dispatch({ activeTextSheet });
           break;
         }
+        case 'history.commit':
         case 'history.reset': {
           dispatch({
             canUndo: builder.canUndo(),

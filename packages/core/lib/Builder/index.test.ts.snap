@@ -5,6 +5,7 @@ exports[`Builder > should allow to add addons > Components 1`] = `
   ComponentsGroup {
     "components": [
       Component {
+        "beforeInsert": undefined,
         "construct": undefined,
         "containerEditable": true,
         "copyable": true,

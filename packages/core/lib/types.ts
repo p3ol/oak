@@ -241,9 +241,14 @@ export declare interface ComponentObject {
     element: ElementObject, { builder }: { builder: Builder }
   ): ElementObject
   construct?(opts?: { builder?: Builder }): ElementObject;
+  beforeInsert?(opts: { builder: Builder }): ComponentBeforeInsertResult |
+    Promise<ComponentBeforeInsertResult>;
   duplicate?(elmt?: ElementObject): ElementObject;
   getContainers?(element: ElementObject): ElementObject[][];
 }
+
+export declare type ComponentBeforeInsertResult =
+  Partial<ElementObject> | false | null | undefined;
 
 export declare interface ComponentsGroupObject {
   type: string;
@@ -283,6 +288,11 @@ export declare interface BuilderObject {
   debug?: boolean;
   generateId?: () => string | number
   historyLimit?: number;
+  /**
+   * Set to false to disable the built-in undo/redo history, e.g. when it is
+   * handled by a collaboration tool (like Yjs's UndoManager)
+   */
+  history?: boolean;
   overrideStrategy?: 'last' | 'merge';
   content?: ElementObject[];
   addons?: AddonObject[];

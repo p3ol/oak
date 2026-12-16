@@ -13,6 +13,7 @@ exports[`Components > should allow to add a new group and add components 1`] = `
     ComponentsGroup {
       "components": [
         Component {
+          "beforeInsert": undefined,
           "construct": undefined,
           "containerEditable": true,
           "copyable": true,
