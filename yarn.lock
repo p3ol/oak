@@ -6987,9 +6987,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@storybook/addon-docs@npm:11.0.6":
-  version: 11.0.6
-  resolution: "@storybook/addon-docs@npm:11.0.6"
+"@storybook/addon-docs@npm:11.0.7":
+  version: 11.0.7
+  resolution: "@storybook/addon-docs@npm:11.0.7"
   dependencies:
     "@mdx-js/react": "npm:^3.0.0"
     "@storybook/icons": "npm:^2.0.2"
@@ -6998,32 +6998,32 @@ __metadata:
     unplugin: "npm:^2.3.5"
   peerDependencies:
     "@types/react": ^18.0.0 || ^19.0.0
-    storybook: ^11.0.6
+    storybook: ^11.0.7
   peerDependenciesMeta:
     "@types/react":
       optional: true
-  checksum: 10/753ea1b4c127b356bd5f03638a04e7965325a0d28a98fb6484a2dbc1159c41a4e751598acd2242f009601d9e70bc62469dbf3cd88b61b02735cb8fa9fd13a2ab
+  checksum: 10/bcb9a4d6166ee98accbe26a24dec90f98ce9ec711cf84e920cf0b9ccdf3059e7c9260d1f820a18136920f4a125ee1b6ee812da6e15cec479ebe55a535c9a4fec
   languageName: node
   linkType: hard
 
-"@storybook/addon-themes@npm:11.0.6":
-  version: 11.0.6
-  resolution: "@storybook/addon-themes@npm:11.0.6"
+"@storybook/addon-themes@npm:11.0.7":
+  version: 11.0.7
+  resolution: "@storybook/addon-themes@npm:11.0.7"
   dependencies:
     ts-dedent: "npm:^2.2.0"
   peerDependencies:
-    storybook: ^11.0.6
-  checksum: 10/73132eaffdeb04b253efbe299ba83460eddedbd7fb3baacc6c542ccb602077147e88243878665a2945b26a01105357d61502e1f4d0ef4bcaded745c1d0440959
+    storybook: ^11.0.7
+  checksum: 10/d57cf8455ee0289b736c47ecc46a11fc84427a3e1e725ccaeb843c442ad3b7c51af4ae4eb68f982c13fd6c22fbd4e0b30048c6c951e1ddaa61a2a4392dc4c8a8
   languageName: node
   linkType: hard
 
-"@storybook/builder-vite@npm:11.0.6":
-  version: 11.0.6
-  resolution: "@storybook/builder-vite@npm:11.0.6"
+"@storybook/builder-vite@npm:11.0.7":
+  version: 11.0.7
+  resolution: "@storybook/builder-vite@npm:11.0.7"
   peerDependencies:
-    storybook: ^11.0.6
+    storybook: ^11.0.7
     vite: ^6.3.0 || ^7.0.0 || ^8.0.0
-  checksum: 10/3b64d935c58a989921e2bfd944f97afd01408f63a454a00f16ef03258a177366fcf2a2d478c127fbd5212ccd387f16360a80a5bd158a6f55b1c0585a64f7b5ee
+  checksum: 10/5ef6b0e0321e23d396c4e72ccb28678223c57772f85a3f1f03bb6a05e8570b884b84a8019c0ab37c92d2bcc15eeb7c3c2bf5302d2424dd13ffbd2a02ed19307c
   languageName: node
   linkType: hard
 
@@ -7044,19 +7044,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@storybook/react-vite@npm:11.0.6":
-  version: 11.0.6
-  resolution: "@storybook/react-vite@npm:11.0.6"
+"@storybook/react-vite@npm:11.0.7":
+  version: 11.0.7
+  resolution: "@storybook/react-vite@npm:11.0.7"
   dependencies:
-    "@storybook/builder-vite": "npm:11.0.6"
-    "@storybook/react": "npm:11.0.6"
+    "@storybook/builder-vite": "npm:11.0.7"
+    "@storybook/react": "npm:11.0.7"
   peerDependencies:
     "@joshwooding/vite-plugin-react-docgen-typescript": ^0.7.0
     react: ^18.0.0 || ^19.0.0
     react-docgen: ^8.0.2
     react-docgen-typescript: ^2.2.2
     react-dom: ^18.0.0 || ^19.0.0
-    storybook: ^11.0.6
+    storybook: ^11.0.7
     typescript: ^5.9.0 || ^6.0.0 || ^7.0.0
     vite: ^6.3.0 || ^7.0.0 || ^8.0.0
   peerDependenciesMeta:
@@ -7066,13 +7066,13 @@ __metadata:
       optional: true
     react-docgen-typescript:
       optional: true
-  checksum: 10/9ea0919f8cda68c6c45c40108fe7773a98a00f4aae06b870ca46f96ec2cb2321a107a40c4d29b7b3ddb59dd2092ad6fd6067e7db4810f2c02124b3be2eb9d6e3
+  checksum: 10/2e4279708704403d50fa4aac58cfbc259b3834810c90ad355a1a15caa23820ae383cec3d027b7086339ebcbcf725ffcdc01a043b16fb3b3ca3be7971b900c38f
   languageName: node
   linkType: hard
 
-"@storybook/react@npm:11.0.6":
-  version: 11.0.6
-  resolution: "@storybook/react@npm:11.0.6"
+"@storybook/react@npm:11.0.7":
+  version: 11.0.7
+  resolution: "@storybook/react@npm:11.0.7"
   peerDependencies:
     "@types/react": ^18.0.0 || ^19.0.0
     "@types/react-dom": ^18.0.0 || ^19.0.0
@@ -7080,7 +7080,7 @@ __metadata:
     react-docgen: ^8.0.2
     react-docgen-typescript: ^2.2.2
     react-dom: ^18.0.0 || ^19.0.0
-    storybook: ^11.0.6
+    storybook: ^11.0.7
     typescript: ^5.9.0 || ^6.0.0 || ^7.0.0
   peerDependenciesMeta:
     "@types/react":
@@ -7091,7 +7091,7 @@ __metadata:
       optional: true
     react-docgen-typescript:
       optional: true
-  checksum: 10/0026e4e391548855753576c65304e1674d76de86e9ea2556461560a07b9b65fde040ebd566fd43d653d5087f02fe10ae6b4297c54db3ea65ac6abfbc80abf4c7
+  checksum: 10/0e6a7bb66b148147be56c58e3aededc0f50e2f294a8b2b460a719ed90efb41831a2ee5151dcd663a6838c350b1c6ebc90ccd1a8401274f5e1841293e814c4e01
   languageName: node
   linkType: hard
 
@@ -7492,44 +7492,44 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@turbo/darwin-64@npm:2.11.16":
-  version: 2.11.16
-  resolution: "@turbo/darwin-64@npm:2.11.16"
+"@turbo/darwin-64@npm:2.11.17":
+  version: 2.11.17
+  resolution: "@turbo/darwin-64@npm:2.11.17"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@turbo/darwin-arm64@npm:2.11.16":
-  version: 2.11.16
-  resolution: "@turbo/darwin-arm64@npm:2.11.16"
+"@turbo/darwin-arm64@npm:2.11.17":
+  version: 2.11.17
+  resolution: "@turbo/darwin-arm64@npm:2.11.17"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@turbo/linux-64@npm:2.11.16":
-  version: 2.11.16
-  resolution: "@turbo/linux-64@npm:2.11.16"
+"@turbo/linux-64@npm:2.11.17":
+  version: 2.11.17
+  resolution: "@turbo/linux-64@npm:2.11.17"
   conditions: (os=android | os=linux) & cpu=x64
   languageName: node
   linkType: hard
 
-"@turbo/linux-arm64@npm:2.11.16":
-  version: 2.11.16
-  resolution: "@turbo/linux-arm64@npm:2.11.16"
+"@turbo/linux-arm64@npm:2.11.17":
+  version: 2.11.17
+  resolution: "@turbo/linux-arm64@npm:2.11.17"
   conditions: (os=android | os=linux) & cpu=arm64
   languageName: node
   linkType: hard
 
-"@turbo/windows-64@npm:2.11.16":
-  version: 2.11.16
-  resolution: "@turbo/windows-64@npm:2.11.16"
+"@turbo/windows-64@npm:2.11.17":
+  version: 2.11.17
+  resolution: "@turbo/windows-64@npm:2.11.17"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
 
-"@turbo/windows-arm64@npm:2.11.16":
-  version: 2.11.16
-  resolution: "@turbo/windows-arm64@npm:2.11.16"
+"@turbo/windows-arm64@npm:2.11.17":
+  version: 2.11.17
+  resolution: "@turbo/windows-arm64@npm:2.11.17"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
@@ -10659,15 +10659,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-storybook@npm:11.0.6":
-  version: 11.0.6
-  resolution: "eslint-plugin-storybook@npm:11.0.6"
+"eslint-plugin-storybook@npm:11.0.7":
+  version: 11.0.7
+  resolution: "eslint-plugin-storybook@npm:11.0.7"
   dependencies:
     "@typescript-eslint/types": "npm:^8.60.0"
     "@typescript-eslint/utils": "npm:^8.60.0"
   peerDependencies:
     eslint: ">=8"
-  checksum: 10/98f960375cc5b6c3a895ebb7939cb91b708fb5744f3dfd6f051d73b4ad9bda9e2c45e511e4a26283ed53dc99587a034eadda5a7c82a7dcb4f47d49c8898d1160
+  checksum: 10/9783d6d5c313ffff66dad35d2409e83930a56eb02c7cc355888104aa06d03c6289a587c3867b93f02ef6f1f7528502ae859c34a843245355a3d5309c0a8ce469
   languageName: node
   linkType: hard
 
@@ -16847,9 +16847,9 @@ __metadata:
     "@poool/oxlint-config": "npm:6.3.3"
     "@remirror/pm": "npm:3.0.1"
     "@remirror/react": "npm:3.0.3"
-    "@storybook/addon-docs": "npm:11.0.6"
-    "@storybook/addon-themes": "npm:11.0.6"
-    "@storybook/react-vite": "npm:11.0.6"
+    "@storybook/addon-docs": "npm:11.0.7"
+    "@storybook/addon-themes": "npm:11.0.7"
+    "@storybook/react-vite": "npm:11.0.7"
     "@tailwindcss/postcss": "npm:4.3.5"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/react": "npm:16.3.3"
@@ -16863,7 +16863,7 @@ __metadata:
     commitlint: "npm:21.3.0"
     css-loader: "npm:7.1.5"
     eslint: "npm:10.17.0"
-    eslint-plugin-storybook: "npm:11.0.6"
+    eslint-plugin-storybook: "npm:11.0.7"
     globals: "npm:17.15.0"
     jsdom: "npm:31.3.0"
     lefthook: "npm:2.3.3"
@@ -16873,12 +16873,12 @@ __metadata:
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
     remirror: "npm:3.0.3"
-    sass: "npm:1.109.0"
-    storybook: "npm:11.0.6"
+    sass: "npm:2.1.0"
+    storybook: "npm:11.0.7"
     tailwindcss: "npm:4.3.5"
     tsdown: "npm:0.23.10"
     tsx: "npm:4.23.16"
-    turbo: "npm:2.11.16"
+    turbo: "npm:2.11.17"
     typescript: "npm:@typescript/typescript6@6.0.2"
     vite: "npm:8.4.4"
     vitest: "npm:5.1.2"
@@ -16983,9 +16983,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"sass@npm:1.109.0":
-  version: 1.109.0
-  resolution: "sass@npm:1.109.0"
+"sass@npm:2.1.0":
+  version: 2.1.0
+  resolution: "sass@npm:2.1.0"
   dependencies:
     "@parcel/watcher": "npm:^2.4.1"
     chokidar: "npm:^5.0.0"
@@ -16996,7 +16996,7 @@ __metadata:
       optional: true
   bin:
     sass: sass.js
-  checksum: 10/7ad04d771fabe06738d32e865ab6f0c7f35dd93cac29fc5ea2a5ca6ad8f54fcec1612f66f2bb5650cf33bdf679eb654531d193679e3d91d0516d012c14495ac0
+  checksum: 10/194c0c9f1cb0f88de54bf9e8740199ae9765c6020a512269b87af2621d8f7005cb1997a9ff941c7f3d007b83298750394f93e14b48161446ce24fecd733e5a56
   languageName: node
   linkType: hard
 
@@ -17389,9 +17389,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"storybook@npm:11.0.6":
-  version: 11.0.6
-  resolution: "storybook@npm:11.0.6"
+"storybook@npm:11.0.7":
+  version: 11.0.7
+  resolution: "storybook@npm:11.0.7"
   dependencies:
     "@storybook/global": "npm:^5.0.0"
     "@storybook/icons": "npm:^2.0.2"
@@ -17408,7 +17408,7 @@ __metadata:
       optional: true
   bin:
     storybook: ./dist/bin/dispatcher.js
-  checksum: 10/2a29ed34934aa038f055c78f643edfb34d06f7fc0d3e514aa6ae04f96d41b4659b3d50fd59b5f7db911f48c0b9213e13a1cd0ac385d4df0646053f0d5a92ea6d
+  checksum: 10/181869cf7a406106f65ff0b47a72f45b58b7ec423e3ad59c0125e94a3b16325f7f17c0b400dc01173c6deefb4dcd0c67332d6892f4eaafe832a29b1959442d8d
   languageName: node
   linkType: hard
 
@@ -18030,16 +18030,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"turbo@npm:2.11.16":
-  version: 2.11.16
-  resolution: "turbo@npm:2.11.16"
+"turbo@npm:2.11.17":
+  version: 2.11.17
+  resolution: "turbo@npm:2.11.17"
   dependencies:
-    "@turbo/darwin-64": "npm:2.11.16"
-    "@turbo/darwin-arm64": "npm:2.11.16"
-    "@turbo/linux-64": "npm:2.11.16"
-    "@turbo/linux-arm64": "npm:2.11.16"
-    "@turbo/windows-64": "npm:2.11.16"
-    "@turbo/windows-arm64": "npm:2.11.16"
+    "@turbo/darwin-64": "npm:2.11.17"
+    "@turbo/darwin-arm64": "npm:2.11.17"
+    "@turbo/linux-64": "npm:2.11.17"
+    "@turbo/linux-arm64": "npm:2.11.17"
+    "@turbo/windows-64": "npm:2.11.17"
+    "@turbo/windows-arm64": "npm:2.11.17"
   dependenciesMeta:
     "@turbo/darwin-64":
       optional: true
@@ -18055,7 +18055,7 @@ __metadata:
       optional: true
   bin:
     turbo: bin/turbo
-  checksum: 10/61b327437345b6dbd63cf21a1956b14170b113ae68cead7421902d39785a4af1a8eafeedb34bf0c6574796d5f914ac5ccc89cbd77bc5616993e48ef2dcb767ee
+  checksum: 10/6f8a97bff43d47758c4bab1ed8f502f834f1b5f7a55cdb258a78c396d445f4fc1b3a79f6643d494b29ef5a7c2aa3f92271f7942bb8a889a4c3be05407a992342
   languageName: node
   linkType: hard
 
