@@ -161,6 +161,7 @@ describe('<Builder />', () => {
 
   it('should increment the content version on every update', () => {
     const versions: number[] = [];
+
     const Version = () => {
       const { builder, version } = useBuilder();
 
