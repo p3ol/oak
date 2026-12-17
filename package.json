@@ -17,9 +17,12 @@
     "serve": "yarn dev",
     "p:core": "yarn workspace @oakjs/core",
     "p:react": "yarn workspace @oakjs/react",
+    "p:ash": "yarn workspace @oakjs/ash",
+    "p:react-renderer": "yarn workspace @oakjs/react-renderer",
     "p:ckeditor": "yarn workspace @oakjs/ckeditor5-build-custom",
     "p:addon-ckeditor": "yarn workspace @oakjs/addon-ckeditor5-react",
     "p:addon-remirror": "yarn workspace @oakjs/addon-remirror",
+    "p:addon-lexical": "yarn workspace @oakjs/addon-lexical",
     "p:theme": "yarn workspace @oakjs/theme",
     "p:strapi": "yarn workspace @oakjs/strapi-plugin"
   },
