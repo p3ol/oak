@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.0.0](https://github.com/p3ol/oak/compare/v3.16.3...v4.0.0) (2026-12-17)
+
+### Bug Fixes
+
+* upgrade various deps ([8bd0184](https://github.com/p3ol/oak/commit/8bd0184e4e8515b2cf62132059b12c9e7f4e291b))
+
+
 ## [3.16.3](https://github.com/p3ol/oak/compare/v3.16.2...v3.16.3) (2026-11-02)
 
 **Note:** Version bump only for package @oakjs/strapi-plugin

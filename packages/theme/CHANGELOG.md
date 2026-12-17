@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.0.0](https://github.com/p3ol/oak/compare/v3.16.3...v4.0.0) (2026-12-17)
+
+### Bug Fixes
+
+* upgrade various deps ([8bd0184](https://github.com/p3ol/oak/commit/8bd0184e4e8515b2cf62132059b12c9e7f4e291b))
+
+### Features
+
+* add new addon-lexical package ([53b57b0](https://github.com/p3ol/oak/commit/53b57b0ef8f5bf4132f989e1e1334d16527d143e))
+
+
 ## [3.16.2](https://github.com/p3ol/oak/compare/v3.16.1...v3.16.2) (2026-11-02)
 
 ### Bug Fixes

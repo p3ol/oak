@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.0.0](https://github.com/p3ol/oak/compare/v3.16.3...v4.0.0) (2026-12-17)
+
+### Bug Fixes
+
+* remirror ash compat ([7427690](https://github.com/p3ol/oak/commit/74276909bb08ae87ea41f3a4da0a412500bd236f))
+
+### Features
+
+* add new addon-lexical package ([53b57b0](https://github.com/p3ol/oak/commit/53b57b0ef8f5bf4132f989e1e1334d16527d143e))
+* add yjs compatibility ([03007e1](https://github.com/p3ol/oak/commit/03007e18e02f0ce6683168993327e25b5b545289))
+
+
 ## [3.16.3](https://github.com/p3ol/oak/compare/v3.16.2...v3.16.3) (2026-11-02)
 
 **Note:** Version bump only for package @oakjs/addon-remirror

@@ -1,6 +1,6 @@
 {
   "name": "@oakjs/react-renderer",
-  "version": "3.16.3",
+  "version": "4.0.0",
   "description": "🌳 React renderer for oak page builder content",
   "type": "module",
   "main": "dist/index.cjs",

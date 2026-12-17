@@ -1,6 +1,6 @@
 {
   "name": "@oakjs/addon-lexical",
-  "version": "3.16.3",
+  "version": "4.0.0",
   "description": "🌳 Lexical rich text field for oak",
   "type": "module",
   "main": "dist/index.cjs",

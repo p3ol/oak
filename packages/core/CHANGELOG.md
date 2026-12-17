@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.0.0](https://github.com/p3ol/oak/compare/v3.16.3...v4.0.0) (2026-12-17)
+
+### Features
+
+* add new ash & react-renderer packages ([f83c38a](https://github.com/p3ol/oak/commit/f83c38a882a3cd05953dbf27eda5bde8ec880cda))
+* add yjs compatibility ([03007e1](https://github.com/p3ol/oak/commit/03007e18e02f0ce6683168993327e25b5b545289))
+* **ash:** add beforeInsert hook ([f5d2d64](https://github.com/p3ol/oak/commit/f5d2d64c53449de513d4ffab41e2ad021cf5a020))
+* **ash:** allow multi element selection ([6448b27](https://github.com/p3ol/oak/commit/6448b272a9823283044e75a18f8677e9ceeb1afd))
+
+
 ## [3.16.2](https://github.com/p3ol/oak/compare/v3.16.1...v3.16.2) (2026-11-02)
 
 ### Bug Fixes
